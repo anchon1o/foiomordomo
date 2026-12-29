@@ -545,11 +545,14 @@ function vista(st,t,now){const x=eu(st,t),fin=st.fase==='fin',g=G[st.xogo];
   return o}
 
 const v0={novo:M.novo,unir:M.unir,accion:M.accion,tick:M.tick,vista:M.vista};
-M.novo=(o,now)=>o&&G[o.xogo]?novo(o,now):v0.novo(o,now);
+// Quen organiza sen xogar: crea a sala sen entrar nela. Co seu código manda (empezar, pausa, seguinte) e ve só o público.
+const HOSTA=['iniciar','pausa','seguinte','mais','bots','botar','outra','historia'];
+M.novo=(o,now)=>{const st=o&&G[o.xogo]?novo(o,now):v0.novo(o,now);if(o&&(o.org===true||o.org==='true'))st.org=tok()+tok().slice(0,8);return st};
 M.unir=(st,n,b)=>st.xogo?unir(st,n,b):v0.unir(st,n,b);
-M.accion=(st,t,a,d,now)=>st.xogo?accion(st,t,a,d,now):v0.accion(st,t,a,d,now);
+M.accion=(st,t,a,d,now)=>{if(st.org&&t===st.org){if(!HOSTA.includes(a)||!st.xog.length)return'non';t=st.xog[0].tok}return st.xogo?accion(st,t,a,d,now):v0.accion(st,t,a,d,now)};
 M.tick=(st,now)=>st.xogo?tick(st,now):v0.tick(st,now);
-M.vista=(st,t,now)=>st.xogo?vista(st,t,now):v0.vista(st,t,now);
+M.vista=(st,t,now)=>{const org=!!st.org&&t===st.org,o=st.xogo?vista(st,org?null:t,now):v0.vista(st,org?null:t,now);
+  if(st.org){if(o.eu)o.eu.host=false;if(org){o.org=true;if(st.salas)o.salas.forEach((s,i)=>s.cod=st.salas[i].cod);if(st.tarx&&st.fase==='lobby')o.prep=st.tarx}}return o};
 M.XOGOS=TEMAS;
 })(MOTOR);
 export { MOTOR };

@@ -3,7 +3,7 @@ import { MOTOR as M } from './motor.js';
 const T=t=>typeof t==='string'&&t.length<40?t:null,C=c=>typeof c==='string'&&/^[A-Z]{4}$/.test(c)?c:null;
 export async function atende(d,db,agora=()=>Date.now()){
   if(d?.a==='crear'){
-    const st=M.novo(d.o||{},agora()),r=M.unir(st,d.nome);if(r.erro)return r;
+    const st=M.novo(d.o||{},agora()),r=st.org?{x:{tok:st.org}}:M.unir(st,d.nome);if(r.erro)return r;
     await db.limpar();
     for(let i=0;i<12;i++){if(await db.crear(st.cod,st))return{cod:st.cod,tok:r.x.tok};st.cod=M.cod(4)}
     return{erro:'servidor'};

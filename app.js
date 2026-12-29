@@ -280,6 +280,7 @@ const acesa=async()=>{try{if(!vela||vela.released)vela=await navigator.wakeLock.
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&U.S)acesa()});
 
 function recibe(v,e,desf){if(e==='volveu'){U.mala=null;return pinta()}if(e){if(e==='quen'&&!U.tele)U.mala='nonhai';else U.mala=e;return pinta()}
+  if(v.org)U.tele=true;
   if(v.xogo)return recibeX(v,desf);
   U.mala=null;U.desf=desf||0;const a=V();U.V=v;
   if(a&&a.fase!==v.fase){pecha();U.ollo=false;if(v.fase!=='lobby')U.tab='agora';if(v.fase==='intro'){U.virado=false;U.vistas=0;ps(kCad(),null)}if(['reunion','fin'].includes(v.fase))campa();else if(['busca','voto','final'].includes(v.fase))campa(1);
@@ -299,7 +300,7 @@ const A={linguas(){U.abre=!U.abre;pinta()},lingua(v){U.lang=+v;U.abre=false;ps('
  masala(){const us=new Set(U.cfg.salas.map(s=>s.tipo));U.cfg.salas.push({tipo:[...TIPOS.keys()].find(t=>!us.has(t))??3,nome:'',cod:MOTOR.cod(4)});gardaCfg();pinta()},quitasala(v){U.cfg.salas.splice(+v,1);gardaCfg();pinta()},
  async fai(_,b){U.proba=ARTEF||b?.dataset.p==='1';const c=U.cfg,[h,caso,delito]=elixeCaso(),o={...c,h,caso,delito},it={intro:Math.ceil(introPlan(o).total)};
   if(U.proba){U.S?.cerrar();U.V=null;U.virado=false;U.vistas=0;U.pax='xogo';U.tab='agora';U.tele=false;U.S=salaProba({...o,ritmo:Math.min(c.ritmo,.7)},gl('nome')||T('Ti','Tú'),(c.xente||8)-1,recibe);await U.S.facer('iniciar',it);return}
-  const n=$('#nome').value.trim();if(!n)return erro('nome');ps('nome',n);b.disabled=true;const r=await insiste({a:'crear',o,nome:n});if(r.erro){b.disabled=false;return erro(r.erro)}conecta(r.cod,r.tok)},
+  const n=$('#nome').value.trim();if(!n&&!o.org)return erro('nome');if(n)ps('nome',n);b.disabled=true;const r=await insiste({a:'crear',o,nome:n});if(r.erro){b.disabled=false;return erro(r.erro)}conecta(r.cod,r.tok,!!o.org)},
  abretele(){const c=$('#ucod').value.trim().toUpperCase();if(c.length!==4)return erro('nonhai');conecta(c,null,1)},
  novoobx(){abre(`<form data-f="obx" style="display:grid;gap:10px"><h2>${T('Como é o obxecto?','¿Cómo es el objeto?')}</h2><input id="onm" maxlength="24" autocomplete="off" placeholder="${T('paraugas verde','paraguas verde')}" aria-label="${T('Nome','Nombre')}"><div class="voto" style="grid-template-columns:1fr 1fr">${[...'dmrp'].map(k=>`<label><b>${L(TRAZOS.a[k].n)}</b><select id="o${k}">${TRAZOS.a[k].v.map((x,i)=>`<option value="${i}">${L(x)}</option>`).join('')}</select></label>`).join('')}</div><button class="b">${T('Engadir','Añadir')}</button></form>${pechaB()}`)},quitaobx(v){U.cfg.obx.splice(+v,1);gardaCfg();pinta()},
  iniciar(){F('iniciar',{intro:Math.ceil(introPlan(V()).total)})},guia,ocaso,bot(){F('bots',{n:1})},botar(v,b){if(!b.dataset.si)return confirma(T('Sacar da partida a','¿Sacar de la partida a')+' '+esc(xog(v).nome)+'?','botar',v,T('Sacar','Sacar'));pecha();F('botar',{x:v})},
