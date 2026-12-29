@@ -178,7 +178,7 @@ G.sup={
 function accion(st,t,a,d,now){const x=eu(st,t);if(!x)return'quen';const host=st.xog[0]===x,g=G[st.xogo];d=d||{};
   if(st.pausa&&a!=='pausa')return'pausa';
   switch(a){
-  case'iniciar':{if(!host||st.fase!=='lobby')return'non';if(st.xog.length<4)return'poucos';const ps=mix([...Array(20).keys()]);st.xog.forEach((y,i)=>y.p=ps[i]);st.rolda=0;g.inicia(st,now);fase(st,'papeis',now);return null}
+  case'iniciar':{if(!host||st.fase!=='lobby')return'non';if(st.xog.length<4)return'poucos';const ps=mix([...Array(20).keys()]);st.xog.forEach((y,i)=>y.p=ps[i]);st.rolda=0;st.chat=[];g.inicia(st,now);fase(st,'papeis',now);return null}
   case'bots':{if(!host||st.fase!=='lobby')return'non';let n=lim(d.n,0,19);while(n-->0&&st.xog.length<20){const nm=NOMES.find(m=>!st.xog.some(z=>z.nome===m));if(!nm)break;unir(st,nm,true)}return null}
   case'botar':if(!host||st.fase!=='lobby'||d.x===x.id)return'non';st.xog=st.xog.filter(y=>y.id!==d.x);return null;
   case'pausa':if(!host||st.fase==='lobby'||st.fase==='fin')return'non';if(st.pausa){const p=now-st.pausa;st.fin+=p;st.t0+=p;st.pausa=0}else st.pausa=now;return null;
@@ -188,6 +188,7 @@ function accion(st,t,a,d,now){const x=eu(st,t);if(!x)return'quen';const host=st.
     st.xog=st.xog.map(({id,tok,nome,bot})=>({id,tok,nome,bot}));if(TEMAS[st.xogo].includes(d.tema))st.tema=d.tema;return null;
   case'listo':if(st.fase==='lobby'||st.fase==='fin')return'non';x.feito=true;return null}
   if(st.fase==='lobby'||st.fase==='fin')return'non';
+  if(a==='dicir'){const m=txt(d.t,90),k=st.fase+st.rolda;if(!m)return'non';if(x.ndf!==k){x.ndf=k;x.nd=0}if(x.nd>=6)return'moito';x.nd++;(st.chat=st.chat||[]).push({x:x.id,t:m,r:st.rolda});if(st.chat.length>40)st.chat.shift();return null}
   return g.acc(st,x,a,d,now)}
 function tick(st,now){if(st.pausa||st.fase==='lobby'||st.fase==='fin')return false;let c=false;const g=G[st.xogo];
   for(const x of st.xog)if(x.bot&&!x.feito&&now>=x.pb){if(g.toca(st,x))g.bot(st,x,now);x.feito=true;c=true}
@@ -197,7 +198,7 @@ function tick(st,now){if(st.pausa||st.fase==='lobby'||st.fase==='fin')return fal
   return c}
 function vista(st,t,now){const x=eu(st,t),fin=st.fase==='fin',g=G[st.xogo];
   const o={xogo:st.xogo,tema:st.tema,cod:st.cod,fase:st.fase,rolda:st.rolda,roldas:st.roldas,fin:st.fin,t0:st.t0,pausa:st.pausa,agora:now,prox:st.pausa?0:st.fin,gana:fin?st.gana:undefined,
-    xog:st.xog.map(y=>({id:y.id,nome:y.nome,bot:y.bot,p:y.p,feito:!!y.feito}))};
+    xog:st.xog.map(y=>({id:y.id,nome:y.nome,bot:y.bot,p:y.p,feito:!!y.feito})),chat:(st.chat||[]).slice(-14)};
   if(x)o.eu={id:x.id,host:st.xog[0]===x,p:x.p,feito:!!x.feito};
   if(st.fase!=='lobby')g.vista(st,x,o,fin);
   return o}
