@@ -29,3 +29,14 @@ Non hai que compilar nada. Se se cambia `motor.js`, hai que executar `sh copiar-
 - Equilibrio automático: proba falsa extra se o grupo vai ben, informe certo e rolda de prórroga se vai perdido.
 - Cómplices segundo o número de persoas; variante coa testemuña (opción `test`).
 - Pendente: frase propia e relación coa vítima para cada personaxe, universos novos (transatlántico, castelo), catalán, éuscaro e inglés, e refacer o PDF de exemplos.
+
+## Ampliación (29-12-2026, tarde)
+
+- Dúas historias novas: **A última travesía** (transatlántico, 1926) e **O banquete de voda** (castelo medieval). Cada unha co seu plano, portada, 20 retratos, 3 crimes, 2 roubos, mensaxes e confesións.
+- Retratos doutras épocas e non humanos (`arte.js`): capucha, helmo, bufón, casco espacial…; peles verdes, azuis, lilas ou de metal; cairos, orellas en punta, cornos, antenas, un só ollo, robots. `retrato(…, mais)` pon trazos por riba (así se pinta a quen está contaxiado).
+- **Máis xogos** (`outros.js` regras, `outros-ui.js` pantallas), coa mesma sala, rede e tele:
+  - *Contaxio*: de noite cada quen visita a alguén; só se contaxia sendo a única visita; de día apártase a unha persoa. Temas: vampiros (hotel, 1897) e fungo (supermercado).
+  - *Sabotaxe*: seis sistemas que reparar por quendas; a sabotaxe finxe ou estraga; vótase a quen encerrar. Opción con baixas. Temas: nave e galeón.
+  - *Supervivencia*: cooperativo; vidas ao azar, pota común que reparte unha persoa distinta cada día, obxectos, cartas de noite, espíritos e obxectivo secreto. Temas: illa e inverno.
+- `node sim2.cjs` simula os tres xogos con xente automática; `copiar-motor.sh` xunta `motor.js` e `outros.js` para a Edge Function.
+- Pendente: probar con xente real (o equilibrio sae de simulacións), frase propia de cada personaxe, idiomas, PDF de exemplos.

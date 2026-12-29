@@ -1,6 +1,6 @@
 /* Pantalla común: o que sabe todo o mundo. Nunca recibe nada secreto do servidor. */
 const CART=()=>({busca:T('A buscar','A buscar'),reunion:T('Todo o mundo aquí','Todo el mundo aquí'),voto:T('Hora de votar','Hora de votar'),final:T('Acusación final','Acusación final')});
-function tele(){const v=V();if(!v)return pXogo();const h=H(),rd=RD(v),el=((v.pausa||agora())-v.t0)/1000;
+function tele(){const v=V();if(!v)return pXogo();if(v.xogo)return teleX(v);const h=H(),rd=RD(v),el=((v.pausa||agora())-v.t0)/1000;
   const cab=`<div class="tcab"><h2>${v.fase==='lobby'?'Foi o mordomo':L(h.n)+(rd?` · ${T('rolda','ronda')} ${v.rolda} ${T('de','de')} ${v.roldas}`:'')}</h2>${rd?`<div class="pasos">${['busca','reunion','voto','teoria'].map((k,i)=>`<span class="${k===v.fase?'on':''}">${i+1}. ${TIT()[k]}</span>`).join('')}</div>`:''}${v.pausa?`<h3>${T('En pausa','En pausa')}</h3>`:''}<span class="rel">${v.fase==='intro'?'':relo()}</span>${U.S?.proba?`<button class="b p" data-a="vermobil">${T('Volver ao móbil','Volver al móvil')}</button>`:U.sonOn?'':`<button class="b p" data-a="son">${T('Activar son','Activar sonido')}</button>`}</div>`;
   // ao empezar cada paso, un rótulo grande durante uns segundos
   const cart=CART()[v.fase]&&el<2.8?`<div class="cartela" style="animation-delay:${(-el).toFixed(2)}s">${rd?`<p>${T('Rolda','Ronda')} ${v.rolda} ${T('de','de')} ${v.roldas}</p>`:''}<h1>${CART()[v.fase]}</h1></div>`:'';

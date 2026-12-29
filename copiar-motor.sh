@@ -1,1 +1,1 @@
-cd "$(dirname "$0")" && { cat motor.js; echo "export { MOTOR };"; } | sed "/^if(typeof module/d" > supabase/functions/foi/motor.js
+cd "$(dirname "$0")" && { cat motor.js; sed "s/(typeof MOTOR!==.undefined.?MOTOR:require(.\.\/motor\.js.))/(MOTOR)/" outros.js; echo "export { MOTOR };"; } | sed "/^if(typeof module/d" > supabase/functions/foi/motor.js

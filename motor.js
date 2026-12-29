@@ -1,15 +1,15 @@
 /* Motor do xogo: regras puras, sen pantalla nin rede. Corre igual no navegador (proba) e no servidor (Edge Function).
    O servidor garda o estado enteiro; cada móbil só recibe o que devolve vista(). */
 const MOTOR=(()=>{
-const N_XENTE=20,N_ARMAS=8,N_CASOS=3,N_HIST=6,N_SEGR=24;
+const N_XENTE=20,N_ARMAS=8,N_CASOS=3,N_HIST=8,N_SEGR=24;
 const SEGR_CRIME=[6,11,12,16]; // segredos que falan dunha vítima: non valen nos roubos
-const REGRA=['clausulas','funcion','senluz','aforo','poxa','directo']; // regra propia de cada historia
+const REGRA=['clausulas','funcion','senluz','aforo','poxa','directo','clausulas','senluz']; // regra propia de cada historia
 const RG=st=>st.nivel==='simple'?'':REGRA[st.h]; // na partida sinxela non hai regra propia, nin xiros, nin segredos, nin xogadas
 // Trazos de cada cousa. Armas: dano, material, ruído, peso · Salas: chan, luz, temperatura · Botín: tamaño, material, brillo, fráxil (ver probas.js)
 const COD={
- a:['0000 1011 2200 3400 1001 4010 1111 1010','1011 0300 0000 2201 1111 3400 1010 2000','1011 1001 0000 1110 3400 2200 3110 1010','0001 4010 1401 3401 2000 1010 3410 0011','1310 0001 3400 1311 1111 2000 1100 1011','1001 2200 1011 3410 1300 3400 1310 0011'].map(s=>s.split(' ')),
- s:['011 211 101 210 200 100 111 110 201 010','111 211 011 201 001 200 110 000 210 101','211 011 101 210 200 100 110 111 001 000','201 011 000 211 100 010 110 101 111 200','201 211 011 210 010 000 110 101 001 100','001 101 111 211 000 200 110 010 201 100'].map(s=>s.split(' ')),
- b:['0310 0301 1100 0011 1310 0010 2100 2401','1100 1010 1301 2100 1401 1201 0100 2210','1010 2200 0310 0100 1411 1100 0101 2400','1300 0011 1301 1100 1000 1101 0311 1001','1111 0010 2101 1010 2311 1101 1311 1401','2100 0100 1401 2010 1100 1210 1101 0101'].map(s=>s.split(' '))};
+ a:['0000 1011 2200 3400 1001 4010 1111 1010','1011 0300 0000 2201 1111 3400 1010 2000','1011 1001 0000 1110 3400 2200 3110 1010','0001 4010 1401 3401 2000 1010 3410 0011','1310 0001 3400 1311 1111 2000 1100 1011','1001 2200 1011 3410 1300 3400 1310 0011','0001 1111 2201 3400 4010 1001 2200 1311','0000 1001 2201 3400 4300 3300 2200 1010'].map(s=>s.split(' ')),
+ s:['011 211 101 210 200 100 111 110 201 010','111 211 011 201 001 200 110 000 210 101','211 011 101 210 200 100 110 111 001 000','201 011 000 211 100 010 110 101 111 200','201 211 011 210 010 000 110 101 001 100','001 101 111 211 000 200 110 010 201 100','001 211 111 210 010 201 110 101 011 100','111 201 101 211 110 100 210 200 011 010'].map(s=>s.split(' ')),
+ b:['0310 0301 1100 0011 1310 0010 2100 2401','1100 1010 1301 2100 1401 1201 0100 2210','1010 2200 0310 0100 1411 1100 0101 2400','1300 0011 1301 1100 1000 1101 0311 1001','1111 0010 2101 1010 2311 1101 1311 1401','2100 0100 1401 2010 1100 1210 1101 0101','0310 0100 1011 2200 1101 1010 1401 1311','1010 0010 2400 2200 1311 1101 1110 0301'].map(s=>s.split(' '))};
 const CLAVE={q:'zrom',s:'cft',a:'dmrp',b:'tmbf'},NV={q:[3,3,3,2],s:[3,2,2],a:[5,5,2,2],b:[3,5,2,2]}; // trazos e cantos valores ten cada un
 const le=(c,t)=>Object.fromEntries([...CLAVE[c]].map((k,i)=>[k,+t[i]]));
 const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
