@@ -143,3 +143,4 @@ body::after{content:"";position:fixed;inset:0;z-index:49;pointer-events:none;bac
 .xest{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:6px}.xest span{background:var(--g);padding:6px 8px;font-size:14px;line-height:1.2;display:grid}.xest b{font:400 24px/1 Federo,serif;color:var(--a)}
 .xalerta{outline:2px solid var(--a);outline-offset:-2px}.tele .xsis{font-size:.9em}.tele .xest b{font-size:1.5em}.tele .xest span{font-size:.8em}.tele .barra{height:.5em}
 .xente.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}.xente.g2>*{min-height:36px;line-height:1.15}
+.fichas{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px!important}.fichas span{background:var(--g);padding:3px 9px;font-size:13.5px}.carr.baixa .carta .arte{height:min(20dvh,140px)}.carr.baixa .carta{flex-basis:78%}
