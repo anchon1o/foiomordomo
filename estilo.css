@@ -130,3 +130,5 @@ body::after{content:"";position:fixed;inset:0;z-index:49;pointer-events:none;bac
 @keyframes icas{0%{opacity:0}4%{opacity:1}96%{opacity:1}100%{opacity:0}}.icas .roda{transform-box:fill-box;transform-origin:center;animation:iroda 2.6s linear infinite;animation-play-state:var(--ps,running)}@keyframes iroda{to{transform:rotate(360deg)}}.icas .rec{animation:irec 1.2s steps(1) infinite}@keyframes irec{50%{opacity:.15}}
 .icap.icx{color:var(--t)}
 @media(prefers-reduced-motion:reduce){.icas{display:none}}
+.confesa{display:flex;gap:12px;align-items:flex-start;background:var(--t);color:#141212;padding:12px 14px;margin:4px 0}.confesa .med{flex:none;filter:none}.confesa small{display:block;font:500 .78em/1.2 Jost,sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-bottom:4px}.confesa p{font-family:Elite,Jost,sans-serif;font-size:.98em;line-height:1.4;margin:0}
+.tele .confesa{font-size:1.05em}
