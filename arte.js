@@ -69,9 +69,75 @@ const NOIR=`<radialGradient id="vin" cx=".5" cy=".46" r=".72"><stop offset=".5" 
 const portada=(id,cls='')=>`<svg class="portada ${cls}" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${PORTADA[id](CORES[id])}${NOIR}</svg>`;
 // Medallóns: unha placa déco por personaxe, sempre a mesma cor para a mesma persoa dentro da partida
 const MC=[['#e65f4b','#fff1d8'],['#2f7fb8','#e9f6ff'],['#e9b23a','#3a2405'],['#4a9b6a','#f0ffe9'],['#8a5bb0','#fbeeff'],['#d9708f','#fff0f4'],['#2b9c9c','#eaffff'],['#b0632c','#ffeedd'],['#6b7fd1','#f0f3ff'],['#98a63a','#1f2505'],['#c2453f','#ffe9e0'],['#38597a','#e6f2ff'],['#e8894a','#381703'],['#5e7d57','#f2ffea'],['#a83f7c','#ffeaf6'],['#5db4d6','#06283a'],['#7b5140','#ffeede'],['#c8a2e0','#2b1140'],['#3f8f86','#eafffb'],['#d5c25a','#2e2804']];
-function medalla(i,letra,tam=40){const[a,b]=MC[i%20],k=i%4,oct='M12 1H28L39 12V28L28 39H12L1 28V12Z';
+// Retratos: mesmo debuxo ca o mordomo da portada (metade en luz, metade en sombra). Cada personaxe ármase con pezas:
+// h0-9 peiteado · s? sombreiro · r? roupa · k1 k2 ton de pel · w canas · m bigote · b barba · g lentes · o monóculo · e pendentes · l beizos pintados
+const RETR={
+vontade:['h1 w g rt m','sb h3 rs l','h0 rt b','h7 rd l e','sg h2 rs m','h2 g rj','h5 rd l e','h0 w o rb','sk ra l','h0 rt m','h4 rj g k1','h2 rb m','h3 rc l','h1 w g rl b','h2 w m rc','sc ra l','h5 w g rc','h6 g ra k1','sk rd e l','sp h2 ru k2'],
+telon:['h0 b rc','h3 rd l','sh h2 rj','h6 g rs','h1 rb m','h0 w g rt','h5 w g ra','sg h2 ro b','h8 rj l','h1 w g rs','h5 rd e l k1','sw rj k2','h7 rs l e','h9 w rd l','sf rt m','sp h2 ru','h2 w g rj','h4 g rc','sc rd e l','h5 w g rc'],
+via:['h1 o rt m','sc rc l','h2 g rs','sr h5 w rd e l','sg h2 rs m','sq ro b k1','sx h8 ra','h2 w m ru','sb h3 rj k1','h9 w g rc','sf h0 rt','h8 g rl','h0 rb','h4 rj l','h1 w g rl b','h6 rc k2','h7 g rd','sp ru m','h2 o rb','sk ro e k2'],
+latitude:['sw b rp','h2 g rj k2','sh h2 rj m','sk ra l k1','sw g rp k1','h5 g rl','sg ro b','h3 rl k1','h0 w rt','sb rs m k2','h9 rp l','h1 w b rj','sk rp k1','sw w b rs','h8 g rj k1','sp ru m','h6 rj e k2','sf rc','sq h8 rj','h1 w g rl'],
+unha:['h0 g rt','h3 rd e k1','h8 ra l','sp ru m','h7 rd l e','sf rt m k1','h2 ro b','h5 g rc','h0 m o rb','sk rd e k2','h1 g rt','h3 w rj l','h0 w b rb','h8 rb l','sg ro','sc w rd e','h2 b rj k1','sf h3 rc l','h1 m rc','h4 g rs'],
+directo:['h9 rd l','h6 g rj','sg rs','h5 g rt','sh rj b','sr h7 w rd e l','h1 w g rt','h3 ra e k1','sh h2 ro k2','h4 rc l','h2 rj','h8 rs','sw g rj','h5 g rl','h0 rt m','sh h3 rj','sf rb m','h9 w g rd','h2 g rs','sp h8 ru']};
+const escurece=(c,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(c.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('');
+function retrato(hid,i,a,b){const sp=(RETR[hid]||[])[i];if(!sp)return'';const t=sp.split(' '),has=k=>t.includes(k),q=r=>(t.find(x=>r.test(x))||'')[1],
+  hp=q(/^h\d$/),hat=q(/^s[a-z]$/),out=q(/^r[a-z]$/),k=+(q(/^k\d$/)||0),N='#0b0a0a',C='#3d3836',S=['#f1e6d6','#d2ac88','#8e6548'][k],HC=has('w')?'#a8a097':N,HT='#161312',K=a,K2=escurece(a,.62),
+  c=(x,y,r,f,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`,sm=(d,o=.22)=>P(d,'#000',`opacity="${o}"`),l=(d,col,w)=>`<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
+  const SH='M134 186Q138 170 160 167L184 161H216L240 167Q262 170 266 186Z';let o='';
+  // detrás da cabeza
+  o+={4:P('M169 186V100Q169 67 200 67Q231 67 231 100V186Z',HC),9:P('M167 186Q160 152 168 130Q162 100 175 82Q187 67 200 67Q213 67 225 82Q238 100 232 130Q240 152 233 186Z',HC),5:c(200,66,11,HC),6:c(200,90,33,HC)+c(176,104,14,HC)+c(224,104,14,HC)+c(184,76,14,HC)+c(216,76,14,HC),8:P('M222 84Q246 92 242 128Q238 150 229 158Q236 128 224 102Z',HC),3:P('M171 140V100Q171 68 200 68Q229 68 229 100V140Z',HC)}[hp]||'';
+  if(out==='p')o+=c(200,112,41,'#d8d0c3')+sm('M200 71A41 41 0 0 1 200 153Z',.18)+c(200,112,33,N);
+  // ombreiros
+  o+=out==='l'?P(SH,'#ece5d9')+sm('M200 161H216L240 167Q262 170 266 186H200Z',.2):P(SH,N)+P('M134 186Q138 170 160 167L184 161H200V186Z',C);
+  // pescozo
+  if(out!=='p'&&out!=='j')o+=R(190,144,20,22,S)+sm('M190 150Q200 158 210 150V144H190Z',.28)+sm('M200 150H210V166H200Z',.2);
+  o+={t:P('M186 161L200 186L214 161Z','#f4efe6')+sm('M200 161V186L214 161Z',.18)+P('M196.5 165H203.5L205.5 186H194.5Z',K2)+P('M196 163H204L202.5 169H197.5Z',K),
+   b:P('M186 161L200 186L214 161Z','#f4efe6')+sm('M200 161V186L214 161Z',.18)+P('M187 162L200 169L213 162V177L200 171L187 177Z',N)+R(197.5,165.5,5,7,N),
+   d:P('M183 161Q200 184 217 161Z',S)+sm('M200 161V173Q210 170 217 161Z',.2)+[[190,169],[195,173],[200,175],[205,173],[210,169]].map(p=>c(p[0],p[1],1.7,b)).join(''),
+   c:P('M180 169L189 146L201 173Z','#57514d')+P('M220 169L211 146L199 173Z','#1f1c1b'),
+   a:P('M178 186V170H222V186Z','#e9e2d6')+sm('M200 170H222V186H200Z',.16)+P('M178 170L186 161H190.5L183.5 170Z','#e9e2d6')+P('M222 170L214 161H209.5L216.5 170Z','#cfc8bc'),
+   u:R(187,158,26,6,K2)+c(200,171,2.3,K)+c(200,180,2.3,K)+P('M146 171L164 166L165 170L147 175Z',K)+P('M254 171L236 166L235 170L253 175Z',K2),
+   s:P('M183 156Q200 168 217 156V170Q200 182 183 170Z',K2)+sm('M200 163Q209 162 217 156V170Q209 176 200 177Z',.2)+P('M203 173L216 172L213 186H202Z',K2),
+   p:P('M176 173Q177 158 200 158Q223 158 224 173Q200 184 176 173Z','#d8d0c3')+sm('M200 158Q223 158 224 173Q212 178 200 179Z',.18)+R(199,178,2,8,K),
+   j:R(188,149,24,17,C)+R(200,149,12,17,N)+l('M189 154H211M189 159H211','#000',.8),
+   l:P('M187 161L200 186L213 161Z','#2a2624')+R(224,171,2.6,11,K),
+   o:P('M172 186L180 164H188L183 186Z',K2)+P('M228 186L220 164H212L217 186Z',escurece(a,.45))+c(184,170,2,b)+c(216,170,2,b)}[out]||'';
+  // cabeza
+  o+=`<ellipse cx="173.5" cy="118" rx="4.5" ry="8" fill="${S}"/><ellipse cx="226.5" cy="118" rx="4.5" ry="8" fill="${S}"/>`+sm('M226.5 110A4.5 8 0 0 1 226.5 126A4.5 8 0 0 1 226.5 110Z',.3)
+   +P('M175 106A25 30 0 0 1 225 106Q225 138 200 152Q175 138 175 106Z',S)+sm('M200 76A25 30 0 0 1 225 106Q225 138 200 152Z',k?.28:.19)
+   +P('M182 113Q189 108 196 113Q189 115 182 113ZM204 113Q211 108 218 113Q211 115 204 113Z',N)+P('M180 105Q188 100 197 104L196 106Q188 103 181 107ZM203 104Q212 100 220 105L219 107Q212 103 204 106Z',has('w')&&!k?'#6f6861':N)+sm('M200 115L197 129H202Z',.4);
+  if(has('l'))o+=l('M182.5 112.5L179 110M217.5 112.5L221 110',N,1.3)+P('M193.5 139Q197 136 200 137.5Q203 136 206.5 139Q200 145.5 193.5 139Z','#b3323a');
+  else if(!has('b'))o+=l('M194 141Q200 143.5 206 141',N,1.5);
+  if(has('b'))o+=P('M176.5 120Q177 147 200 156Q223 147 223.5 120Q219 135 209 134Q200 130 191 134Q181 135 176.5 120Z',HC)+l('M195 142H205',has('w')?'#4a4541':'#3d3836',1.4);
+  else if(has('m'))o+=P('M188 136Q200 128.5 212 136Q200 133 188 136Z',HC);
+  if(has('g'))o+=c(189,113,8.2,'rgba(255,255,255,.2)',`stroke="${N}" stroke-width="1.8"`)+c(211,113,8.2,'rgba(255,255,255,.2)',`stroke="${N}" stroke-width="1.8"`)+l('M197.2 112Q200 110.5 202.8 112M180.8 112L175.5 110M219.2 112L224.5 110',N,1.6);
+  if(has('o'))o+=c(211,113,8.6,'rgba(255,255,255,.22)',`stroke="${b}" stroke-width="2"`)+l('M219 117Q226 132 220 152',N,1);
+  // peiteado por diante
+  o+={0:P('M175 111V100Q174 71 200 70Q226 71 225 100V111H222.4Q222.4 99 214 91Q206 97 195 93.5Q185 90.5 180 96.5Q177.6 102 177.6 111Z',HC),
+   1:P('M174.6 116V103Q175 96 178.4 93V111Z',HC)+P('M225.4 116V103Q225 96 221.6 93V111Z',HC),
+   2:P('M175 110V100Q174 72 200 71Q226 72 225 100V110H222.5Q222 96 212 91Q200 88 188 91Q178 96 177.5 110Z',HC),
+   3:P('M176 105Q176 78 200 76Q224 78 224 105Q212 99.5 200 99.5Q188 99.5 176 105Z',HC),
+   4:P('M175.5 112Q174 80 200 75Q226 80 224.5 112Q220 92 200 86Q180 92 175.5 112Z',HC),
+   5:P('M175.5 112Q174 80 200 75Q226 80 224.5 112Q220 92 200 86Q180 92 175.5 112Z',HC),
+   6:P('M175 106Q175 76 200 74Q225 76 225 106Q213 92 200 92Q187 92 175 106Z',HC),
+   7:P('M174.5 114Q170 73 200 70Q230 73 225.5 114Q224 101 216 96Q209 104 200 96Q191 104 184 96Q176 101 174.5 114Z',HC),
+   8:P('M175.5 110Q174 76 200 73Q226 76 224.5 110Q220 92 204 89Q186 88 175.5 110Z',HC),
+   9:P('M175.5 112Q173 80 200 75Q227 80 224.5 112Q221 93 207 88Q188 87 175.5 112Z',HC)}[hp]||(hat&&!'kwc'.includes(hat)?P('M174.6 116V101H178V111Z',HC)+P('M225.4 116V101H222V111Z',HC):'');
+  o+={f:`<ellipse cx="200" cy="90" rx="39" ry="7" fill="${HT}"/>`+P('M177 89Q175 63 190 60Q200 66 210 60Q225 63 223 89Z',HT)+R(177,82,46,6,K2),
+   c:P('M172 106Q168 66 200 64Q232 66 228 106Q214 97 200 97Q186 97 172 106Z',HT)+P('M172.5 98Q186 89.5 200 89.5Q214 89.5 227.5 98L228 106Q214 97 200 97Q186 97 172 106Z',K2),
+   b:`<ellipse cx="204" cy="77" rx="31" ry="13" transform="rotate(-10 204 77)" fill="${HT}"/>`+R(199,61,4,6,HT)+P('M176 90Q200 81 224 87L224.5 92Q200 86.5 176 94.5Z',HT),
+   g:P('M174 94Q174 70 200 68Q228 70 228 90L238 97Q218 100 200 95Q186 93 174 94Z',HT)+c(201,69.5,2.6,K2),
+   p:P('M175 90Q170 68 200 64Q230 68 225 90Z',HT)+R(175.5,84,49,6,K2)+P('M177 91Q200 97 223 91Q218 103 200 103Q182 103 177 91Z',HT)+c(200,76.5,4,b),
+   x:P('M179 95V82Q169 79 173 71Q178 63 189 68Q200 61 211 68Q222 63 227 71Q231 79 221 82V95Z','#f4efe6')+sm('M200 64.5Q206 64.5 211 68Q222 63 227 71Q231 79 221 82V95H200Z',.16)+sm('M179 88H221V91H179Z',.2),
+   h:l('M173 112Q170 68 200 66Q230 68 227 112',HT,4)+`<rect x="166.5" y="106" width="9" height="19" rx="3" fill="${K2}"/><rect x="224.5" y="106" width="9" height="19" rx="3" fill="${K2}"/>`+l('M171 124Q172 141 189 142',HT,2.2)+c(190.5,142,2.8,HT),
+   k:P('M173 108Q168 66 200 64Q232 66 227 108Q216 92 200 92Q184 92 173 108Z',K2)+sm('M200 64Q232 66 227 108Q216 92 200 92Z',.2)+c(200,90,4.5,b),
+   w:P('M173.5 103Q170 66 200 64Q230 66 226.5 103Q200 94 173.5 103Z',K2)+P('M173 96Q200 87 227 96L226.5 104.5Q200 95.5 173.5 104.5Z',escurece(a,.42))+c(200,60,7,escurece(a,.42)),
+   r:P('M184 85L190 72L195 82L200 66L205 82L210 72L216 85Z',b),
+   q:R(175,86.5,50,5,HT)+c(188,89,8,'#9fb3bd',`stroke="${HT}" stroke-width="2.6"`)+c(212,89,8,'#9fb3bd',`stroke="${HT}" stroke-width="2.6"`)}[hat]||'';
+  if(has('e'))o+=c(174,128.5,2.8,b)+c(226,128.5,2.8,b);
+  return o}
+function medalla(i,letra,tam=40,hid){const[a,b]=MC[i%20],k=i%4,oct='M12 1H28L39 12V28L28 39H12L1 28V12Z',r=hid?retrato(hid,i,a,b):'';
   const m=[raios(20,20,8,30,0,360,b,.22),P('M20 1H28L39 12V28L28 39H20Z',b,'opacity=".2"'),P('M1 28L20 14L39 28L28 39H12ZM1 18L20 4L39 18V21L20 8L1 21Z',b,'opacity=".2"'),raios(20,42,9,48,180,360,b,.22)][k];
-  return`<svg class="med" width="${tam}" height="${tam}" viewBox="0 0 40 40" aria-hidden="true">${P(oct,a)}${m}<path d="M13.5 4.5H26.5L35.5 13.5V26.5L26.5 35.5H13.5L4.5 26.5V13.5Z" fill="none" stroke="${b}" stroke-width="1.2" opacity=".7"/><text x="20" y="27.5" text-anchor="middle" font-family="Federo,serif" font-size="21" fill="${b}">${letra}</text></svg>`}
+  return`<svg class="med" width="${tam}" height="${tam}" viewBox="0 0 40 40" aria-hidden="true">${P(oct,a)}${m}${r?`<clipPath id="oc"><path d="${oct}"/></clipPath><g clip-path="url(#oc)"><g transform="scale(.33333) translate(-140 -66)">${r}</g></g><path d="${oct}" fill="none" stroke="${b}" stroke-width="1.2" opacity=".55"/>`:`<path d="M13.5 4.5H26.5L35.5 13.5V26.5L26.5 35.5H13.5L4.5 26.5V13.5Z" fill="none" stroke="${b}" stroke-width="1.2" opacity=".7"/><text x="20" y="27.5" text-anchor="middle" font-family="Federo,serif" font-size="21" fill="${b}">${letra}</text>`}</svg>`}
 // Planos para o modo salón: cada lugar ten a súa forma (casa en corte, teatro, tren, base, edificio, prato). Lenzo 160×90.
 // s: as 10 salas na orde de TIPOS · d contorno · l [x,y,ancho] do rótulo · m [x,y de abaixo,ancho] das medallas · o rótulo fóra da sala · g raia que une rótulo e sala · r xiro do rótulo
 const rc=(x,y,w,h,o={})=>({d:`M${x} ${y}h${w}v${h}h${-w}Z`,l:[x+w/2,y+h/2,w-2.6],m:[x+w/2,y+h-1,w-2],...o});
@@ -114,4 +180,4 @@ const PLANOS={
   e:c=>`<circle cx="72" cy="52.5" r="9" fill="none" stroke="${c.a}" stroke-width=".6" opacity=".55"/><circle cx="72" cy="52.5" r="5" fill="${c.a}" opacity=".22"/>`
    +[[138,64],[148,64]].map(([x,y])=>`<rect x="${x}" y="${y}" width="7" height="13" rx="1.4" fill="${c.s}" opacity=".7"/><rect x="${x+1}" y="${y+1.2}" width="5" height="3" fill="${c.g}" opacity=".7"/>`).join('')
    +L2('M47 70.5Q72 77 97 70.5M49 74.5Q72 80.5 95 74.5',c.a,.5,'opacity=".4"')}};
-if(typeof module!=='undefined')module.exports={PORTADA,CORES,portada,medalla,PLANOS};
+if(typeof module!=='undefined')module.exports={PORTADA,CORES,portada,medalla,PLANOS,RETR};
