@@ -15,7 +15,8 @@ const CORES={ // noir: fondos case negros, luz óso e unha soa cor de acento por
  sangue:{f:'#261a20',g:'#0f090c',t:'#f1e7ea',a:'#e2384d',s:'#806a72',n:'#0f090c'},
  gromo:{f:'#20261c',g:'#0b0e09',t:'#eef1e4',a:'#b8e04a',s:'#74806a',n:'#0b0e09'},
  illa:{f:'#1c2a2b',g:'#091112',t:'#f1eee2',a:'#ffa84a',s:'#6b8182',n:'#091112'},
- inverno:{f:'#232733',g:'#0c0e14',t:'#eef1f6',a:'#8fd3e8',s:'#727a8c',n:'#0c0e14'}};
+ inverno:{f:'#232733',g:'#0c0e14',t:'#eef1f6',a:'#8fd3e8',s:'#727a8c',n:'#0c0e14'},
+ deserto:{f:'#2e2419',g:'#120e09',t:'#f3ead8',a:'#ff8a5c',s:'#8a7862',n:'#120e09'}};
 const raios=(x,y,n,r,a0,a1,c,o=1)=>{let p='';for(let i=0;i<n;i++){const d=(a1-a0)/n,A=(a0+d*i)*Math.PI/180,B=(a0+d*(i+.5))*Math.PI/180;p+=`M${x} ${y}L${(x+r*Math.cos(A)).toFixed(1)} ${(y+r*Math.sin(A)).toFixed(1)}L${(x+r*Math.cos(B)).toFixed(1)} ${(y+r*Math.sin(B)).toFixed(1)}Z`}return`<path d="${p}" fill="${c}" opacity="${o}"/>`};
 const R=(x,y,w,h,f,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${e}/>`,P=(d,f,e='')=>`<path d="${d}" fill="${f}" ${e}/>`;
 const PORTADA={
@@ -117,6 +118,10 @@ const PORTADA={
   +P('M70 200Q140 150 250 168Q320 176 350 204Q210 226 70 200Z',c.t)+P('M210 164Q300 170 350 204Q280 214 210 216Z',c.s)
   +P('M236 172Q232 120 250 84L256 86Q242 122 246 172Z',c.g)+[[-40,-6],[-30,-26],[4,-34],[34,-18],[40,6]].map(([dx,dy])=>P(`M253 86Q${253+dx*.6} ${86+dy} ${253+dx} ${86+dy+12}Q${253+dx*.5} ${86+dy*.4+8} 253 86Z`,c.g)).join('')
   +P('M146 190L152 166L158 178L164 160L170 190Z',c.a)+P('M152 190L158 176L164 190Z',c.t)+P('M138 190H178L174 196H142Z',c.g)},
+ deserto(c){return R(0,0,400,260,c.f)+raios(290,84,22,420,0,360,c.g,.5)+`<circle cx="290" cy="84" r="34" fill="${c.t}"/>`
+  +P('M0 176Q90 120 190 164Q270 196 400 140V260H0Z',c.s)+P('M190 164Q270 196 400 140V260H190Z',c.g,'opacity=".35"')+P('M0 214Q120 170 240 206Q320 228 400 196V260H0Z',c.t)+P('M240 206Q320 228 400 196V260H240Z',c.s,'opacity=".6"')
+  +[[96,196,1],[140,200,.8],[58,204,.7]].map(([x,y,k])=>P(`M${x-22*k} ${y}L${x} ${y-30*k}L${x+22*k} ${y}Z`,c.a)+P(`M${x} ${y-30*k}L${x+22*k} ${y}H${x}Z`,c.g,'opacity=".3"')+P(`M${x-5*k} ${y}L${x} ${y-12*k}L${x+5*k} ${y}Z`,c.g)).join('')
+  +P('M196 222L202 204L207 214L212 198L218 222Z',c.a)+P('M190 222H224L220 227H194Z',c.g)},
  inverno(c){return R(0,0,400,260,c.f)+raios(200,60,22,420,0,180,c.g,.5)+`<circle cx="300" cy="50" r="18" fill="${c.t}"/>`
   +P('M0 200L70 110L120 160L190 70L270 170L320 120L400 200V260H0Z',c.s)+P('M190 70L270 170L320 120L400 200V260H190Z',c.g,'opacity=".35"')+P('M190 70L168 100L184 96L192 108L204 96L214 102Z',c.t)+P('M70 110L56 128L68 124L76 132L84 124Z',c.t)
   +P('M0 214Q200 190 400 214V260H0Z',c.t)+P('M200 204Q300 198 400 214V260H200Z',c.s,'opacity=".5"')
