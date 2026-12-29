@@ -152,3 +152,7 @@ body::after{content:"";position:fixed;inset:0;z-index:49;pointer-events:none;bac
 .cont{display:flex;align-items:center;justify-content:center;gap:18px}.cont .b{width:64px;font-size:28px}.cont>b{font:400 46px/1 Federo,serif;color:var(--a);min-width:1.4em;text-align:center}
 @media(min-width:760px){.pag .mos.g3{grid-template-columns:repeat(5,1fr)}}
 .mos.alta .tes{aspect-ratio:1}
+.carta.sel{flex:none;opacity:1}.carta.sel .arte{height:min(20dvh,130px)}.carta.sel div+div{padding:8px 13px 10px}
+.mos.g4{grid-template-columns:repeat(4,1fr)}.mos.g5{grid-template-columns:repeat(5,1fr)}.mos.g4 .tes span{font-size:12.5px;padding:12px 4px 4px}.mos.g5 .tes span{display:none}
+.dous{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}.dous .cont{gap:8px;margin-top:4px}.dous .cont .b{width:48px;min-height:46px;font-size:24px;padding:0}.dous .cont>b{font-size:38px;min-width:1.3em}
+.xsec{color:var(--a);margin-top:10px;font-size:26px}
