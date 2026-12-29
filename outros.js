@@ -7,7 +7,7 @@ const lim=(v,a,b)=>Math.max(a,Math.min(b,v|0||a)),txt=(s,n)=>String(s??'').repla
 const tok=()=>Array.from({length:22},()=>'abcdefghijkmnpqrstuvwxyz23456789'[rnd(32)]).join('');
 const X=(st,id)=>st.xog.find(x=>x.id===id),eu=(st,t)=>t?st.xog.find(x=>x.tok===t):null;
 const NOMES=['Uxía','Brais','Noa','Antón','Sabela','Iago','Antía','Xoel','Carme','Martiño','Lúa','Roi','Icía','Breixo','Alba','Nuno','Marta','Teo','Sira','Leo'];
-const TEMAS={inf:['sangue','gromo','voda','via'],sab:['nave','galeon','travesia','latitude'],sup:['illa','inverno','vontade','deserto']};
+const TEMAS={inf:['sangue','gromo','peste','intruso'],sab:['nave','galeon','caldeiras','xerador'],sup:['illa','inverno','riada','deserto']};
 const DUR={papeis:30,noite:50,amencer:18,debate:150,voto:45,xuizo:14,quenda:50,parte:20,dia:50,achados:35,reparto:50,escuro:20};
 const act=x=>!x.fora&&!x.ko&&!x.morto;
 

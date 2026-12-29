@@ -16,7 +16,12 @@ const CORES={ // noir: fondos case negros, luz óso e unha soa cor de acento por
  gromo:{f:'#20261c',g:'#0b0e09',t:'#eef1e4',a:'#b8e04a',s:'#74806a',n:'#0b0e09'},
  illa:{f:'#1c2a2b',g:'#091112',t:'#f1eee2',a:'#ffa84a',s:'#6b8182',n:'#091112'},
  inverno:{f:'#232733',g:'#0c0e14',t:'#eef1f6',a:'#8fd3e8',s:'#727a8c',n:'#0c0e14'},
- deserto:{f:'#2e2419',g:'#120e09',t:'#f3ead8',a:'#ff8a5c',s:'#8a7862',n:'#120e09'}};
+ deserto:{f:'#2e2419',g:'#120e09',t:'#f3ead8',a:'#ff8a5c',s:'#8a7862',n:'#120e09'},
+ peste:{f:'#24221a',g:'#0e0d09',t:'#efe9d6',a:'#d8c24a',s:'#7d7864',n:'#0e0d09'},
+ intruso:{f:'#221e30',g:'#0c0a14',t:'#eeeaf6',a:'#b58cff',s:'#746d8c',n:'#0c0a14'},
+ caldeiras:{f:'#2c1d18',g:'#120a08',t:'#f4e8de',a:'#ff7a3c',s:'#8a6b5e',n:'#120a08'},
+ xerador:{f:'#14272d',g:'#070f12',t:'#e9f4f3',a:'#6ff0c8',s:'#5f7f86',n:'#070f12'},
+ riada:{f:'#232830',g:'#0c0e12',t:'#eef1ee',a:'#7ec8e3',s:'#6f7884',n:'#0c0e12'}};
 const raios=(x,y,n,r,a0,a1,c,o=1)=>{let p='';for(let i=0;i<n;i++){const d=(a1-a0)/n,A=(a0+d*i)*Math.PI/180,B=(a0+d*(i+.5))*Math.PI/180;p+=`M${x} ${y}L${(x+r*Math.cos(A)).toFixed(1)} ${(y+r*Math.sin(A)).toFixed(1)}L${(x+r*Math.cos(B)).toFixed(1)} ${(y+r*Math.sin(B)).toFixed(1)}Z`}return`<path d="${p}" fill="${c}" opacity="${o}"/>`};
 const R=(x,y,w,h,f,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${e}/>`,P=(d,f,e='')=>`<path d="${d}" fill="${f}" ${e}/>`;
 const PORTADA={
@@ -118,6 +123,37 @@ const PORTADA={
   +P('M70 200Q140 150 250 168Q320 176 350 204Q210 226 70 200Z',c.t)+P('M210 164Q300 170 350 204Q280 214 210 216Z',c.s)
   +P('M236 172Q232 120 250 84L256 86Q242 122 246 172Z',c.g)+[[-40,-6],[-30,-26],[4,-34],[34,-18],[40,6]].map(([dx,dy])=>P(`M253 86Q${253+dx*.6} ${86+dy} ${253+dx} ${86+dy+12}Q${253+dx*.5} ${86+dy*.4+8} 253 86Z`,c.g)).join('')
   +P('M146 190L152 166L158 178L164 160L170 190Z',c.a)+P('M152 190L158 176L164 190Z',c.t)+P('M138 190H178L174 196H142Z',c.g)},
+ peste(c){return R(0,0,400,260,c.f)+`<circle cx="200" cy="112" r="92" fill="${c.a}"/>`+raios(200,112,22,330,0,360,c.g,.4)+`<circle cx="200" cy="112" r="78" fill="${c.a}"/>`
+  +P('M96 260Q104 176 164 160H236Q296 176 304 260Z','#000')+P('M200 160H236Q296 176 304 260H200Z',c.f,'opacity=".35"')
+  +P('M158 150Q152 92 200 86Q248 92 242 150Q222 166 200 166Q178 166 158 150Z','#000')+`<ellipse cx="200" cy="92" rx="66" ry="11" fill="#000"/>`+P('M168 90Q170 52 200 50Q230 52 232 90Z','#000')+R(168,80,64,7,c.s)
+  +P('M176 122Q200 112 224 122L206 196Q200 204 194 196Z',c.t)+P('M200 116Q213 116 224 122L206 196Q203 200 200 201Z',c.g,'opacity=".3"')+`<circle cx="182" cy="118" r="10" fill="${c.g}"/><circle cx="218" cy="118" r="10" fill="${c.g}"/><circle cx="182" cy="118" r="5.5" fill="${c.a}"/><circle cx="218" cy="118" r="5.5" fill="${c.a}"/>`
+  +R(296,150,4,60,c.s)+P('M284 210H312L308 244H288Z',c.g)+P('M290 214H306L304 238H292Z',c.a)+`<circle cx="298" cy="226" r="34" fill="${c.a}" opacity=".14"/>`},
+ intruso(c){const tr=[...Array(7)].map((_,i)=>{const y=196+i*i*1.6+i*4,w=70+i*26;return P(`M${200-w} ${y}H${200+w}V${y+3+i}H${200-w}Z`,c.s,'opacity=".7"')}).join('');
+  return R(0,0,400,260,c.f)+[[40,30],[90,60],[140,24],[260,40],[320,22],[360,70],[30,100],[372,130]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${1+i%2}" fill="${c.t}"/>`).join('')
+  +P('M0 196L60 150L110 178L160 140V196ZM400 196L340 146L290 180L240 142V196Z',c.g,'opacity=".7"')+R(0,196,400,64,c.t)+P('M200 196H400V260H200Z',c.s,'opacity=".4"')+tr+P('M176 260L192 196H196L186 260ZM224 260L208 196H204L214 260Z',c.g)
+  +P('M200 100L60 196H120Z',c.a,'opacity=".16"')+P('M200 100L340 196H280Z',c.a,'opacity=".16"')
+  +P('M140 196V96Q140 60 200 58Q260 60 260 96V196Z','#000')+P('M200 58Q260 60 260 96V196H200Z',c.f,'opacity=".4"')+R(184,30,32,30,'#000')+R(180,26,40,7,c.s)
+  +`<circle cx="200" cy="104" r="26" fill="${c.g}"/><circle cx="200" cy="104" r="19" fill="${c.a}"/><circle cx="200" cy="104" r="9" fill="${c.t}"/>`+R(152,142,34,22,c.g)+R(214,142,34,22,c.g)+R(158,147,22,12,c.s)+R(220,147,22,12,c.a)
+  +P('M128 196H272L288 216H112Z',c.s)+P('M200 196H272L288 216H200Z',c.g,'opacity=".35"')+`<circle cx="160" cy="178" r="6" fill="${c.t}"/><circle cx="240" cy="178" r="6" fill="${c.t}"/>`},
+ caldeiras(c){const rb=[...Array(12)].map((_,i)=>{const A=i*Math.PI/6;return`<circle cx="${(170+82*Math.cos(A)).toFixed(1)}" cy="${(140+82*Math.sin(A)).toFixed(1)}" r="4.5" fill="${c.g}"/>`}).join('');
+  return R(0,0,400,260,c.f)+raios(170,140,20,360,0,360,c.g,.5)+R(0,222,400,38,c.g)+R(0,0,400,26,c.g)+R(20,26,16,196,c.s)+P('M28 26H36V222H28Z',c.g,'opacity=".4"')+R(0,60,56,12,c.s)
+  +`<circle cx="170" cy="140" r="96" fill="${c.s}"/>`+P('M170 44A96 96 0 0 1 170 236Z',c.g,'opacity=".35"')+rb+`<circle cx="170" cy="140" r="62" fill="${c.g}"/><circle cx="170" cy="140" r="52" fill="${c.a}"/>`
+  +P('M134 176Q146 132 170 150Q160 118 178 100Q184 128 204 132Q198 156 210 176Q190 190 170 188Q150 190 134 176Z',c.t)+P('M118 140H222',`none" stroke="${c.g}" stroke-width="7`)+P('M170 88V192',`none" stroke="${c.g}" stroke-width="7`)
+  +R(292,26,18,120,c.s)+R(280,140,42,10,c.s)+`<circle cx="320" cy="92" r="38" fill="${c.t}"/><circle cx="320" cy="92" r="31" fill="${c.g}"/>`+P('M320 92L342 74',`none" stroke="${c.a}" stroke-width="5" stroke-linecap="round`)+`<circle cx="320" cy="92" r="5" fill="${c.t}"/>`+P('M336 66A31 31 0 0 1 351 92H343A23 23 0 0 0 331 72Z',c.a)
+  +P('M300 222V176H360V222Z',c.s)+P('M330 176H360V222H330Z',c.g,'opacity=".35"')+P('M312 176Q306 150 322 138Q318 156 332 160Q344 150 340 132Q358 150 348 176Z',c.t,'opacity=".5"')},
+ xerador(c){const au=(y,o)=>P(`M0 ${y}Q60 ${y-34} 120 ${y-8}T240 ${y-18}T400 ${y-30}V${y+26}Q320 ${y+4} 240 ${y+16}T120 ${y+22}T0 ${y+30}Z`,c.a,`opacity="${o}"`);
+  return R(0,0,400,260,c.g)+au(70,.5)+au(104,.22)+[[40,26],[110,14],[300,20],[360,44],[220,34]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.4" fill="${c.t}"/>`).join('')
+  +P('M0 200Q100 176 200 192T400 184V260H0Z',c.t)+P('M200 192Q300 196 400 184V260H200Z',c.s,'opacity=".45"')
+  +R(118,40,5,156,c.s)+P('M120 44L60 196M120 44L182 196M120 96L84 196M120 96L158 196',`none" stroke="${c.s}" stroke-width="1.6`)+P('M96 40H146L140 52H102Z',c.s)+`<circle cx="120" cy="36" r="6" fill="${c.a}"/><circle cx="120" cy="36" r="16" fill="${c.a}" opacity=".25"/>`
+  +P('M214 198V160Q262 128 310 160V198Z',c.f)+P('M262 142Q288 146 310 160V198H262Z',c.g,'opacity=".4"')+R(232,166,22,18,c.a)+R(270,166,22,32,c.g)+`<circle cx="243" cy="175" r="30" fill="${c.a}" opacity=".16"/>`
+  +P('M330 198V176H366V198Z',c.s)+R(336,164,8,12,c.s)+[[20,150],[70,120],[330,110],[380,150],[180,90],[290,70]].map(([x,y])=>P(`M${x} ${y}l16 -5`,`none" stroke="${c.t}" stroke-width="1.6" stroke-linecap="round" opacity=".6`)).join('')},
+ riada(c){const on=(y,o)=>P(`M0 ${y}Q25 ${y-7} 50 ${y}T100 ${y}T150 ${y}T200 ${y}T250 ${y}T300 ${y}T350 ${y}T400 ${y}V260H0Z`,c.a,`opacity="${o}"`);
+  return R(0,0,400,260,c.f)+raios(310,60,20,420,60,300,c.g,.5)+`<circle cx="310" cy="60" r="26" fill="${c.t}"/>`+[[0,0],[1,0]].map(()=>'').join('')
+  +[[36,0],[92,10],[148,4],[204,14],[260,2],[352,8]].map(([x,y])=>P(`M${x} ${y}l-10 34`,`none" stroke="${c.s}" stroke-width="1.6" stroke-linecap="round" opacity=".55`)).join('')
+  +R(120,120,150,80,c.t)+P('M195 120H270V200H195Z',c.g,'opacity=".3"')+P('M100 124L195 62L290 124Z',c.s)+P('M195 62L290 124H195Z',c.g,'opacity=".35"')+R(226,70,16,34,c.s)+R(140,138,26,26,c.g)+R(222,138,26,26,c.a)+P('M222 138H248V164H222Z',c.a)
+  +`<circle cx="235" cy="151" r="30" fill="${c.a}" opacity=".15"/>`+on(176,.9)+P('M0 176H400V260H0Z',c.g,'opacity=".55"')+on(200,.35)+on(226,.25)
+  +P('M40 196H104L96 210H48Z',c.t)+P('M72 196H104L96 210H72Z',c.g,'opacity=".3"')+P('M64 196L58 170',`none" stroke="${c.t}" stroke-width="3" stroke-linecap="round`)+[188,206,224].map((y,i)=>R(300-i*14,y,60+i*28,2.5,c.t,'opacity=".45"')).join('')
+  +P('M318 190L330 176H352L340 190Z',c.s)+R(332,160,3,18,c.s)},
  deserto(c){return R(0,0,400,260,c.f)+raios(290,84,22,420,0,360,c.g,.5)+`<circle cx="290" cy="84" r="34" fill="${c.t}"/>`
   +P('M0 176Q90 120 190 164Q270 196 400 140V260H0Z',c.s)+P('M190 164Q270 196 400 140V260H190Z',c.g,'opacity=".35"')+P('M0 214Q120 170 240 206Q320 228 400 196V260H0Z',c.t)+P('M240 206Q320 228 400 196V260H240Z',c.s,'opacity=".6"')
   +[[96,196,1],[140,200,.8],[58,204,.7]].map(([x,y,k])=>P(`M${x-22*k} ${y}L${x} ${y-30*k}L${x+22*k} ${y}Z`,c.a)+P(`M${x} ${y-30*k}L${x+22*k} ${y}H${x}Z`,c.g,'opacity=".3"')+P(`M${x-5*k} ${y}L${x} ${y-12*k}L${x+5*k} ${y}Z`,c.g)).join('')
@@ -146,7 +182,15 @@ voda:['sr w b rf','sv c3 rd l e','sj c2 rr xf','sa rg m k1','se ri b1 xa','h13 c
 nave:['so re h0 k1','k6 vb re h14','k7 vn h14 re l','sh h5 c2 ru l','k4 v1 h14 rj','sq h17 c3 ra xf','h6 k2 re g1','k6 vb sg ru h14','h15 c1 rj e','k3 vo h3 c4 re','h10 w ru m g','so re h13 k2 l','k7 v1 vn h14 ru','h12 c2 ra xk','k4 vo h9 c4 rj e1','h14 k1 re b xq','k6 vb rz h14','h7 c3 ru xm l','k3 vh h14 re','sg h0 c1 rz m2'],
 sangue:['h0 rq m','h5 c2 rd l e1','st rb w m1 o','si rd l k1','h10 c1 rw g','h9 c3 rf l','sl rt b1 xp','h13 ra c1 xf','h14 rc xa b2','h15 rq l e k2','sb rs c2 xm','h6 k2 rb','h7 w rd l g3 xa','sf rc m2 xc','h11 c3 ra l','h16 rj c1 xq','su ri','h3 w rt b g5','h12 c2 rk e','sg ro k1 m'],
 illa:['h9 c2 rn xf','sy rz b k1','h6 k2 ro e','h14 rn b1 xq','h13 c3 rz l','sg rj m2 w','h17 c1 rn','h5 w rs l xa g','h10 k1 rz xm','sq h3 c1 ro','h12 c2 rn e1 l','h0 rj b2 k2','sb rs c3 xr','h7 rn m k1 xp','h15 k2 rz l e','h16 c3 ro xk','sx ra m1','h4 w rn b','h11 c1 rj xh','h8 c2 rz g1'],
-inverno:['sz rn b k1','k3 vt h14 rn xq','vo h9 c4 rn l','vh k2 h6 rn e','h13 c2 rn xf l','k3 vt vo h17 rg','se rr w b1','vo h3 c3 rr e1','h14 rn m2 xa k1','k4 vo h15 c4 rr l','sz h7 c1 rn m','vh h12 c2 rr','sa rg k2','k3 h5 vt rn l e','h10 c3 rn xm','k7 v1 h14 rn','h16 w rr xr','k4 vh h0 rn b','h11 c1 rn l','se k1 rn xp']};
+inverno:['sz rn b k1','k3 vt h14 rn xq','vo h9 c4 rn l','vh k2 h6 rn e','h13 c2 rn xf l','k3 vt vo h17 rg','se rr w b1','vo h3 c3 rr e1','h14 rn m2 xa k1','k4 vo h15 c4 rr l','sz h7 c1 rn m','vh h12 c2 rr','sa rg k2','k3 h5 vt rn l e','h10 c3 rn xm','k7 v1 h14 rn','h16 w rr xr','k4 vh h0 rn b','h11 c1 rn l','se k1 rn xp'],
+peste:['se k1 rr l e1','sj h16 c1 k1 rs m xf','h6 c2 k1 ri l xm','sv h9 c2 k1 rn b2','si h5 c1 k1 rd xr','sz h13 rr l xa','h0 c1 k1 rs l e1','h8 c2 k1 ra l xq','sx h10 c2 rg l e','sj h2 c1 k1 rs b1','h7 c1 k2 ra l','sj h17 rn l','sa c2 rd','sv h1 c2 k2 rr m1','h15 k2 rs b2','sz h12 c2 k2 ra b2','su k1 rg l e','su c4 rf m1','h14 c2 k2 ra l','h16 c1 rn l e1'],
+intruso:['sf h9 c1 rb l e','sl h13 k1 rc l','sc h17 c2 k1 rf l e xg','sb h11 c2 rb b','h0 c3 rc l e1 g','sp h6 c3 rf l e xf','h4 k2 rt b2','h7 w rw l','sc h8 c4 rf g1','h16 c3 rb b1','h2 c2 k1 rw b g5 xc','sb h1 ru xr','h14 k1 rb l o','h10 c2 rw xp','st h12 c4 k1 ru l xq','h5 c1 k1 rb l e xm','h3 w rc b1 xa','h15 k1 ru','sc h9 rb l','h13 c3 rc l'],
+caldeiras:['h6 k1 ru l xp','h17 c2 k1 ra l e','sy h0 c2 k1 rw m1 xn','h12 c3 k2 rz b','sx h11 w rj l e','h15 c1 k1 rz l g1','h9 c3 rj l e xc','h7 c1 rm m2 xm','sx h16 c3 k1 ra l g','h3 c4 k2 rw l e','h8 c1 rz l','sq h10 k2 rw m1','sp h2 c2 rm xa','sq h13 w rj l','h4 c1 k1 ru l','sg h14 w ra l xq','sg h5 k2 ru m2 xf','sq h1 c3 k2 ro l e','sp h6 c1 k1 rw m1','sm h17 c3 k1 rm l e'],
+xerador:['sk h14 rh l e','sw h5 c2 k1 rz xn','sk h13 c3 k1 rj m xa','h15 c2 k1 rz l e1','h7 c2 rl g','sk h8 k1 rk b2 o xm','sw h6 c1 k1 rl l e g3','sq h11 c2 k1 rj l xq','sh h9 c2 k2 rz l xk','h4 c3 k1 rp l g4 xh','h0 k1 rk l','h17 rl b1','sq h10 c2 rk l xf','sh h1 c2 k1 ra l e','h12 w rj','h2 c1 k1 ra m2','sw h16 c2 rj b1','sw h3 c1 k1 rk m','sh h14 k2 rp l e','h5 c1 rh l e1'],
+riada:['h13 c1 k1 ro b2','h1 c1 rs l xq','sg h9 rw xp','h8 c2 ra l xr','sl h14 rc m g5','h5 rz xk','sb h12 ra b2','sf h2 rc l xm','si h16 c3 k2 rz l e1 xf','sl h11 c1 ra l e xa','h15 c3 k1 rc m1 g4','sb h7 c1 k2 rw m1 g3','sf h10 k1 ro l','si h4 c2 k1 rs l','h3 c2 k1 rz','sg h17 ra l e','sb h6 w k1 rc m2','sf h0 k1 rw b2','h13 c2 k1 ro l','h1 k1 rc l e'],
+gromo:['sg h9 k2 rz m xk','sh h3 rh m','sk h2 rk b xm','sb h15 c2 rz l e1 xq','sg h5 c2 k1 ro l','sh h7 c1 k1 rj l e','h8 ra xh','h1 ro l g xf','sh h13 c2 k1 rj m1 xa','sk h17 c1 k1 rl l e o','h0 c4 rv m1 g3 xn','sk h12 ra b2 g1','sh h10 rl l','sh h11 k1 rv b2','h14 c3 rh l e1','sb h6 rk l','sg h4 c4 rz l e1','sg h16 k1 rh m2','sk h9 c2 k2 rv b1','sb h3 c1 k1 rz l'],
+galeon:['h4 k1 rz l e1','sb h13 c1 k1 ro b2 xp','sz h2 w rz b','sf h9 c2 k1 rn m1','sy h0 c2 k1 ru l e xa','h16 c4 rr l xr','sz h17 rm l','h15 c2 k1 rr l','h3 w rs l xq','h12 w k1 rz b2 xm','h1 c2 k1 rn b','h10 c1 rm l xf','h14 c1 k2 rn l','h8 w rs','h6 w k2 rr l e','sf h7 c1 k1 rs l e1','sy h5 w ru m2','h11 w k1 ro','sz h4 c3 ru m2','h13 rr b2'],
+deserto:['se c1 k1 rn l xf','su c1 k1 rf xq','si h0 rn','sz h5 c2 rr l','se k2 rs l e','h11 c1 rr l e xa','si h16 ri xm','sz h17 w k2 rn l','h15 c3 k1 rf m2','su k2 rs b xr','si h9 c1 rn l e1','h6 c2 rf l e','se k2 rn m1','h7 c1 rf b1','h10 k1 rs b1','h14 w k1 rn b1','h3 c3 ri l e1','si h13 c2 k2 rs l','si h2 c2 rr l e1','sz h4 w k2 ri l']};
 const escurece=(c,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(c.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('');
 function retrato(hid,i,a,b,mais){const sp=(RETR[hid]||[])[i];if(!sp)return'';const t=(mais?mais.split(' '):[]).concat(sp.split(' ')),has=k=>t.includes(k),q=r=>{const z=t.find(x=>r.test(x));return z?z.slice(1):''},si=Object.keys(RETR).indexOf(hid),
   hp=q(/^h\d+$/),hat=q(/^s[a-z]$/),out=q(/^r[a-z]$/),k=+(q(/^k\d$/)||0),N='#0b0a0a',C='#3d3836',S=['#f1e6d6','#d2ac88','#8e6548','#8fae7a','#9fb2c4','#dfe1e6','#aeb6bb','#b79bd6'][k],MQ=has('vb'),HT='#161312',K=a,K2=escurece(a,.62),K3=escurece(a,.42),W='#f4efe6',
