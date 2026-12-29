@@ -126,3 +126,7 @@ body::after{content:"";position:fixed;inset:0;z-index:49;pointer-events:none;bac
 @media print{body::before,body::after{display:none}}
 .cartel.tx{padding:8px}.cartel.tx .cod{font-size:24px}.cartel.tx .qr{width:120px;margin:auto}
 @media print{.cartel.tx{width:30%;margin:1%;padding:8px}.cartel.tx .qr{width:38mm}.cartel.tx .cod{font-size:22px}}
+.icas{position:absolute;inset:0;z-index:1;background:rgba(0,0,0,.78);display:grid;place-content:center;justify-items:center;gap:2.2vh;padding-bottom:26vh;opacity:0;animation:icas linear both}.icas svg{width:min(46vw,38vh);height:auto}.icas small{font:500 clamp(13px,2.2vh,26px)/1.2 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--a)}
+@keyframes icas{0%{opacity:0}4%{opacity:1}96%{opacity:1}100%{opacity:0}}.icas .roda{transform-box:fill-box;transform-origin:center;animation:iroda 2.6s linear infinite;animation-play-state:var(--ps,running)}@keyframes iroda{to{transform:rotate(360deg)}}.icas .rec{animation:irec 1.2s steps(1) infinite}@keyframes irec{50%{opacity:.15}}
+.icap.icx{color:var(--t)}
+@media(prefers-reduced-motion:reduce){.icas{display:none}}
