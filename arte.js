@@ -69,51 +69,84 @@ const NOIR=`<radialGradient id="vin" cx=".5" cy=".46" r=".72"><stop offset=".5" 
 const portada=(id,cls='')=>`<svg class="portada ${cls}" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${PORTADA[id](CORES[id])}${NOIR}</svg>`;
 // Medallóns: unha placa déco por personaxe, sempre a mesma cor para a mesma persoa dentro da partida
 const MC=[['#e65f4b','#fff1d8'],['#2f7fb8','#e9f6ff'],['#e9b23a','#3a2405'],['#4a9b6a','#f0ffe9'],['#8a5bb0','#fbeeff'],['#d9708f','#fff0f4'],['#2b9c9c','#eaffff'],['#b0632c','#ffeedd'],['#6b7fd1','#f0f3ff'],['#98a63a','#1f2505'],['#c2453f','#ffe9e0'],['#38597a','#e6f2ff'],['#e8894a','#381703'],['#5e7d57','#f2ffea'],['#a83f7c','#ffeaf6'],['#5db4d6','#06283a'],['#7b5140','#ffeede'],['#c8a2e0','#2b1140'],['#3f8f86','#eafffb'],['#d5c25a','#2e2804']];
-// Retratos: mesmo debuxo ca o mordomo da portada (metade en luz, metade en sombra). Cada personaxe ármase con pezas:
-// h0-9 peiteado · s? sombreiro · r? roupa · k1 k2 ton de pel · w canas · m bigote · b barba · g lentes · o monóculo · e pendentes · l beizos pintados
+// Retratos: mesmo debuxo ca o mordomo da portada (metade en luz, metade en sombra). Cada personaxe ármase con pezas escollidas á man
+// (peiteado h, sombreiro s, roupa r, pel k, cor do pelo c/w, barba b, bigote m, lentes g, extras x) e o resto (forma da cara, ollos, cellas, nariz, boca,
+// inclinación da cabeza, ombreiros) sae do seu número, para que non haxa dúas caras iguais na mesma historia.
 const RETR={
-vontade:['h1 w g rt m','sb h3 rs l','h0 rt b','h7 rd l e','sg h2 rs m','h2 g rj','h5 rd l e','h0 w o rb','sk ra l','h0 rt m','h4 rj g k1','h2 rb m','h3 rc l','h1 w g rl b','h2 w m rc','sc ra l','h5 w g rc','h6 g ra k1','sk rd e l','sp h2 ru k2'],
-telon:['h0 b rc','h3 rd l','sh h2 rj','h6 g rs','h1 rb m','h0 w g rt','h5 w g ra','sg h2 ro b','h8 rj l','h1 w g rs','h5 rd e l k1','sw rj k2','h7 rs l e','h9 w rd l','sf rt m','sp h2 ru','h2 w g rj','h4 g rc','sc rd e l','h5 w g rc'],
-via:['h1 o rt m','sc rc l','h2 g rs','sr h5 w rd e l','sg h2 rs m','sq ro b k1','sx h8 ra','h2 w m ru','sb h3 rj k1','h9 w g rc','sf h0 rt','h8 g rl','h0 rb','h4 rj l','h1 w g rl b','h6 rc k2','h7 g rd','sp ru m','h2 o rb','sk ro e k2'],
-latitude:['sw b rp','h2 g rj k2','sh h2 rj m','sk ra l k1','sw g rp k1','h5 g rl','sg ro b','h3 rl k1','h0 w rt','sb rs m k2','h9 rp l','h1 w b rj','sk rp k1','sw w b rs','h8 g rj k1','sp ru m','h6 rj e k2','sf rc','sq h8 rj','h1 w g rl'],
-unha:['h0 g rt','h3 rd e k1','h8 ra l','sp ru m','h7 rd l e','sf rt m k1','h2 ro b','h5 g rc','h0 m o rb','sk rd e k2','h1 g rt','h3 w rj l','h0 w b rb','h8 rb l','sg ro','sc w rd e','h2 b rj k1','sf h3 rc l','h1 m rc','h4 g rs'],
-directo:['h9 rd l','h6 g rj','sg rs','h5 g rt','sh rj b','sr h7 w rd e l','h1 w g rt','h3 ra e k1','sh h2 ro k2','h4 rc l','h2 rj','h8 rs','sw g rj','h5 g rl','h0 rt m','sh h3 rj','sf rb m','h9 w g rd','h2 g rs','sp h8 ru']};
+vontade:['h1 w g1 rw m xn','sb h3 c2 rs l','h0 b rt x1 xc','h7 c3 rf l e1','sg c1 rv m2','h16 g rj c1','h5 rd l e xr','st w o rb m1','sn c2 ra xf','h10 rb m xc','h4 rk g k1','h14 rw b1','h17 c3 rh e l','h1 w g rl b xk','sl m2 rc xa','sd h9 c3 ra l','h5 w g1 rt xa','h12 g ra k1','sk rd e1 l k1 xm','sp ru k2 m'],
+telon:['h15 b1 rc','h3 c2 rd l','sh h8 c1 rj xn','h12 g1 rs c1','h1 rb m1','h0 w g rt xc','h5 w g ra xa','sg ro b x1 k1','h16 rj l e','h14 g rs xa','h5 rd e1 l k1 xr','sw rh k2','h10 c4 rs l e','h9 w rf l xa','sf rt m xc','sm h2 ru c2 xf','h2 w g rw b1','h4 c1 g1 rv','si h7 rd e l','h13 w rc g1 xa'],
+via:['sl o rw m1','sc c2 rc l','h10 c3 g rv','sr h5 w rf e1 l xa','sb c1 rz m','sq ro b k1 x1','sx h8 c2 ra','sm w m2 rm xq','h3 rj k1 xh','sd w g rc xa','sf h0 rt g2','h8 c1 g1 rl','h0 c3 rb xr','h16 rk l','h1 w g rl b','su rc b2','h7 c1 g rv e','sp c2 ru m','h15 c1 rw xc m','sk ro e1 k2'],
+latitude:['sw b rp x1 c2','h12 g1 rv k2','sh h10 c2 rj m','sk ra l k1 e1','su g rp k1','h5 c1 g rl xk','sg ro b2 c3 xf','h3 rl k1','h0 w rt xa','sb rs m1 k2 xh','h13 c2 rp l xf','h15 w b rh xa','h16 rz k1','h14 w b rf','h8 g rj k1 e','sm ru m c1','h6 rh e1 k2','sf rc xc g2','sq h17 c3 rj','h1 w g1 rl xa b1'],
+unha:['h0 c1 g1 rt','h11 rk e k1 l','h8 c2 ra l xn','sp ru m2 x1','h7 c3 rf l e1','sf rt m k1 g2','h2 c3 ro b','h5 c1 g rv','h10 m1 rb b1','sk rd e1 k2 l','h14 g rt','h17 c4 rh l e','h15 w b rw','h13 c1 rb l','sw rz x1','sd w rd e1 xa l','h12 b1 rj k1','sf h3 rc l c2','h1 m2 rc xc','h4 c3 rs g xh'],
+directo:['h9 c3 rd l e1','h12 g1 rh c1','sg rz xf c2','h5 g1 rt l','sh rj b c1 x1','sr h7 c4 rf e1 l xa','h1 w g2 rc','h11 c2 ra e k1 l','sh h12 ro k2','h16 rc l e','h10 c3 rv xf','h13 rz xq','sw g1 rh','h3 c1 g rl','h0 rt m1 xc','sh h17 c2 rj','st rb m1 b1','h9 w g rv xa','h2 g rs b2 c1','sm h8 ru x1']};
 const escurece=(c,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(c.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('');
-function retrato(hid,i,a,b){const sp=(RETR[hid]||[])[i];if(!sp)return'';const t=sp.split(' '),has=k=>t.includes(k),q=r=>(t.find(x=>r.test(x))||'')[1],
-  hp=q(/^h\d$/),hat=q(/^s[a-z]$/),out=q(/^r[a-z]$/),k=+(q(/^k\d$/)||0),N='#0b0a0a',C='#3d3836',S=['#f1e6d6','#d2ac88','#8e6548'][k],HC=has('w')?'#a8a097':N,HT='#161312',K=a,K2=escurece(a,.62),
-  c=(x,y,r,f,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`,sm=(d,o=.22)=>P(d,'#000',`opacity="${o}"`),l=(d,col,w)=>`<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
-  const SH='M134 186Q138 170 160 167L184 161H216L240 167Q262 170 266 186Z';let o='';
-  // detrás da cabeza
-  o+={4:P('M169 186V100Q169 67 200 67Q231 67 231 100V186Z',HC),9:P('M167 186Q160 152 168 130Q162 100 175 82Q187 67 200 67Q213 67 225 82Q238 100 232 130Q240 152 233 186Z',HC),5:c(200,66,11,HC),6:c(200,90,33,HC)+c(176,104,14,HC)+c(224,104,14,HC)+c(184,76,14,HC)+c(216,76,14,HC),8:P('M222 84Q246 92 242 128Q238 150 229 158Q236 128 224 102Z',HC),3:P('M171 140V100Q171 68 200 68Q229 68 229 100V140Z',HC)}[hp]||'';
-  if(out==='p')o+=c(200,112,41,'#d8d0c3')+sm('M200 71A41 41 0 0 1 200 153Z',.18)+c(200,112,33,N);
-  // ombreiros
-  o+=out==='l'?P(SH,'#ece5d9')+sm('M200 161H216L240 167Q262 170 266 186H200Z',.2):P(SH,N)+P('M134 186Q138 170 160 167L184 161H200V186Z',C);
-  // pescozo
+function retrato(hid,i,a,b){const sp=(RETR[hid]||[])[i];if(!sp)return'';const t=sp.split(' '),has=k=>t.includes(k),q=r=>{const z=t.find(x=>r.test(x));return z?z.slice(1):''},si=Object.keys(RETR).indexOf(hid),
+  hp=q(/^h\d+$/),hat=q(/^s[a-z]$/),out=q(/^r[a-z]$/),k=+(q(/^k\d$/)||0),N='#0b0a0a',C='#3d3836',S=['#f1e6d6','#d2ac88','#8e6548'][k],HT='#161312',K=a,K2=escurece(a,.62),K3=escurece(a,.42),W='#f4efe6',
+  HC=has('w')?'#a8a097':({1:'#5a3d2b',2:'#8a3b22',3:'#c8ac6e',4:'#e6e0d4'})[q(/^c\d$/)]||(k?N:[N,N,'#3b2a20',N,'#4a3324'][(i+si)%5]),
+  fv=+(q(/^f\d$/)||(i*7+si*3)%5),ev=has('g2')?9:(i*3+si)%5,bv=(i*5+si*2)%5,nv=(i+si)%4,mv=(i*7+si)%5,til=[-4,-2,0,2,4][(i*2+si)%5],om=has('x1')?1:[0,2,0,3][(i+si*2)%4],
+  c=(x,y,r,f,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`,sm=(d,o=.22,e='')=>P(d,'#000',`opacity="${o}" ${e}`),l=(d,col,w,e='')=>`<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${e}/>`,
+  SH=['M134 186Q138 170 160 167L184 161H216L240 167Q262 170 266 186Z','M124 186Q128 167 156 164L184 160H216L244 164Q272 167 276 186Z','M142 186Q146 173 164 169L185 162H215L236 169Q254 173 258 186Z','M138 186Q146 176 166 170L186 162H214L234 170Q254 176 262 186Z'][om],
+  FA=['M175 106A25 30 0 0 1 225 106Q225 138 200 152Q175 138 175 106Z','M174 108A26 28 0 0 1 226 108Q226 136 213 146Q200 153 187 146Q174 136 174 108Z','M175 106A25 30 0 0 1 225 106V132Q224 144 210 150.5H190Q176 144 175 132Z','M177 104A23 29 0 0 1 223 104Q223 140 200 156Q177 140 177 104Z','M174 104A26 29 0 0 1 226 104Q225 128 212 142L200 153L188 142Q175 128 174 104Z'][fv],ex=fv===3?2:0,
+  gh=x=>`<g transform="rotate(${til} 200 150)">${x}</g>`,CL='clip-path="url(#rl)"',CR='clip-path="url(#rr)"';
+  let o='',z='';
+  // detrás da cabeza (xira coa cabeza)
+  z={4:P('M169 186V100Q169 67 200 67Q231 67 231 100V186Z',HC),9:P('M167 186Q160 152 168 130Q162 100 175 82Q187 67 200 67Q213 67 225 82Q238 100 232 130Q240 152 233 186Z',HC),5:c(200,66,11,HC),6:c(200,90,33,HC)+c(176,104,14,HC)+c(224,104,14,HC)+c(184,76,14,HC)+c(216,76,14,HC),
+    8:P('M222 84Q246 92 242 128Q238 150 229 158Q236 128 224 102Z',HC),3:P('M171 140V100Q171 68 200 68Q229 68 229 100V140Z',HC),11:c(168,98,11,HC)+c(232,98,11,HC),12:[[180,82,10],[193,75,11],[207,75,11],[220,82,10],[174,95,8],[226,95,8]].map(p=>c(p[0],p[1],p[2],HC)).join(''),
+    13:[[229,112],[231,124],[230,136],[228,148],[225,160],[222,171]].map((p,j)=>`<ellipse cx="${p[0]}" cy="${p[1]}" rx="${6-j*.4}" ry="7.5" fill="${HC}"/>`).join('')+c(221,179,3,b),
+    15:P('M171 152V100Q171 67 200 67Q229 67 229 100V152Q222 158 217 150V104H183V150Q178 158 171 152Z',HC),16:P('M172 132V100Q172 68 200 68Q228 68 228 100V118Z',HC)}[hp]||'';
+  if(out==='p')z+=c(200,112,41,'#d8d0c3')+sm('M200 71A41 41 0 0 1 200 153Z',.18)+c(200,112,33,N);
+  if(out==='h')z+=P('M166 150Q160 72 200 68Q240 72 234 150Z',K2)+sm('M200 68Q240 72 234 150H200Z',.25);
+  if(hat==='d')z+=`<ellipse cx="200" cy="90" rx="50" ry="10" fill="${HT}"/>`;
+  o+=gh(z);
+  // ombreiros e roupa
+  const lit=(col,cl)=>P(SH,col)+P(SH,cl,CL);
+  o+={l:P(SH,'#ece5d9')+sm(SH,.2,CR),a:lit('#2a2624','#57514d'),w:P(SH,'#e9e2d6')+sm(SH,.2,CR),z:P(SH,'#e9e2d6')+sm(SH,.2,CR)+`<g clip-path="url(#rs)">${l('M120 171H280M120 178H280M120 185H280',N,2.6)}</g>`,f:lit(N,C)}[out]||lit(N,C);
   if(out!=='p'&&out!=='j')o+=R(190,144,20,22,S)+sm('M190 150Q200 158 210 150V144H190Z',.28)+sm('M200 150H210V166H200Z',.2);
-  o+={t:P('M186 161L200 186L214 161Z','#f4efe6')+sm('M200 161V186L214 161Z',.18)+P('M196.5 165H203.5L205.5 186H194.5Z',K2)+P('M196 163H204L202.5 169H197.5Z',K),
-   b:P('M186 161L200 186L214 161Z','#f4efe6')+sm('M200 161V186L214 161Z',.18)+P('M187 162L200 169L213 162V177L200 171L187 177Z',N)+R(197.5,165.5,5,7,N),
+  const cam=P('M186 161L200 186L214 161Z',W)+sm('M200 161V186L214 161Z',.18);
+  o+={t:cam+P('M196.5 165H203.5L205.5 186H194.5Z',K2)+P('M196 163H204L202.5 169H197.5Z',K),
+   b:cam+P('M187 162L200 169L213 162V177L200 171L187 177Z',N)+R(197.5,165.5,5,7,N),
    d:P('M183 161Q200 184 217 161Z',S)+sm('M200 161V173Q210 170 217 161Z',.2)+[[190,169],[195,173],[200,175],[205,173],[210,169]].map(p=>c(p[0],p[1],1.7,b)).join(''),
    c:P('M180 169L189 146L201 173Z','#57514d')+P('M220 169L211 146L199 173Z','#1f1c1b'),
    a:P('M178 186V170H222V186Z','#e9e2d6')+sm('M200 170H222V186H200Z',.16)+P('M178 170L186 161H190.5L183.5 170Z','#e9e2d6')+P('M222 170L214 161H209.5L216.5 170Z','#cfc8bc'),
    u:R(187,158,26,6,K2)+c(200,171,2.3,K)+c(200,180,2.3,K)+P('M146 171L164 166L165 170L147 175Z',K)+P('M254 171L236 166L235 170L253 175Z',K2),
+   m:R(187,158,26,6,K2)+P('M176 163L226 186H212L170 168Z',K)+c(222,172,3,b)+c(230,174,3,b)+P('M146 171L164 166L165 170L147 175Z',b),
    s:P('M183 156Q200 168 217 156V170Q200 182 183 170Z',K2)+sm('M200 163Q209 162 217 156V170Q209 176 200 177Z',.2)+P('M203 173L216 172L213 186H202Z',K2),
    p:P('M176 173Q177 158 200 158Q223 158 224 173Q200 184 176 173Z','#d8d0c3')+sm('M200 158Q223 158 224 173Q212 178 200 179Z',.18)+R(199,178,2,8,K),
    j:R(188,149,24,17,C)+R(200,149,12,17,N)+l('M189 154H211M189 159H211','#000',.8),
    l:P('M187 161L200 186L213 161Z','#2a2624')+R(224,171,2.6,11,K),
-   o:P('M172 186L180 164H188L183 186Z',K2)+P('M228 186L220 164H212L217 186Z',escurece(a,.45))+c(184,170,2,b)+c(216,170,2,b)}[out]||'';
+   o:P('M172 186L180 164H188L183 186Z',K2)+P('M228 186L220 164H212L217 186Z',K3)+c(184,170,2,b)+c(216,170,2,b),
+   f:P('M183 161Q200 180 217 161Z',S)+P('M168 186Q168 166 185 157Q193 172 200 176Q207 172 215 157Q232 166 232 186Z','#d8d0c3')+sm('M200 176Q207 172 215 157Q232 166 232 186H200Z',.2),
+   v:P('M188 160L200 172L186 174Z',W)+P('M212 160L200 172L214 174Z','#d9d2c6')+P('M186 163L200 180L214 163L224 166L200 186L176 166Z',K2),
+   k:P('M186 161Q200 176 214 161Z',S)+P('M183 160L210 186H196L178 165Z',K2)+P('M217 160L190 186H204L222 165Z',K3),
+   h:l('M192 166V180M208 166V180',W,1.6)+P('M180 168Q200 156 220 168Q200 176 180 168Z',K3),
+   w:cam+P('M174 186V169L187 161L200 181L213 161L226 169V186Z','#1f1c1b')+P('M197 164H203L204.5 181H195.5Z',K2),
+   z:''}[out]||'';
   // cabeza
-  o+=`<ellipse cx="173.5" cy="118" rx="4.5" ry="8" fill="${S}"/><ellipse cx="226.5" cy="118" rx="4.5" ry="8" fill="${S}"/>`+sm('M226.5 110A4.5 8 0 0 1 226.5 126A4.5 8 0 0 1 226.5 110Z',.3)
-   +P('M175 106A25 30 0 0 1 225 106Q225 138 200 152Q175 138 175 106Z',S)+sm('M200 76A25 30 0 0 1 225 106Q225 138 200 152Z',k?.28:.19)
-   +P('M182 113Q189 108 196 113Q189 115 182 113ZM204 113Q211 108 218 113Q211 115 204 113Z',N)+P('M180 105Q188 100 197 104L196 106Q188 103 181 107ZM203 104Q212 100 220 105L219 107Q212 103 204 106Z',has('w')&&!k?'#6f6861':N)+sm('M200 115L197 129H202Z',.4);
-  if(has('l'))o+=l('M182.5 112.5L179 110M217.5 112.5L221 110',N,1.3)+P('M193.5 139Q197 136 200 137.5Q203 136 206.5 139Q200 145.5 193.5 139Z','#b3323a');
-  else if(!has('b'))o+=l('M194 141Q200 143.5 206 141',N,1.5);
-  if(has('b'))o+=P('M176.5 120Q177 147 200 156Q223 147 223.5 120Q219 135 209 134Q200 130 191 134Q181 135 176.5 120Z',HC)+l('M195 142H205',has('w')?'#4a4541':'#3d3836',1.4);
-  else if(has('m'))o+=P('M188 136Q200 128.5 212 136Q200 133 188 136Z',HC);
-  if(has('g'))o+=c(189,113,8.2,'rgba(255,255,255,.2)',`stroke="${N}" stroke-width="1.8"`)+c(211,113,8.2,'rgba(255,255,255,.2)',`stroke="${N}" stroke-width="1.8"`)+l('M197.2 112Q200 110.5 202.8 112M180.8 112L175.5 110M219.2 112L224.5 110',N,1.6);
-  if(has('o'))o+=c(211,113,8.6,'rgba(255,255,255,.22)',`stroke="${b}" stroke-width="2"`)+l('M219 117Q226 132 220 152',N,1);
+  z=`<ellipse cx="${173.5+ex}" cy="118" rx="4.5" ry="8" fill="${S}"/><ellipse cx="${226.5-ex}" cy="118" rx="4.5" ry="8" fill="${S}"/><ellipse cx="${226.5-ex}" cy="118" rx="4.5" ry="8" fill="#000" opacity=".3"/>`+P(FA,S)+sm(FA,k?.28:.19,CR);
+  const BC=has('w')&&!k?'#6f6861':HC===N||k?N:escurece(HC,.7);
+  z+=[P('M180 105Q188 100 197 104L196 106Q188 103 181 107ZM203 104Q212 100 220 105L219 107Q212 103 204 106Z',BC),l('M181 105.5Q189 99 197 104M203 104Q211 99 219 105.5',BC,1.7),P('M181 102.5H197V106H181ZM203 102.5H219V106H203Z',BC),l('M181 102L196.5 106M219 102L203.5 106',BC,2.2),l('M181 106.5L196.5 102.5M219 106.5L203.5 102.5',BC,2)][bv];
+  const ol=(x)=>`<ellipse cx="${x}" cy="113.5" rx="5.6" ry="3.5" fill="#fff"/>`+c(x+.6,113.5,2.4,N)+l(`M${x-6.2} 112Q${x} 107.5 ${x+6.2} 112`,N,1.6);
+  z+=ev===9?'':[P('M182 113Q189 108 196 113Q189 115 182 113ZM204 113Q211 108 218 113Q211 115 204 113Z',N),ol(189)+ol(211),l('M183 113H195M205 113H217',N,2.4)+l('M184 115.5Q189 117 194 115.5M206 115.5Q211 117 216 115.5',N,.9,'opacity=".5"'),c(189,113,3.8,'#fff',`stroke="${N}" stroke-width="1.1"`)+c(189.5,113,1.9,N)+c(211,113,3.8,'#fff',`stroke="${N}" stroke-width="1.1"`)+c(211.5,113,1.9,N),l('M183 114.5Q189 109 195 114.5M205 114.5Q211 109 217 114.5',N,2.1)][ev];
+  z+=[sm('M200 115L197 129H202Z',.4),l('M201 111V127Q200 131 196 129.5',N,1.2,'opacity=".7"'),l('M196.5 127.5Q200 131.5 203.5 127.5',N,1.3,'opacity=".7"'),sm('M200 116L195 128Q200 132 205 128Z',.3)][nv];
+  if(has('xa'))z+=l('M187.5 123Q185 129 187.5 135M212.5 123Q215 129 212.5 135M192 95.5H208',N,.9,'opacity=".28"');
+  if(has('xf'))z+=[[184,122],[188,125],[192,122],[208,122],[212,125],[216,122],[196,124],[204,124]].map(p=>c(p[0],p[1],.9,'#8a5a3a','opacity=".8"')).join('');
+  if(has('xq'))z+=l('M183 118L190 132M185 126L189 124',escurece(S,.6),1.3);
+  if(has('xm'))z+=c(209,134,1.4,N);
+  if(has('l'))z+=l('M182.5 112.5L179 110M217.5 112.5L221 110',N,1.3)+P('M193.5 139Q197 136 200 137.5Q203 136 206.5 139Q200 145.5 193.5 139Z','#b3323a');
+  else if(!has('b'))z+=[l('M194 141Q200 143.5 206 141',N,1.5),l('M194 141.5Q201 143 207 138.5',N,1.5),l('M194 142.5Q200 140 206 142.5',N,1.5),l('M196.5 141H203.5',N,2.2),P('M193 139Q200 147 207 139Z','#3a1512')+P('M195 139.6H205L204 141.5H196Z','#fff')][mv];
+  const MU=k=>[P('M188 136Q200 128.5 212 136Q200 133 188 136Z',HC),P('M184 133Q192 137 200 132Q208 137 216 133Q210 140 200 135.5Q190 140 184 133Z',HC),P('M187 131Q200 127 213 131L215 141Q207 136 200 137Q193 136 185 141Z',HC)][k];
+  if(has('b'))z+=P('M176.5 120Q177 147 200 156Q223 147 223.5 120Q219 135 209 134Q200 130 191 134Q181 135 176.5 120Z',HC)+l('M195 142H205',has('w')?'#4a4541':'#3d3836',1.4);
+  else if(has('b1'))z+=P('M191 136Q200 131 209 136L208 150Q200 158 192 150Z',HC)+l('M196 141.5H204',S,1.3);
+  else if(has('b2'))z+=P('M175 112L181 114Q181 134 192 144L187 148Q176 138 175 112Z',HC)+P('M225 112L219 114Q219 134 208 144L213 148Q224 138 225 112Z',HC);
+  if(has('m'))z+=MU(0);if(has('m1'))z+=MU(1);if(has('m2'))z+=MU(2);
+  if(has('g'))z+=c(189,113,8.2,'rgba(255,255,255,.2)',`stroke="${N}" stroke-width="1.8"`)+c(211,113,8.2,'rgba(255,255,255,.2)',`stroke="${N}" stroke-width="1.8"`)+l('M197.2 112Q200 110.5 202.8 112M180.8 112L175.5 110M219.2 112L224.5 110',N,1.6);
+  if(has('g1'))z+=`<rect x="180" y="106.5" width="17" height="13" rx="3.5" fill="rgba(255,255,255,.18)" stroke="${N}" stroke-width="2.6"/><rect x="203" y="106.5" width="17" height="13" rx="3.5" fill="rgba(255,255,255,.18)" stroke="${N}" stroke-width="2.6"/>`+l('M197 111H203M180 110L175.5 108.5M220 110L224.5 108.5',N,2.2);
+  if(has('g2'))z+=P('M179.5 107H197.5V114Q197 120 189 120Q180 120 179.5 114ZM202.5 107H220.5V114Q220 120 211 120Q203 120 202.5 114Z',N)+l('M197 109H203M180 109L175.5 108M220 109L224.5 108',N,2)+l('M183 110L187 116M206 110L210 116','#fff',1.2,'opacity=".35"');
+  if(has('o'))z+=c(211,113,8.6,'rgba(255,255,255,.22)',`stroke="${b}" stroke-width="2"`)+l('M219 117Q226 132 220 152',N,1);
+  if(has('xc'))z+=l('M205 141.5L223 136',W,2)+l('M223 136L226 135.2','#e0703a',2.2)+l('M227 131Q224 126 229 122Q233 118 229 113',W,1.1,'opacity=".6"');
   // peiteado por diante
-  o+={0:P('M175 111V100Q174 71 200 70Q226 71 225 100V111H222.4Q222.4 99 214 91Q206 97 195 93.5Q185 90.5 180 96.5Q177.6 102 177.6 111Z',HC),
-   1:P('M174.6 116V103Q175 96 178.4 93V111Z',HC)+P('M225.4 116V103Q225 96 221.6 93V111Z',HC),
+  z+={0:P('M175 111V100Q174 71 200 70Q226 71 225 100V111H222.4Q222.4 99 214 91Q206 97 195 93.5Q185 90.5 180 96.5Q177.6 102 177.6 111Z',HC),
+   1:P('M174.6 116V103Q175 96 178.4 93V111Z',HC)+P('M225.4 116V103Q225 96 221.6 93V111Z',HC)+l('M188 84Q194 79 201 79',W,1.4,'opacity=".5"'),
    2:P('M175 110V100Q174 72 200 71Q226 72 225 100V110H222.5Q222 96 212 91Q200 88 188 91Q178 96 177.5 110Z',HC),
    3:P('M176 105Q176 78 200 76Q224 78 224 105Q212 99.5 200 99.5Q188 99.5 176 105Z',HC),
    4:P('M175.5 112Q174 80 200 75Q226 80 224.5 112Q220 92 200 86Q180 92 175.5 112Z',HC),
@@ -121,23 +154,44 @@ function retrato(hid,i,a,b){const sp=(RETR[hid]||[])[i];if(!sp)return'';const t=
    6:P('M175 106Q175 76 200 74Q225 76 225 106Q213 92 200 92Q187 92 175 106Z',HC),
    7:P('M174.5 114Q170 73 200 70Q230 73 225.5 114Q224 101 216 96Q209 104 200 96Q191 104 184 96Q176 101 174.5 114Z',HC),
    8:P('M175.5 110Q174 76 200 73Q226 76 224.5 110Q220 92 204 89Q186 88 175.5 110Z',HC),
-   9:P('M175.5 112Q173 80 200 75Q227 80 224.5 112Q221 93 207 88Q188 87 175.5 112Z',HC)}[hp]||(hat&&!'kwc'.includes(hat)?P('M174.6 116V101H178V111Z',HC)+P('M225.4 116V101H222V111Z',HC):'');
-  o+={f:`<ellipse cx="200" cy="90" rx="39" ry="7" fill="${HT}"/>`+P('M177 89Q175 63 190 60Q200 66 210 60Q225 63 223 89Z',HT)+R(177,82,46,6,K2),
+   9:P('M175.5 112Q173 80 200 75Q227 80 224.5 112Q221 93 207 88Q188 87 175.5 112Z',HC),
+   10:P('M175 110V99Q175 80 188 70Q204 56 221 68Q229 78 225 110H222.5Q223 95 213 91Q198 93 187 88Q178 96 177.5 110Z',HC),
+   11:P('M175.5 112Q174 80 200 75Q226 80 224.5 112Q220 92 200 86Q180 92 175.5 112Z',HC),
+   12:P('M175 108Q175 84 200 82Q225 84 225 108Q214 94 200 94Q186 94 175 108Z',HC),
+   13:P('M175.5 110Q174 76 200 73Q226 76 224.5 110Q220 92 204 89Q186 88 175.5 110Z',HC),
+   14:l('M186 86Q193 79 202 78',W,1.6,'opacity=".55"'),
+   15:P('M176 108Q176 78 200 76Q224 78 224 108Q220 92 200 89Q180 92 176 108Z',HC),
+   16:P('M175 114Q171 74 200 72Q229 74 226 106Q216 88 202 95Q186 106 177 124Z',HC),
+   17:P('M175 110Q173 92 178 84L182 74L188 82L194 68L200 80L207 67L212 80L219 73L222 85Q227 94 225 110Q222 96 212 92Q200 96 188 92Q178 96 175 110Z',HC)}[hp]||(hat&&!'kwcu'.includes(hat)?P('M174.6 116V101H178V111Z',HC)+P('M225.4 116V101H222V111Z',HC):'');
+  if(has('xr'))z+=[0,72,144,216,288].map(g=>`<ellipse cx="222" cy="88" rx="3.4" ry="5.4" fill="${b}" transform="rotate(${g} 222 93)"/>`).join('')+c(222,93,2.6,K3);
+  z+={f:`<ellipse cx="200" cy="90" rx="39" ry="7" fill="${HT}"/>`+P('M177 89Q175 63 190 60Q200 66 210 60Q225 63 223 89Z',HT)+R(177,82,46,6,K2),
    c:P('M172 106Q168 66 200 64Q232 66 228 106Q214 97 200 97Q186 97 172 106Z',HT)+P('M172.5 98Q186 89.5 200 89.5Q214 89.5 227.5 98L228 106Q214 97 200 97Q186 97 172 106Z',K2),
    b:`<ellipse cx="204" cy="77" rx="31" ry="13" transform="rotate(-10 204 77)" fill="${HT}"/>`+R(199,61,4,6,HT)+P('M176 90Q200 81 224 87L224.5 92Q200 86.5 176 94.5Z',HT),
    g:P('M174 94Q174 70 200 68Q228 70 228 90L238 97Q218 100 200 95Q186 93 174 94Z',HT)+c(201,69.5,2.6,K2),
    p:P('M175 90Q170 68 200 64Q230 68 225 90Z',HT)+R(175.5,84,49,6,K2)+P('M177 91Q200 97 223 91Q218 103 200 103Q182 103 177 91Z',HT)+c(200,76.5,4,b),
-   x:P('M179 95V82Q169 79 173 71Q178 63 189 68Q200 61 211 68Q222 63 227 71Q231 79 221 82V95Z','#f4efe6')+sm('M200 64.5Q206 64.5 211 68Q222 63 227 71Q231 79 221 82V95H200Z',.16)+sm('M179 88H221V91H179Z',.2),
+   m:P('M179 88V70Q200 64 221 70V88Z',HT)+R(179,82,42,6,K2)+P('M178 89Q200 94 222 89Q218 100 200 100Q182 100 178 89Z',HT)+c(200,75,3.4,b),
+   x:P('M179 95V82Q169 79 173 71Q178 63 189 68Q200 61 211 68Q222 63 227 71Q231 79 221 82V95Z',W)+sm('M200 64.5Q206 64.5 211 68Q222 63 227 71Q231 79 221 82V95H200Z',.16)+sm('M179 88H221V91H179Z',.2),
    h:l('M173 112Q170 68 200 66Q230 68 227 112',HT,4)+`<rect x="166.5" y="106" width="9" height="19" rx="3" fill="${K2}"/><rect x="224.5" y="106" width="9" height="19" rx="3" fill="${K2}"/>`+l('M171 124Q172 141 189 142',HT,2.2)+c(190.5,142,2.8,HT),
    k:P('M173 108Q168 66 200 64Q232 66 227 108Q216 92 200 92Q184 92 173 108Z',K2)+sm('M200 64Q232 66 227 108Q216 92 200 92Z',.2)+c(200,90,4.5,b),
-   w:P('M173.5 103Q170 66 200 64Q230 66 226.5 103Q200 94 173.5 103Z',K2)+P('M173 96Q200 87 227 96L226.5 104.5Q200 95.5 173.5 104.5Z',escurece(a,.42))+c(200,60,7,escurece(a,.42)),
+   w:P('M173.5 103Q170 66 200 64Q230 66 226.5 103Q200 94 173.5 103Z',K2)+P('M173 96Q200 87 227 96L226.5 104.5Q200 95.5 173.5 104.5Z',K3)+c(200,60,7,K3),
    r:P('M184 85L190 72L195 82L200 66L205 82L210 72L216 85Z',b),
-   q:R(175,86.5,50,5,HT)+c(188,89,8,'#9fb3bd',`stroke="${HT}" stroke-width="2.6"`)+c(212,89,8,'#9fb3bd',`stroke="${HT}" stroke-width="2.6"`)}[hat]||'';
-  if(has('e'))o+=c(174,128.5,2.8,b)+c(226,128.5,2.8,b);
+   q:R(175,86.5,50,5,HT)+c(188,89,8,'#9fb3bd',`stroke="${HT}" stroke-width="2.6"`)+c(212,89,8,'#9fb3bd',`stroke="${HT}" stroke-width="2.6"`),
+   t:`<ellipse cx="200" cy="86" rx="35" ry="5.5" fill="${HT}"/>`+R(180,50,40,36,HT)+R(180,77,40,6,K2)+sm('M200 50H220V83H200Z',.3),
+   l:`<ellipse cx="200" cy="89" rx="37" ry="6" fill="${HT}"/>`+P('M178 88Q177 62 200 61Q223 62 222 88Z',HT)+R(178,81,44,5,K2),
+   d:P('M180 88Q180 68 200 67Q220 68 220 88Z',HT)+P('M179.5 82H220.5V88H179.5Z',K2)+c(218,83,4.5,b),
+   i:P('M184 86Q183 70 200 69Q217 70 216 86Z',K2)+sm('M200 69Q217 70 216 86H200Z',.2)+`<g opacity=".55">${l('M178 88L196 106M186 88L204 106M194 88L212 106M202 88L220 106M210 88L224 102M218 88L196 110M210 88L188 110M202 88L180 110M194 88L176 106',N,.7)}</g>`,
+   u:P('M172 104Q168 64 200 62Q232 64 228 104L228 126Q222 130 220 110Q200 98 180 110Q178 130 172 126Z','#57514d')+P('M174 97Q200 85 226 97L227 106Q200 94 173 106Z','#d8d0c3'),
+   n:P('M180 86Q183 66 200 66Q217 66 220 86Q200 79 180 86Z',W)+sm('M200 66Q217 66 220 86Q210 82 200 82Z',.16)+l('M181 86Q186 82 191 85Q196 81 200 84Q204 81 209 85Q214 82 219 86',W,2.4)}[hat]||'';
+  if(has('xn'))z+=l('M224 100L234 121','#d9b25a',2.6)+l('M233.2 119.5L234 121',N,2.6);
+  if(has('e'))z+=c(174+ex,128.5,2.8,b)+c(226-ex,128.5,2.8,b);
+  if(has('e1'))z+=l(`M${174+ex} 126V134M${226-ex} 126V134`,b,1.2)+c(174+ex,137,3.4,b)+c(226-ex,137,3.4,b);
+  o+=gh(z);
+  if(has('xk'))o+=l('M187 163Q186 182 200 183Q214 182 213 163','#9aa5ab',2.2)+c(200,183,3.4,'#c9d2d6');
+  if(has('xh'))o+=l('M186 161L212 186',K3,3.4)+`<rect x="204" y="176" width="16" height="11" rx="2" fill="${HT}"/>`+c(212,182,3.4,'#9fb3bd');
   return o}
 function medalla(i,letra,tam=40,hid){const[a,b]=MC[i%20],k=i%4,oct='M12 1H28L39 12V28L28 39H12L1 28V12Z',r=hid?retrato(hid,i,a,b):'';
   const m=[raios(20,20,8,30,0,360,b,.22),P('M20 1H28L39 12V28L28 39H20Z',b,'opacity=".2"'),P('M1 28L20 14L39 28L28 39H12ZM1 18L20 4L39 18V21L20 8L1 21Z',b,'opacity=".2"'),raios(20,42,9,48,180,360,b,.22)][k];
-  return`<svg class="med" width="${tam}" height="${tam}" viewBox="0 0 40 40" aria-hidden="true">${P(oct,a)}${m}${r?`<clipPath id="oc"><path d="${oct}"/></clipPath><g clip-path="url(#oc)"><g transform="scale(.33333) translate(-140 -66)">${r}</g></g><path d="${oct}" fill="none" stroke="${b}" stroke-width="1.2" opacity=".55"/>`:`<path d="M13.5 4.5H26.5L35.5 13.5V26.5L26.5 35.5H13.5L4.5 26.5V13.5Z" fill="none" stroke="${b}" stroke-width="1.2" opacity=".7"/><text x="20" y="27.5" text-anchor="middle" font-family="Federo,serif" font-size="21" fill="${b}">${letra}</text>`}</svg>`}
+  return`<svg class="med" width="${tam}" height="${tam}" viewBox="0 0 40 40" aria-hidden="true">${P(oct,a)}${m}${r?`<clipPath id="oc"><path d="${oct}"/></clipPath><clipPath id="rl"><rect x="100" y="0" width="100" height="300"/></clipPath><clipPath id="rr"><rect x="200" y="0" width="100" height="300"/></clipPath><clipPath id="rs"><rect x="120" y="160" width="160" height="40"/></clipPath><g clip-path="url(#oc)"><g transform="scale(.33333) translate(-140 -66)">${r}</g></g><path d="${oct}" fill="none" stroke="${b}" stroke-width="1.2" opacity=".55"/>`:`<path d="M13.5 4.5H26.5L35.5 13.5V26.5L26.5 35.5H13.5L4.5 26.5V13.5Z" fill="none" stroke="${b}" stroke-width="1.2" opacity=".7"/><text x="20" y="27.5" text-anchor="middle" font-family="Federo,serif" font-size="21" fill="${b}">${letra}</text>`}</svg>`}
 // Planos para o modo salón: cada lugar ten a súa forma (casa en corte, teatro, tren, base, edificio, prato). Lenzo 160×90.
 // s: as 10 salas na orde de TIPOS · d contorno · l [x,y,ancho] do rótulo · m [x,y de abaixo,ancho] das medallas · o rótulo fóra da sala · g raia que une rótulo e sala · r xiro do rótulo
 const rc=(x,y,w,h,o={})=>({d:`M${x} ${y}h${w}v${h}h${-w}Z`,l:[x+w/2,y+h/2,w-2.6],m:[x+w/2,y+h-1,w-2],...o});
