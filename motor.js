@@ -157,7 +157,7 @@ function fase(st,f,now){
     if(!vs.length)t.nada=true;
     else if(st.tipo==='inf'){ // unha soa teoría do grupo: o máis votado de cada cousa
       const g={};for(const k of['q','s','a']){const c=conta(k),mx=c.filter(e=>e[1]===c[0][1]),e=pick(mx);g[k]=k==='q'?e[0]:+e[0];t['n'+k]=e[1]}
-      Object.assign(t,g,{ac:ac(g),de:vs.length});if(t.ac===3){st.fecho=true;st.pechado=true}
+      Object.assign(t,g,{ac:ac(g),de:vs.length});if(t.ac===3)st.fecho=true
     }else if(st.equipos){ // unha teoría por equipo; só se fai pública a dun ao azar
       const eqs=votoEquipos(st);eqs.forEach((g,e)=>{if(!g)return;const n=ac(g);st.xog.filter(x=>x.eq===e).forEach(x=>{x.ac=(x.ac||[]).concat({r:st.rolda,...g,ac:n});if(n===3&&!x.resolto)x.resolto=st.rolda})});
       st.fecho=st.rolda>=st.roldas-1&&st.xog.some(x=>x.resolto);
