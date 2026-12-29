@@ -124,3 +124,5 @@ body::before{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;op
 body::after{content:"";position:fixed;inset:0;z-index:49;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.45))}
 .pista p,.proba p{font-family:Elite,Jost,sans-serif;font-size:.96em;line-height:1.38}
 @media print{body::before,body::after{display:none}}
+.cartel.tx{padding:8px}.cartel.tx .cod{font-size:24px}.cartel.tx .qr{width:120px;margin:auto}
+@media print{.cartel.tx{width:30%;margin:1%;padding:8px}.cartel.tx .qr{width:38mm}.cartel.tx .cod{font-size:22px}}
