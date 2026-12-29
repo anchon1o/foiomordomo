@@ -132,3 +132,4 @@ body::after{content:"";position:fixed;inset:0;z-index:49;pointer-events:none;bac
 @media(prefers-reduced-motion:reduce){.icas{display:none}}
 .confesa{display:flex;gap:12px;align-items:flex-start;background:var(--t);color:#141212;padding:12px 14px;margin:4px 0}.confesa .med{flex:none;filter:none}.confesa small{display:block;font:500 .78em/1.2 Jost,sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-bottom:4px}.confesa p{font-family:Elite,Jost,sans-serif;font-size:.98em;line-height:1.4;margin:0}
 .tele .confesa{font-size:1.05em}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo small{display:block;font:500 .82em/1.2 Jost,sans-serif;letter-spacing:.04em;opacity:.8;margin-bottom:4px}.duo .op{gap:4px}.duo .op button{padding:.7em .15em;font-size:.92em;min-width:0}

@@ -20,3 +20,12 @@ Xogo de misterio para 4 a 20 persoas: quen foi, onde e con que (asasinato) ou qu
 | `proba.cjs` | `node proba.cjs` xoga miles de partidas para comprobar regras e equilibrio |
 
 Non hai que compilar nada. Se se cambia `motor.js`, hai que executar `sh copiar-motor.sh` e volver publicar a función `foi`.
+
+## Estado (29-12-2026)
+
+- Estética noir, cunha cor de acento por historia; portada co mordomo; 120 retratos feitos por pezas (`RETR` en `arte.js`).
+- Introdución narrada coa mensaxe da vítima (`CINTAS`) e confesión final (`CONFESA`), ambas en `datos.js`.
+- Pola casa: carteis por estancia e, se se quere, 30 tarxetas numeradas para agochar (`KIT` en `motor.js`).
+- Equilibrio automático: proba falsa extra se o grupo vai ben, informe certo e rolda de prórroga se vai perdido.
+- Cómplices segundo o número de persoas; variante coa testemuña (opción `test`).
+- Pendente: frase propia e relación coa vítima para cada personaxe, universos novos (transatlántico, castelo), catalán, éuscaro e inglés, e refacer o PDF de exemplos.
