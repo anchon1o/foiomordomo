@@ -53,7 +53,7 @@ function iniciar(st,now,intro){
   const xente=mix([...Array(N_XENTE).keys()]),rb=st.delito==='roubo',segr=mix([...Array(N_SEGR).keys()].filter(i=>!rb||!SEGR_CRIME.includes(i)));
   if(rb&&st.quen==='sorpresa')st.quen='infiltrado'; // nos roubos vense os equipos: non se pode agochar
   st.tipo=st.quen==='sorpresa'?(Math.random()<.6?'inf':'cla'):st.quen==='clasico'?'cla':'inf';
-  const ords=mix(st.xog.map(x=>x.id)),q=ords[0],nc=st.tipo==='inf'?(rb?(n>=14?2:n>=6?1:0):(n>=15?2:n>=10?1:0)):0;
+  const ords=mix(st.xog.map(x=>x.id)),q=ords[0],nc=st.tipo==='inf'?(rb?(n>=17?3:n>=12?2:n>=6?1:0):(n>=18?3:n>=13?2:n>=9?1:0)):0;
   st.equipos=rb&&st.tipo==='cla'?(n<=7?2:n<=11?3:n<=15?4:5):0;if(st.equipos)mix(st.xog).forEach((x,i)=>x.eq=i%st.equipos);
   const obxs=['so','salas','con','amosa','cala','sinal','limpo','destapa','mente','xoga'];if(st.modo==='casa'||st.roldas>4)obxs.push('volve');
   // perfís sen repetir. Con pouca xente úsanse menos valores, para que ninguén quede retratado cunha soa proba
@@ -157,7 +157,11 @@ function fase(st,f,now){
     if(!vs.length)t.nada=true;
     else if(st.tipo==='inf'){ // unha soa teoría do grupo: o máis votado de cada cousa
       const g={};for(const k of['q','s','a']){const c=conta(k),mx=c.filter(e=>e[1]===c[0][1]),e=pick(mx);g[k]=k==='q'?e[0]:+e[0];t['n'+k]=e[1]}
-      Object.assign(t,g,{ac:ac(g),de:vs.length});if(t.ac===3)st.fecho=true
+      Object.assign(t,g,{ac:ac(g),de:vs.length});if(t.ac===3)st.fecho=true;
+      // a partida equilíbrase soa: se o grupo vai moi ben, quen foi gaña unha proba falsa; se vai perdido, chega un informe certo
+      if(t.ac>=2&&st.rolda<st.roldas){const m=st.xog.find(x=>x.rol==='asasino');if(m&&m.tramp<4)m.tramp++}
+      if(t.ac===0&&st.rolda>=2){const e=mix([...posibles(st,'s',1),...posibles(st,'a',1),...posibles(st,'q',1)]).find(e=>!st.clau.some(z=>igual(z,e)));if(e){st.clau.push(e);t.inf=e}}
+      if(st.rolda>=st.roldas&&t.ac<=1&&!st.prorroga&&st.roldas<6){st.prorroga=true;st.roldas++;t.pro=true}
     }else if(st.equipos){ // unha teoría por equipo; só se fai pública a dun ao azar
       const eqs=votoEquipos(st);eqs.forEach((g,e)=>{if(!g)return;const n=ac(g);st.xog.filter(x=>x.eq===e).forEach(x=>{x.ac=(x.ac||[]).concat({r:st.rolda,...g,ac:n});if(n===3&&!x.resolto)x.resolto=st.rolda})});
       st.fecho=st.rolda>=st.roldas-1&&st.xog.some(x=>x.resolto);
@@ -214,7 +218,8 @@ function accion(st,t,a,d,now){ // devolve null se foi ben, ou un código de erro
   case'historia':if(!host||st.fase!=='lobby')return'non';st.h=lim(d.h,0,N_HIST-1);st.caso=lim(d.caso,0,N_CASOS-1);return null;
   case'outra':{if(!host||st.fase!=='fin')return'non';st.h=lim(d.h,0,N_HIST-1);st.caso=lim(d.caso,0,N_CASOS-1);st.fase='lobby';st.rolda=0;
     if(['crime','roubo'].includes(d.delito)){st.delito=d.delito;st.caso=Math.min(st.caso,d.delito==='roubo'?1:2)}
-    for(const k of['pechado','fecho','gana','ben','equipos','clau','hist','sol','poxa','ditos','chave'])delete st[k];
+    if(st.prorroga)st.roldas--;
+    for(const k of['prorroga','pechado','fecho','gana','ben','equipos','clau','hist','sol','poxa','ditos','chave'])delete st[k];
     st.xog=st.xog.map(y=>({id:y.id,tok:y.tok,nome:y.nome,bot:y.bot,pistas:[],vis:0}));return null}
   case'seguinte':if(!host||st.fase==='lobby'||st.fase==='fin'||(d.f&&d.f!==st.fase))return'non';seguinte(st,now);return null;
   case'pausa':if(!host||!st.fin)return'non';
