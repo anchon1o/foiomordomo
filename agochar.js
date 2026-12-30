@@ -67,5 +67,5 @@ Object.assign(A,{deixala(v){U.deix=v;pinta()},levala(){F('levar')},tarxetas,agoc
  async agescribe(n){if(U.agE===+n){const t=$('#agl')?.value.trim();U.agE=null;if(t)await F('agochar',{n:+n,l:t})}else U.agE=+n;agochar();$('#agl')?.focus()},
  async agfeita(s){const t=U.agE!=null&&$('#agl')?.value.trim();if(t)await F('agochar',{n:U.agE,l:t});U.agE=null;await F('agochar',{s:+s,f:true});agochar(U.ag+1)},
  async agnovo(){await F('agochar',{novo:1});agochar(0)},
- simtarx(){const v=V(),st=U.S.st,le=st.xog.find(x=>x.id===v.eu.id).lidas,l=st.tarx.filter(z=>!le.includes(z.n)),a=v.eu.agora,q=(a&&l.filter(z=>z.s===a.s).length?l.filter(z=>z.s===a.s):l);if(q.length)entra(MOTOR.KIT[q[Math.floor(Math.random()*q.length)].n])}});
+ simtarx(){const v=V(),st=U.S.st,le=st.xog.find(x=>x.id===v.eu.id).lidas,l=st.tarx.filter(z=>!z.lev&&!le.includes(z.n)),a=v.eu.agora,q=(a&&l.filter(z=>z.s===a.s).length?l.filter(z=>z.s===a.s):l);if(q.length)entra(MOTOR.KIT[q[Math.floor(Math.random()*q.length)].n])}});
 document.addEventListener('change',e=>{if(e.target.dataset.c==='tid'){U.tid=+e.target.value;tarxetas()}});
