@@ -4,7 +4,7 @@ const TRAZOS={
  q:{z:{n:['Calzado','Calzado'],v:[['tacóns','tacones'],['botas','botas'],['sola de goma','suela de goma']]},
     r:{n:['Roupa','Ropa'],v:[['vermella','roja'],['negra','negra'],['verde','verde']]},
     o:{n:['Cheiro','Olor'],v:[['tabaco','tabaco'],['lavanda','lavanda'],['café','café']]},
-    m:{n:['Man','Mano'],v:[['esquerda','izquierda'],['dereita','derecha']]}},
+    m:{n:['Man','Mano'],v:[['zurda','zurda'],['destra','diestra']]}},
  s:{c:{n:['Chan','Suelo'],v:[['madeira','madera'],['duro','duro'],['brando','blando']]},
     f:{n:['Luz de fóra','Luz de fuera'],v:[['sen luz natural','sin luz natural'],['con luz natural','con luz natural']]},
     t:{n:['Temperatura','Temperatura'],v:[['fría','fría'],['cálida','cálida']]}},
