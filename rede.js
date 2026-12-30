@@ -28,4 +28,4 @@ function salaProba(o,nome,nbots,cb,vello,meus=1){const st=vello||MOTOR.novo(o,Da
   const iv=setInterval(()=>{const now=Date.now();if(deles().length>1&&!st.pausa&&st.fin&&st.fin-now<9000&&!['intro','teoria','fin','lobby'].includes(st.fase)&&pend().length)st.fin=now+20000;if(MOTOR.tick(st,now)){eu=st.xog.find(y=>y.id===eu.id)||st.xog[0];manda()}},300);setTimeout(manda,0);
   return{proba:true,st,facer:async(a,d)=>{if(a==='listo'&&(st.fase==='regras'||st.fase==='medio'))deles().forEach(y=>MOTOR.accion(st,y.tok,'listo',{},Date.now()));const e=MOTOR.accion(st,(DE_HOSTA.includes(a)?st.xog[0]:eu).tok,a,d,Date.now());MOTOR.tick(st,Date.now());eu=st.xog.find(y=>y.id===eu.id)||st.xog[0];manda();return e},
     deles,pend,quen:()=>eu.id,asento(id){const y=st.xog.find(z=>z.id===id);if(y){eu=y;manda()}},
-    ollo(tele){tv=tele;manda()},cerrar(){vivo=false;clearInterval(iv)}}}
+    ollo(tele){tv=tele;manda()},refresca(){eu=st.xog.find(y=>y.id===eu.id)||st.xog[0];manda()},cerrar(){vivo=false;clearInterval(iv)}}}

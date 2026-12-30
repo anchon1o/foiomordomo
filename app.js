@@ -2,6 +2,8 @@
 // AS: varias persoas no mesmo navegador (a «mesa»). Cada ventá garda o seu á parte.
 const AS=(new URLSearchParams(location.search).get('as')||'').replace(/\D/g,''),PRE='foi_'+(AS?'as'+AS+'_':'');
 const gl=k=>{try{return JSON.parse(localStorage.getItem(PRE+k))}catch(e){return null}},ps=(k,v)=>{try{v==null?localStorage.removeItem(PRE+k):localStorage.setItem(PRE+k,JSON.stringify(v))}catch(e){}};
+// LAB: a tableta de proba. '1' é a páxina que xunta todo; dentro dela van a pantalla común ('t') e dous móbiles ('m' crea a partida, 'n' míraa dende outro asento)
+const LAB=new URLSearchParams(location.search).get('lab')||'';
 const U={lang:gl('lang')??(AS?+(localStorage.getItem('foi_lang')||0):0),pax:'ini',tab:'agora',V:null,S:null,desf:0,mala:null,voto:{},virado:false,vistas:0};
 // idiomas: 0 galego e 1 castelán van no código; 2 catalán, 3 éuscaro e 4 inglés saen de lingua-*.js, coa frase castelá como chave (as que levan datos, con {0}, {1}…)
 const TR={},LK=['gl','es','ca','eu','en'];
@@ -66,7 +68,7 @@ function pIni(){const h=HISTORIAS[U.cfg.h??1],ses=gl('sesion');
   return`<div class="ini">${idioma()}<div class="arte">${portada('mordomo')}</div><div class="tit"><h1>Foi o mordomo</h1><p class="grande">${T('Catro xogos de sospeitar, para a tele e os móbiles.','Cuatro juegos de sospechar, para la tele y los móviles.')}</p></div>
   <div class="pe">${ses&&!ARTEF?`<button class="b" data-a="volver">${T('Volver á partida','Volver a la partida')} ${esc(ses.cod)}</button>`:''}
   ${ARTEF?`<button class="b" data-a="crear">${T('Xogar','Jugar')}</button><p class="sutil" style="text-align:center">${T('Aquí dentro xógase con xente simulada. As partidas con máis móbiles, na web.','Aquí dentro se juega con gente simulada. Las partidas con más móviles, en la web.')}</p>`:`<div class="fila"><button class="b" data-a="crear">${T('Xogar','Jugar')}</button><button class="b g" data-a="unirme">${T('Unirme cun código','Unirme con un código')}</button></div>`}
-  <div class="fila"><button class="b g p" data-a="regras">${T('Como se xoga','Cómo se juega')}</button><button class="b g p" data-a="catalogo">${T('Os xogos','Los juegos')}</button></div></div></div>`}
+  <div class="fila"><button class="b g p" data-a="regras">${T('Como se xoga','Cómo se juega')}</button><button class="b g p" data-a="catalogo">${T('Os xogos','Los juegos')}</button></div>${!ARTEF&&!LAB&&Math.min(innerWidth,innerHeight)>=560?`<button class="lig" data-a="lab" style="text-align:center">${T('Probalo todo nesta tableta','Probarlo todo en esta tablet')}</button>`:''}</div></div>`}
 const cabec=(t,atras='ini')=>`<div class="cab"><button class="ic" data-a="ir" data-v="${atras}" aria-label="${T('Atrás','Atrás')}">${ic('volta')}</button><h2>${t}</h2></div>`;
 function pUnir(){return cabec(T('Unirme','Unirme'))+`<form class="pag" data-f="unir">${linguasB()}<label>${T('Código da partida','Código de la partida')}<input id="ucod" maxlength="4" autocapitalize="characters" autocomplete="off" value="${esc(U.ucod||'')}"></label><label>${T('O teu nome','Tu nombre')}<input id="unome" maxlength="14" autocomplete="off" value="${esc(gl('nome')||'')}"></label><button class="b">${T('Entrar','Entrar')}</button><button type="button" class="lig" data-a="abretele">${T('Usar este aparato como pantalla común','Usar este aparato como pantalla común')}</button><button type="button" class="lig" data-a="mesa">${T('Levar varias persoas neste aparato','Llevar a varias personas en este aparato')}</button></form>`}
 
@@ -311,9 +313,9 @@ const A={linguas(){U.abre=!U.abre;pinta()},async lingua(v){await cargaLingua(+v)
  // cada estancia da casa leva un cartel da historia: o seu se está libre (cociña con cociña); se non, o primeiro que quede
  tmais(v){const l=U.cfg.salas,lib=MOTOR.SALAK.filter(k=>!l.some(s=>s.cod===k)),p=MOTOR.SALAK[+v];if(!lib.length)return;l.push({tipo:+v,nome:'',cod:lib.includes(p)?p:lib[0]});l.sort((a,b)=>MOTOR.SALAK.indexOf(a.cod)-MOTOR.SALAK.indexOf(b.cod));gardaCfg();pinta()},
  tmenos(v){const l=U.cfg.salas,i=l.findLastIndex(s=>s.tipo===+v);if(i>=0&&l.length>5)l.splice(i,1);gardaCfg();pinta()},
- async fai(_,b){U.proba=ARTEF||b?.dataset?.p==='1';if(U.proba&&!b?.dataset?.m)return cantosLevas('fai',U.cfg.xente||8);pecha();const c=U.cfg,[h,caso,delito]=elixeCaso(),o={...c,h,caso,delito},it={intro:Math.ceil(introPlan(o).total)};
+ async fai(_,b){U.proba=ARTEF||!!LAB||b?.dataset?.p==='1';if(U.proba&&!b?.dataset?.m)return cantosLevas('fai',U.cfg.xente||8);const n=($('#nome')?.value||'').trim();if(!U.proba&&!n&&!U.cfg.org)return erro('nome');pecha();const c=U.cfg,[h,caso,delito]=elixeCaso(),o={...c,h,caso,delito},it={intro:Math.ceil(introPlan(o).total)};
   if(U.proba){U.S?.cerrar();U.V=null;U.virado=false;U.vistas=0;U.pax='xogo';U.tab='agora';U.tele=false;U.S=salaProba({...o,ritmo:Math.min(c.ritmo,.7)},gl('nome')||T('Ti','Tú'),(c.xente||8)-1,recibe,null,+b.dataset.m);await U.S.facer('iniciar',it);return}
-  const n=$('#nome').value.trim();if(!n&&!o.org)return erro('nome');if(n)ps('nome',n);b.disabled=true;const r=await insiste({a:'crear',o,nome:n});if(r.erro){b.disabled=false;return erro(r.erro)}conecta(r.cod,r.tok,!!o.org)},
+  if(n)ps('nome',n);b.disabled=true;const r=await insiste({a:'crear',o,nome:n});if(r.erro){b.disabled=false;return erro(r.erro)}conecta(r.cod,r.tok,!!o.org)},
  abretele(){const c=$('#ucod').value.trim().toUpperCase();if(c.length!==4)return erro('nonhai');conecta(c,null,1)},
  novoobx(){abre(`<form data-f="obx" style="display:grid;gap:10px"><h2>${T('Como é o obxecto?','¿Cómo es el objeto?')}</h2><input id="onm" maxlength="24" autocomplete="off" placeholder="${T('paraugas verde','paraguas verde')}" aria-label="${T('Nome','Nombre')}"><div class="voto" style="grid-template-columns:1fr 1fr">${[...'dmrp'].map(k=>`<label><b>${L(TRAZOS.a[k].n)}</b><select id="o${k}">${TRAZOS.a[k].v.map((x,i)=>`<option value="${i}">${L(x)}</option>`).join('')}</select></label>`).join('')}</div><button class="b">${T('Engadir','Añadir')}</button></form>${pechaB()}`)},quitaobx(v){U.cfg.obx.splice(+v,1);gardaCfg();pinta()},
  iniciar(v){const p=V().prep;if(p&&!v&&p.some(z=>!z.f)&&!U.S.proba)return confirma(T('Aínda quedan salas por preparar. Empezar igual?','Aún quedan salas por preparar. ¿Empezar igual?'),'iniciar','si',T('Empezar','Empezar'));pecha();F('iniciar',{intro:Math.ceil(introPlan(V()).total)})},guia,ocaso,bot(){F('bots',{n:1})},botar(v,b){if(!b.dataset.si)return confirma(T('Sacar da partida a','¿Sacar de la partida a')+' '+esc(xog(v).nome)+'?','botar',v,T('Sacar','Sacar'));pecha();F('botar',{x:v})},
@@ -347,6 +349,7 @@ let anchoAnt=innerWidth;addEventListener('resize',()=>{if((anchoAnt<760)!==(inne
 window.claude?.hot?.snapshot?.(()=>U.S?.proba?{st:U.S.st,pax:U.pax}:{});
 function arrancar(){const h=window.claude?.hot;if(h?.ready)h.ready(d=>{if(d?.st?.ver===4&&d.st.xog.length){U.pax='xogo';U.virado=d.st.fase!=='papeis';U.S=salaProba(null,'',0,recibe,d.st);pinta()}else arranca()});else arranca()}
 async function arranca(){if(U.lang>1)await cargaLingua(U.lang);document.documentElement.lang=LK[U.lang];const q=new URLSearchParams(location.search),s=gl('sesion'),limpa=()=>history.replaceState(null,'',location.pathname+(AS?'?as='+AS:''));
+  if(LAB)return labArranca();
   if(AS)return entraSo(q.get('p'),s);
   if(q.get('mesa')){U.mesa={cod:q.get('mesa').toUpperCase().slice(0,4),n:Math.max(1,Math.min(6,+q.get('n')||3))};U.pax='mesa';return pinta()}
   if(q.get('t'))return conecta(q.get('t').toUpperCase(),null,1);
