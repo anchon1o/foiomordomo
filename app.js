@@ -56,7 +56,7 @@ setInterval(()=>{document.querySelectorAll('.rel').forEach(e=>{const r=relo();if
   const a=$('.anel[data-t0]');if(a){const t0=+a.dataset.t0,t1=+a.dataset.t1,n=V()?.pausa||agora(),k=Math.min(100,(n-t0)/(t1-t0)*100);a.style.setProperty('--k',k);const s=Math.max(0,Math.ceil((t1-n)/1000));if(a.textContent!=s)a.textContent=s}},250);
 function cores(){if(coresX())return;const h=U.pax==='xogo'&&V()?H():HISTORIAS[U.cfg.h??1],c=CORES[U.pax==='ini'||U.pax==='modo'?'mordomo':h.id],r=document.documentElement;for(const k in c)r.style.setProperty('--'+k,c[k]);r.dataset.h=h.id;$('meta[name=theme-color]').content=c.g}
 let ultimo='';
-function pinta(forza){cores();const h=U.pax==='ini'?pIni():U.pax==='crear'?pCrear():U.pax==='crearx'?pCrearX():U.pax==='elixe'?pElixe():U.pax==='modo'?pModo():U.pax==='unir'?pUnir():U.pax==='mesa'?pMesa():U.tele?tele():pXogo();if(h===ultimo&&!forza)return;ultimo=h;epilogoSe();
+function pinta(forza){cores();const h=dous(U.pax==='ini'?pIni():U.pax==='crear'?pCrear():U.pax==='crearx'?pCrearX():U.pax==='elixe'?pElixe():U.pax==='modo'?pModo():U.pax==='unir'?pUnir():U.pax==='mesa'?pMesa():U.tele?tele():pXogo());if(h===ultimo&&!forza)return;ultimo=h;epilogoSe();
   const pg=$('.pag'),y=pg?.scrollTop||0,cx=$('.carr')?.scrollLeft,clave=U.pax+U.tab+(V()?.fase||'')+(V()?.rolda||'');const mesma=pinta.c===clave;pinta.c=clave;
   const f=document.activeElement?.id;app.innerHTML=h;const p2=$('.pag');if(p2&&mesma)p2.scrollTop=y;if(cx&&$('.carr'))$('.carr').scrollLeft=cx;if(f)document.getElementById(f)?.focus()}
 const idioma=()=>`<div class="idioma"><button data-a="linguas" aria-label="${T('Cambiar idioma','Cambiar idioma')}">${BAND[U.lang]}</button>${U.abre?BAND.map((b,i)=>i===U.lang?'':`<button type="button" data-a="lingua" data-v="${i}" aria-label="${NL[i]}">${b}</button>`).join(''):''}</div>`;
@@ -251,7 +251,8 @@ function fin(v,curto){const s=v.sol,c=caso(),inf=v.tipo==='inf',rb=RB(),comp=v.n
   return curto?[`<div class="banda" style="margin:-3vh -2.6vw 0;flex:0 0 22vh">${portada(H().id)}</div>`+a,b+men+lv]:a+b+men+lv+mm+d}
 
 // ---- capas
-const abre=h=>{capa.innerHTML=`<div class="folla" role="dialog" aria-modal="true">${h}</div>`;capa.querySelector('button,input')?.focus()},pecha=()=>{paraCam();capa.innerHTML=''};
+const dous=h=>U.lang>1?h.replace(/::/g,':'):h; // algunhas frases traducidas xa rematan en dous puntos
+const abre=h=>{h=dous(h);capa.innerHTML=`<div class="folla" role="dialog" aria-modal="true">${h}</div>`;capa.querySelector('button,input')?.focus()},pecha=()=>{paraCam();capa.innerHTML=''};
 const pechaB=()=>`<button class="b g noimp" data-a="pecha">${T('Pechar','Cerrar')}</button>`;
 const confirma=(t,a,v,b)=>abre(`<p class="grande">${t}</p><button class="b" data-a="${a}" data-v="${v??''}" data-si="1">${b}</button>${pechaB()}`);
 function regras(){regrasNovas()}
