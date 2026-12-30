@@ -1,5 +1,5 @@
 /* Os outros xogos da casa: infección, sabotaxe e supervivencia. Mesmas salas, mesma rede e mesmo reparto ca "Foi o mordomo":
-   o estado enteiro vive no servidor (ou neste móbil, na proba) e cada quen só recibe a súa vista.
+   o estado enteiro vive no servidor (ou neste móbil, na proba) e cadaquén só recibe a súa vista.
    Engánchase ao MOTOR: se a partida ten "xogo", mándase aquí; se non, é un caso do mordomo. */
 (M=>{
 const S=1000,rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)],mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -12,7 +12,7 @@ const TEMAS={inf:['sangue','gromo','peste','intruso','lua','tumba','abismo','cer
 const EQ=M.EQ=M.EQ||{},NS=[4,6,8,10,14,20];
 const eq=(g,tema,n,def)=>{const l=EQ[g]?.[tema];if(!l)return def;for(let i=1;i<6;i++)if(n<=NS[i]){const a=NS[i-1],b=NS[i];return l[i-1]+(l[i]-l[i-1])*Math.max(0,n-a)/(b-a)}return l[5]};
 const azar=v=>Math.floor(v+Math.random()); // 1,3 é 1 case sempre e 2 ás veces
-const DUR={intro:30,papeis:30,noite:50,amencer:18,debate:150,voto:45,xuizo:14,quenda:50,parte:20,dia:50,achados:35,reparto:50,escuro:20};
+const DUR={intro:30,regras:75,papeis:30,noite:50,amencer:18,debate:150,voto:45,xuizo:14,quenda:50,parte:20,dia:50,achados:35,reparto:50,escuro:20};
 const act=x=>!x.fora&&!x.ko&&!x.morto;
 
 function novo(o,now){const g=o.xogo;
@@ -34,7 +34,7 @@ function xulga(st){const vs=st.xog.filter(x=>act(x)&&x.voto!=null),c={};let non=
   return{x:null,non}}
 
 const G={};
-// ---------- INFECCIÓN: quen está contaxiado? De noite cada quen visita a alguén; de día fálase e apártase a unha persoa.
+// ---------- INFECCIÓN: quen está contaxiado? De noite cadaquén visita a alguén; de día fálase e apártase a unha persoa.
 const chea=st=>st.tema==='lua'&&st.rolda%3===0;
 const tope=st=>st.top??1;
 const topeBase=n=>n<9?1:n<12?2:n<17?3:5; // canto máis xente, máis contaxios caben nunha noite // contaxios por noite, como moito
@@ -62,12 +62,14 @@ G.inf={
       for(const x of st.xog)if(x.fora&&x.vis)x.viu={x:x.vis,a:X(st,x.vis).vis};
       if(st.tema==='abismo'){const s=a.filter(x=>x.vis);if(s.length){const x=pick(s);st.sonar={x:x.id,a:x.vis}}}
       for(const y of novos){y.inf=true;y.cando=st.rolda}
+      for(const x of st.xog)x.log.push(x.fora?{r:st.rolda,k:'vx',x:x.viu?.x,a:x.viu?.a}:{r:st.rolda,k:'n',vis:x.vis,vin:x.vin,ki:x.usa&&x.vis?!!x.sabe.at(-1)?.inf:null,c:novos.has(x)});
+      st.log.push({r:st.rolda,k:'n',n:novos.size,so:st.sonar});
       st.hist.push({r:st.rolda,n:novos.size});
       // se o contaxio vai moi por diante, unha vez por partida aparece unha caixa de probas: todos os sans teñen unha comprobación máis
       {const v=st.xog.filter(act),q=v.filter(x=>x.inf).length/v.length;if(!st.axuda&&q>=.4&&q<1){st.axuda={r:st.rolda};for(const x of v)x.kit++}}const g=contaInf(st);return g?remata(st,g,now):fase(st,'amencer',now)}
     case'amencer':return fase(st,'debate',now);
     case'debate':return fase(st,'voto',now);
-    case'voto':{st.xz=xulga(st);if(st.xz.x)st.xz.inf=!!X(st,st.xz.x).inf;return fase(st,'xuizo',now)}
+    case'voto':{st.xz=xulga(st);if(st.xz.x)st.xz.inf=!!X(st,st.xz.x).inf;st.log.push({r:st.rolda,k:'x',...st.xz});return fase(st,'xuizo',now)}
     case'xuizo':{const g=contaInf(st);return g?remata(st,g,now):st.rolda>=st.roldas?remata(st,contaInf(st,1),now):fase(st,'noite',now)}}},
   peche(st){for(const x of st.xog)x.gana=(st.gana==='inf')===!!x.inf},
   bot(st,x){const a=st.xog.filter(y=>act(y)&&y!==x);if(!a.length)return;
@@ -81,7 +83,7 @@ G.inf={
     if(x)Object.assign(o.eu,{amu:st.amu===x.id,inf:!!x.inf,orixe:!!x.orixe,novo:x.cando===st.rolda&&st.fase!=='noite',kit:x.kit,sabe:x.sabe,vin:st.fase==='noite'?[]:x.vin,vis:x.vis,usa:x.usa,mord:x.mord,pode:act(x)&&podeM(st,x),viu:x.viu,voto:x.voto,fora:x.fora||0,
       socios:x.inf?st.xog.filter(y=>y.inf&&y!==x).map(y=>y.id):[]})}};
 
-// ---------- SABOTAXE: a tripulación repara seis sistemas; algúns finxen ou estragan. Tras cada quenda, vótase a quen encerrar.
+// ---------- SABOTAXE: a tripulación repara seis sistemas; algúns finxen ou estragan. Tras cadaquénda, vótase a quen encerrar.
 const FS=n=>n<7?.8:.74; // parte do traballo posible que fai falta para gañar
 // regras propias: dirixible (un sistema vale dobre), presa (o máis adiantado perde 1), circo (vese quen estaba nun sitio), asedio (garda secreto)
 const FT={dirixible:n=>1.17,presa:n=>n<10?.86:n<15?.89:.92,asedio:n=>1.03}; // axuste do traballo total para que a regra propia non regale nin rompa a partida
@@ -108,7 +110,7 @@ G.sab={
         for(const x of pres){x.con=pres.filter(p=>p!==x).map(p=>p.id);
           if(!x.sab&&d<pres.length*dob&&pres.length>1)for(const y of pres)if(y!==x)x.sosp[y.id]=(x.sosp[y.id]||0)+(sabs&&!gd?2:gd&&sabs&&x.id===st.garda?4:1)/(pres.length-1)}
         parte.push({n:pres.length,d:z.p-antes,sab:sabs>0&&!gd,ko:kos,chea:z.p>=z.need})});
-      st.partes.push(parte);
+      st.partes.push(parte);st.log.push({r:st.rolda,k:'q',p:parte.map(z=>({n:z.n,d:z.d,s:z.sab}))});for(const x of st.xog)if(x.onde!=null)x.log.push({r:st.rolda,k:'q',s:x.onde,con:x.con});
       if(st.tema==='circo'){const l=parte.map((z,i)=>i).filter(i=>parte[i].n>0);if(l.length){const s=pick(l);st.foco={s,x:st.xog.filter(x=>act(x)&&x.onde===s).map(x=>x.id)}}}
       if(st.sist.every(z=>z.p>=z.need))return remata(st,'trip',now);
       if(st.tema==='presa'){const l=st.sist.map((z,i)=>i).filter(i=>st.sist[i].p>0&&st.sist[i].p<st.sist[i].need).sort((a,b)=>st.sist[b].p-st.sist[a].p);if(l.length){st.sist[l[0]].p--;st.fuga={s:l[0]}}}
@@ -117,7 +119,7 @@ G.sab={
       const g=contaSab(st);return g?remata(st,g,now):fase(st,'parte',now)}
     case'parte':return fase(st,'debate',now);
     case'debate':return fase(st,'voto',now);
-    case'voto':{st.xz=xulga(st);if(st.xz.x)st.xz.sab=!!X(st,st.xz.x).sab;return fase(st,'xuizo',now)}
+    case'voto':{st.xz=xulga(st);if(st.xz.x)st.xz.sab=!!X(st,st.xz.x).sab;st.log.push({r:st.rolda,k:'x',...st.xz});return fase(st,'xuizo',now)}
     case'xuizo':{const g=contaSab(st);return g?remata(st,g,now):st.rolda>=st.roldas?remata(st,'sab',now):fase(st,'quenda',now)}}},
   peche(st){for(const x of st.xog)x.gana=(st.gana==='sab')===!!x.sab},
   bot(st,x){
@@ -130,7 +132,7 @@ G.sab={
     if(x)Object.assign(o.eu,{garda:st.garda===x.id,pillou:st.garda===x.id&&!x.sab&&!!st.pillou,sab:!!x.sab,onde:x.onde,que:x.que,con:st.fase==='quenda'?[]:x.con||[],voto:x.voto,fora:x.fora||0,ko:x.ko||0,
       socios:x.sab?st.xog.filter(y=>y.sab&&y!==x).map(y=>y.id):[]})}};
 
-// ---------- SUPERVIVENCIA: todo o grupo contra a illa. De día cada quen escolle que facer; ao solpor alguén reparte a pota; de noite pasa o que pasa.
+// ---------- SUPERVIVENCIA: todo o grupo contra a illa. De día cadaquén escolle que facer; ao solpor alguén reparte a pota; de noite pasa o que pasa.
 // cartas de noite: 0 calma, 1 frío, 2 treboada, 3 fera, 4 febre, 5 choiva. Obxectos: 0 lanza, 1 manta, 2 menciña, 3 mistos, 4 rede, 5 cantimplora, 6 botas, 7 machada, 8 trampa, 9 caixa estanca.
 // 10-17: o obxecto propio de cada lugar (espello, corno, barca, mapa, vela, machete, raíz, radio), na orde de TEMAS.sup
 // regras propias: balsa (banco de peixes), selva (explorar en grupo), planeta (a comida que sobra medra), apagon (trocar obxectos)
@@ -173,6 +175,7 @@ G.sup={
         else if(x.que==='len'){const n=x.obx.includes(7)?3:2;st.lena+=n;x.achou={l:n}}
         else if(x.que==='pes'){const n=(x.obx.includes(4)?2:1)+(st.banco?1:0);x.com+=n;x.achou={c:n}}
         else if(x.que==='des'){x.ndes++;x.desc=true;x.achou={d:1}}else x.achou={}}
+      st.log.push({r:st.rolda,k:'d',l:st.xog.filter(x=>x.que).map(x=>[x.id,x.que])});for(const x of st.xog)if(x.achou)x.log.push({r:st.rolda,k:'d',que:x.que,a:x.achou});
       st.dia=d;if(ten(st,17))st.aug=true;return st.xog.some(vivo)?fase(st,'achados',now):remata(st,false,now)}
     case'achados':return fase(st,'reparto',now);
     case'reparto':{const v=st.xog.filter(vivo),c=st.cartas[st.rolda-1],d={r:st.rolda,c,danos:[],mortos:[],gardas:[],caza:false,perde:0};
@@ -190,7 +193,7 @@ G.sup={
       if((c===2||c===5)&&ten(st,14)){st.pota+=2;d.vela=true}
       if(st.tema==='planeta'&&st.pota>0){st.pota++;d.medra=true}
       if(st.xog.some(x=>vivo(x)&&x.obx.includes(8))){st.pota++;d.trampa=true}
-      for(const x of st.xog)x.escudo=false;st.diario.push(d);return fase(st,'escuro',now)}
+      for(const x of st.xog)x.escudo=false;st.diario.push(d);st.log.push({r:st.rolda,k:'e',c,x:st.xog[st.xefe].id,rac:d.rac,lume:d.lume,mortos:d.mortos});return fase(st,'escuro',now)}
     case'escuro':{const v=st.xog.filter(vivo).length;return!v?remata(st,false,now):st.rolda>=st.roldas?remata(st,v>=precisas(st),now):fase(st,'dia',now)}}},
   peche(st){for(const x of st.xog){const v=vivo(x);
     x.cumpre=[x.com>=2,X(st,x.prot)&&vivo(X(st,x.prot)),v&&x.nexp>=4,x.vid>=5,x.obx.length>=2,x.dadas>=5,!v&&x.morto<st.roldas&&!!st.gana,v&&x.ndes>=3][x.mis]?1:0;x.gana=!!st.gana}},
@@ -211,8 +214,8 @@ G.sup={
 function accion(st,t,a,d,now){const x=eu(st,t);if(!x)return'quen';const host=st.xog[0]===x,g=G[st.xogo];d=d||{};
   if(st.pausa&&a!=='pausa')return'pausa';
   switch(a){
-  case'iniciar':{if(!host||st.fase!=='lobby')return'non';if(st.xog.length<4)return'poucos';const ps=mix([...Array(20).keys()]);st.xog.forEach((y,i)=>y.p=ps[i]);st.rolda=0;st.chat=[];g.inicia(st,now);
-    if(d.intro){st.fase='intro';st.t0=now;st.fin=now+lim(d.intro,8,120)*S;for(const y of st.xog)y.feito=!!y.bot}else fase(st,'papeis',now);return null}
+  case'iniciar':{if(!host||st.fase!=='lobby')return'non';if(st.xog.length<4)return'poucos';const ps=mix([...Array(20).keys()]);st.xog.forEach((y,i)=>y.p=ps[i]);st.rolda=0;st.chat=[];st.log=[];st.np=(st.np||0)+1;for(const y of st.xog)y.log=[];g.inicia(st,now);
+    if(d.intro){st.fase='intro';st.t0=now;st.fin=now+lim(d.intro,8,150)*S;for(const y of st.xog)y.feito=!!y.bot}else fase(st,'papeis',now);return null}
   case'bots':{if(!host||st.fase!=='lobby')return'non';let n=lim(d.n,0,19);while(n-->0&&st.xog.length<20){const nm=NOMES.find(m=>!st.xog.some(z=>z.nome===m));if(!nm)break;unir(st,nm,true)}return null}
   case'botar':if(!host||st.fase!=='lobby'||d.x===x.id)return'non';st.xog=st.xog.filter(y=>y.id!==d.x);return null;
   case'pausa':if(!host||st.fase==='lobby'||st.fase==='fin')return'non';if(st.pausa){const p=now-st.pausa;st.fin+=p;st.t0+=p;st.pausa=0}else st.pausa=now;return null;
@@ -226,15 +229,16 @@ function accion(st,t,a,d,now){const x=eu(st,t);if(!x)return'quen';const host=st.
   return g.acc(st,x,a,d,now)}
 function tick(st,now){if(st.pausa||st.fase==='lobby'||st.fase==='fin')return false;let c=false;const g=G[st.xogo];
   for(const x of st.xog)if(x.bot&&!x.feito&&now>=x.pb){if(g.toca(st,x))g.bot(st,x,now);x.feito=true;c=true}
-  const q=st.fase==='intro'?st.xog:st.xog.filter(x=>g.toca(st,x));
+  const q=st.fase==='intro'||st.fase==='regras'?st.xog:st.xog.filter(x=>g.toca(st,x));
   if(q.length&&q.every(x=>x.feito)&&st.fin-now>2.5*S){st.fin=now+(st.fase==='debate'?1:2)*S;c=true}
-  if(st.fin<=now){if(st.fase==='intro')fase(st,'papeis',now);else g.sae(st,now);c=true}
+  if(st.fin<=now){if(st.fase==='intro')fase(st,'regras',now);else if(st.fase==='regras')fase(st,'papeis',now);else g.sae(st,now);c=true}
   return c}
 function vista(st,t,now){const x=eu(st,t),fin=st.fase==='fin',g=G[st.xogo];
   const o={xogo:st.xogo,tema:st.tema,cod:st.cod,fase:st.fase,rolda:st.rolda,roldas:st.roldas,fin:st.fin,t0:st.t0,pausa:st.pausa,agora:now,prox:st.pausa?0:st.fin,gana:fin?st.gana:undefined,
     xog:st.xog.map(y=>({id:y.id,nome:y.nome,bot:y.bot,p:y.p,feito:!!y.feito})),chat:(st.chat||[]).slice(-14),axuda:st.axuda&&st.axuda.r===st.rolda?st.axuda:null};
   if(x)o.eu={id:x.id,host:st.xog[0]===x,p:x.p,feito:!!x.feito};
-  if(st.fase!=='lobby'&&st.fase!=='intro')g.vista(st,x,o,fin);
+  o.np=st.np||0;if(st.fase!=='lobby'&&st.fase!=='intro'&&st.fase!=='regras'){o.log=st.log||[];if(x)o.eu.log=x.log||[]}
+  if(st.fase!=='lobby'&&st.fase!=='intro'&&st.fase!=='regras')g.vista(st,x,o,fin);
   return o}
 
 const v0={novo:M.novo,unir:M.unir,accion:M.accion,tick:M.tick,vista:M.vista};

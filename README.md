@@ -13,6 +13,8 @@ Xogo de misterio para 4 a 20 persoas: quen foi, onde e con que (asasinato) ou qu
 | `datos.js` | O catálogo: 6 historias con 3 asasinatos e 2 roubos cada unha, regras, xiros, segredos e obxectivos |
 | `probas.js` | Os trazos, os textos das probas, a descrición das armas e as xogadas |
 | `arte.js` | Cores, portadas e planos (arriba, a ficha de ESTILO) |
+| `historias.js` | A historia de cada lugar en tres partes e os seus catro rumores |
+| `escenas.js` | Introdución animada, pantalla de «Como se xoga» e a libreta de cada persoa |
 | `motor.js` | As regras, sen pantalla nin rede |
 | `app.js`, `tele.js` | O móbil e a pantalla común |
 | `rede.js` | A conexión e a partida de proba |

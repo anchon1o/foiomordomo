@@ -122,16 +122,106 @@ const KF=`@keyframes vai{to{transform:translate(var(--x),var(--y))}}@keyframes v
 document.head.insertAdjacentHTML('beforeend',`<style>${KF}</style>`);
 const svg=x=>`<svg class="portada" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${x}</svg>`;
 // l: [segundo no que empeza cada plano]. O último queda ata o final
+// ---- os pasos do turno, debuxados
+const fala=(x,y,s,c,t)=>`<g transform="translate(${x} ${y})">${g(an('latexa',1.1,t,sempre),at(0,0,s,Q('M-34-22H34V14H-6L-20 28V14H-34Z',c)+B(-22,-10,44,5,'#000',.35)+B(-22,1,28,5,'#000',.35)))}</g>`;
+const DX={
+ noite:c=>B(-20,-20,440,300,c.g)+estrelas(24,c.t,120)+C(70,56,24,c.t)+C(80,50,21,c.g)+chan(220,'#000')+B(250,60,120,160,c.f)+porta(276,86,70,134,'#ffe2a0',c.s)+anda(120,232,1.35,90,3.4,fig('h',c.a,'#e2c9ad',{toc:'som',tc:K,anda:.5,man:at(2,4,1,B(-1,-8,2,8,K)+C(0,4,6,'#ffd98a'))})),
+ manha:c=>B(-20,-20,440,300,c.f)+B(210,40,150,120,'#ffcf8a')+vai(4,0,-40,C(285,150,34,'#fff2c8'))+B(281,40,8,120,c.g)+B(210,96,150,7,c.g)+B(-20,160,440,120,c.g)+at(110,250,1.5,fig('t',c.s,'#e2c9ad',{toc:'pel',tc:K}))+[[210,212],[250,206],[290,212]].map(([x,y],i)=>sube(E(x,y,12,5,c.a),.6+i*.5,.3)).join(''),
+ falar:c=>B(-20,-20,440,300,c.f)+chan(222,c.g)+at(120,236,1.5,fig('v',c.a,'#e2c9ad',{toc:'mo',tc:K}))+at(280,236,1.5,fig('h',c.s,'#e2c9ad',{toc:'gor',tc:K}))+fala(180,66,1.15,c.t,0)+`<g transform="translate(400 0) scale(-1 1)">${fala(172,112,.9,c.a,.8)}</g>`,
+ votar:c=>B(-20,-20,440,300,c.f)+chan(214,c.g)+luz(200,-20,80,210,c.t,.2)+B(140,130,120,90,c.a)+Q('M200 130H260V220H200Z','#000',.22)+B(170,126,60,9,K)+vai(2.2,0,46,Q('M178 40H222V104H178Z',c.t)+Q('M190 62L198 72L212 54L216 58L198 80L186 66Z',K),.2,'ease-in')+B(140,136,120,40,c.a)+Q('M200 136H260V176H200Z','#000',.22),
+ pechar:c=>B(-20,-20,440,300,c.g)+B(110,30,180,190,c.f)+at(200,222,1.5,fig('t',c.a,'#e2c9ad',{toc:'pel',tc:K}))+g(an('ven',1,.8,{e:'ease-in',v:'--x:0px;--y:-220px'}),[120,155,190,225,260].map(x=>B(x,30,11,190,c.s)).join('')+B(110,30,180,10,c.s))+chan(220,K),
+ reparar:c=>B(-20,-20,440,300,c.f)+chan(220,c.g)+B(210,50,150,170,c.s)+Q('M285 50H360V220H285Z','#000',.2)+at(285,120,1,g(an('volta',4,0,{r:'infinite',v:'transform-origin:0 0'}),`<path d="M0-44A44 44 0 1 0 .1-44ZM0-33A33 33 0 1 1-.1-33Z" fill="${c.a}" fill-rule="evenodd"/>`+B(-40,-4,80,8,c.a)+B(-4,-40,8,80,c.a)))+at(140,236,1.6,fig('t',c.t,'#e2c9ad',{toc:'gor',tc:K,br:-24,man:g(an('abala',.6,0,{...sempre,v:'--r:12deg;transform-origin:0 0'}),B(0,-3,34,7,K)+Q('M30-10H44V-3H38V3H44V10H30Z',K))})),
+ parte:c=>B(-20,-20,440,300,c.g)+B(60,30,280,180,c.f)+[[3,'+3'],[1,'+1'],[2,'+1']].map(([n],i)=>Array.from({length:n},(_,j)=>C(100+j*34,68+i*54,11,c.t)+Q(`M${84+j*34} ${98+i*54}Q${100+j*34} ${70+i*54} ${116+j*34} ${98+i*54}Z`,c.t)).join('')+B(220,72+i*54,96,16,c.g)+g(an('medra',1,.4+i*.5,{v:`transform-origin:220px 80px`}),B(220,72+i*54,[96,32,32][i],16,i===2?'#e2343f':c.a))).join('')+chan(222,K),
+ mapa:c=>B(-20,-20,440,300,c.f)+chan(206,c.g)+B(196,50,9,170,'#6e4a2c')+[[60,1,c.a],[92,-1,c.t],[124,1,c.s],[156,-1,c.a]].map(([y,s,q])=>Q(`M200 ${y}H${200+s*96}L${200+s*114} ${y+12}L${200+s*96} ${y+24}H200Z`,q)).join('')+at(200,248,1.25,fig('h',K,'#e2c9ad',{toc:'som',tc:K})),
+ volta:c=>B(-20,-20,440,300,c.f)+chan(210,c.g)+Q('M210 150H330Q330 226 270 226Q210 226 210 150Z',K)+B(200,142,140,11,c.s)+anda(40,236,1.45,60,3.2,fig('t',c.a,'#e2c9ad',{toc:'pel',tc:K,anda:.6,man:Q('M-4 0Q-16 26 6 30Q28 26 16 0Z','#a87346')}))+fume(270,136,c.t,.9),
+ pota:c=>B(-20,-20,440,300,c.f)+chan(200,c.g)+Q('M130 90H270Q270 176 200 176Q130 176 130 90Z',K)+B(118,80,164,13,c.s)+lume(200,206,1.1)+[[70,1],[150,1],[250,1],[330,0]].map(([x,k],i)=>Q(`M${x-28} 214H${x+28}Q${x+24} 244 ${x} 244Q${x-24} 244 ${x-28} 214Z`,c.t)+(k?medra(E(x,214,23,7,c.a),x,214,.4+i*.6,.4):'')).join(''),
+ frio:c=>B(-20,-20,440,300,K)+estrelas(40,c.t,130)+C(320,54,24,c.t)+C(331,47,21,K)+neve(26,'#fff',5)+chan(214,c.f)+C(190,206,90,'#ff9a3c',.15)+leña(190,226,1.5)+lume(190,224,1.8)+ollos(66,130,c.a,.8,1.3)+ollos(330,150,c.a,1.8,1.1),
+ buscar:c=>B(-20,-20,440,300,c.g)+Q('M150 130L420 30V250Z','#ffe2a0',.28)+chan(222,K)+[[250,150],[290,176],[334,150],[372,178]].map(([x,y],i)=>sube(E(x,y,13,7,c.a)+E(x+15,y,5,5,c.a),.4+i*.5,.3)).join('')+at(110,236,1.55,fig('h',c.s,'#e2c9ad',{toc:'som',tc:K,br:-14,man:B(0,-4,16,8,K)})),
+ conta:c=>B(-20,-20,440,300,c.f)+[70,170,270].map((x,i)=>B(x-10,80,84,100,c.g)+(i<2?medra(Q(`M${x+8} 128L${x+26} 148L${x+58} 104L${x+66} 112L${x+27} 164L${x} 136Z`,c.a),x+32,130,.5+i*.7,.5):sube(Q(`M${x+10} 104L${x+18} 96L${x+32} 118L${x+46} 96L${x+54} 104L${x+40} 130L${x+54} 156L${x+46} 164L${x+32} 142L${x+18} 164L${x+10} 156L${x+24} 130Z`,'#e2343f'),2,.3))).join('')};
 function planos(id,l){const c=CORES[id],s=S[id]||[],v=[portada(id),...s.map(f=>svg(f(c)))];
   return l.slice(0,v.length).map((t,i)=>`<div class="plan" style="--s:${t.toFixed(2)}s;animation:${i?`entraE .7s linear calc(var(--el) + ${t.toFixed(2)}s) both var(--ps,running)`:'none'}"><div style="animation:camara ${((l[i+1]??t+12)-t+1).toFixed(1)}s linear calc(var(--el) + ${t.toFixed(2)}s) both var(--ps,running)">${v[i]}</div></div>`).join('')}
-return{planos,S,svg}})();
+return{planos,S,svg,paso:(k,c,t=0)=>`<svg class="portada" style="--el:0s;--s:${t}s" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${DX[k](c)}</svg>`}})();
 
-// ---- Contaxio, Sabotaxe e Supervivencia: a historia do lugar frase a frase, a regra e a pregunta
-const frasesX=t=>LL(XG[t.xogo].temas[t.tema].i).match(/[^.!?…]+[.!?…]+\s*/g).map(x=>x.trim());
-function introPlanX(o){let t=3.4;const l=frasesX(o).map(x=>{const d=Math.max(3.2,x.length*.066+1.5),z={t:x,ini:t,dur:d};t+=d+.25;return z});return{l,neg:t,total:t+8}}
-const introSeg=o=>Math.ceil(introPlanX(o).total);
+// ---- a historia, frase a frase. Únense as frases curtas e nunca se corta dentro dunhas comiñas
+function partes(x){const f=x.match(/[^.!?…]+[.!?…]+[»”"]?\.?\s*/g)||[x],o=[];let b='';for(const s of f){b+=s;const q=(b.match(/«/g)||[]).length>(b.match(/»/g)||[]).length;if(!q&&b.trim().length>=34){o.push(b.trim());b=''}}if(b.trim())(b.trim().length<34&&o.length)?o[o.length-1]+=' '+b.trim():o.push(b.trim());return o}
+const elencoSeg=o=>o.xog?.length?6+o.xog.length*.25:8;
+// quen é quen: a cara e o nome de cada persoa, antes de empezar
+const elenco=(v,a,b)=>v.xog[0]?.p==null?'':`<div class="elen" style="--n:${v.xog.length>12?5:v.xog.length>6?4:v.xog.length>4?3:2};--w:${v.xog.length<6?v.xog.length:v.xog.length<13?Math.ceil(v.xog.length/2):Math.ceil(v.xog.length/3)};animation-duration:${(b-a).toFixed(2)}s;animation-delay:calc(var(--el) + ${a.toFixed(2)}s)"><h2>${T('Estes sodes vós','Estos sois vosotros')}</h2><div>${v.xog.map(x=>`<span>${v.xogo?mx(v,x,64):med(x.id,64)}<b>${esc(v.xogo?x.nome:nq(x.id))}</b>${v.xogo?'':`<small>${esc(x.nome)}</small>`}</span>`).join('')}</div></div>`;
+// o rumor de cadaquén: catro por lugar, repartidos por orde
+const histDe=v=>HIST[v.xogo?v.tema:H().id];
+const rumorDe=v=>{const i=v.xog.findIndex(x=>x.id===v.eu?.id),h=histDe(v);return i<0||!h?null:h.r[(i+(v.np||0)+(v.caso||0))%4]};
+const rumAv=v=>v.rolda===1?`<p class="sutil">${T('Cadaquén oíu un rumor distinto. Contádeos: quizais encaixan.','Cada cual ha oído un rumor distinto. Contadlos: quizá encajan.')}</p>`:'';
+const rumorX=v=>{const r=rumorDe(v);return r?`<div class="nova rum"><b>${T('O que ti oíches','Lo que tú has oído')}.</b> ${L(r)}</div>`:''};
+// ---- como se xoga: os pasos do turno, sempre antes de repartir os papeis
+const PASOS={
+ inf:{f:['noite','amencer','debate','voto'],d:['noite','manha','falar','votar'],n:[['Noite','Noche'],['Mañá','Mañana'],['Falar','Hablar'],['Votar','Votar']],t:[
+  ['Escolles a quen visitas, en segredo. Quen leva o mal pode pasalo, se é a única visita desa persoa.','Eliges a quién visitas, en secreto. Quien lleva el mal puede pasarlo, si es la única visita de esa persona.'],
+  ['O móbil diche quen te visitou. A pantalla di cantos contaxios houbo, pero non a quen.','El móvil te dice quién te visitó. La pantalla dice cuántos contagios hubo, pero no a quién.'],
+  ['Contade a quen visitastes e quen vos visitou. Se alguén mente, as visitas non cadran.','Contad a quién visitasteis y quién os visitó. Si alguien miente, las visitas no cuadran.'],
+  ['Votades a quen apartar. Ao saír, amosa o que era. Despois cae outra noite.','Votáis a quién apartar. Al salir, enseña lo que era. Después cae otra noche.']],
+  g:['Gañan os sans se apartan a todos os contaxiados ou se, na última noite, seguen sendo máis. Se te contaxian, cambias de bando.','Ganan los sanos si apartan a todos los contagiados o si, en la última noche, siguen siendo más. Si te contagian, cambias de bando.']},
+ sab:{f:['quenda','parte','debate','voto'],d:['reparar','parte','falar','pechar'],n:[['Reparar','Reparar'],['Parte','Parte'],['Falar','Hablar'],['Votar','Votar']],t:[
+  ['Vas a un dos seis sistemas e fas unha tarefa curta: suma 1. A sabotaxe finxe ou estraga.','Vas a uno de los seis sistemas y haces una tarea corta: suma 1. El sabotaje finge o estropea.'],
+  ['Vese canta xente foi a cada sistema e canto subiu. Se foron tres e subiu dous, alguén finxiu.','Se ve cuánta gente fue a cada sistema y cuánto subió. Si fueron tres y subió dos, alguien fingió.'],
+  ['Só ti sabes con quen coincidiches. Dicide nomes: quen estaba onde non cadra?','Solo tú sabes con quién coincidiste. Decid nombres: ¿quién estaba donde no cuadra?'],
+  ['Votades a quen encerrar. Amosa o seu bando. Despois empeza outra quenda.','Votáis a quién encerrar. Enseña su bando. Después empieza otro turno.']],
+  g:['Gaña a tripulación se completa os seis sistemas ou encerra a toda a sabotaxe. Se se acaban as quendas, gaña a sabotaxe.','Gana la tripulación si completa los seis sistemas o encierra a todo el sabotaje. Si se acaban los turnos, gana el sabotaje.']},
+ sup:{f:['dia','achados','reparto','escuro'],d:['mapa','volta','pota','frio'],n:[['Día','Día'],['Volta','Vuelta'],['Reparto','Reparto'],['Noite','Noche']],t:[
+  ['No mapa do móbil escolles: explorar (risco e premio), leña, comida ou descansar.','En el mapa del móvil eliges: explorar (riesgo y premio), leña, comida o descansar.'],
+  ['A comida que traes é túa ata que a poñas na pota. Podes compartila ou calar.','La comida que traes es tuya hasta que la pones en la olla. Puedes compartirla o callarte.'],
+  ['Cada día unha persoa distinta decide quen come da pota. Quen non coma perde 1 vida.','Cada día una persona distinta decide quién come de la olla. Quien no come pierde 1 vida.'],
+  ['Sae unha carta: xeada, fera, febre… O lume pide leña; se non chega, pasades frío.','Sale una carta: helada, fiera, fiebre… El fuego pide leña; si no llega, pasáis frío.']],
+  g:['Gañades todos xuntos se ao final seguen con vida polo menos 6 de cada 10. Cadaquén ten ademais un obxectivo secreto.','Ganáis todos juntos si al final siguen con vida al menos 6 de cada 10. Cada cual tiene además un objetivo secreto.']},
+ mor:{f:['busca','reunion','voto','teoria'],d:['buscar','falar','votar','conta'],n:[['Buscar','Buscar'],['Falar','Hablar'],['Votar','Votar'],['Resultado','Resultado']],t:[
+  ['Vas a unha sala e recibes unha proba. Non di nomes: di trazos, coma «tacóns» ou «chan de madeira».','Vas a una sala y recibes una prueba. No dice nombres: dice rasgos, como «tacones» o «suelo de madera».'],
+  ['Comparade probas. No Caderno está como é cada persoa, sala e obxecto: marca o que descartes.','Comparad pruebas. En el Cuaderno está cómo es cada persona, sala y objeto: marca lo que descartes.'],
+  ['Cadaquén vota unha teoría no seu móbil: quen, onde e con que.','Cada cual vota una teoría en su móvil: quién, dónde y con qué.'],
+  ['O xogo di cantas das tres cousas acertastes, pero non cales. E outra rolda.','El juego dice cuántas de las tres cosas habéis acertado, pero no cuáles. Y otra ronda.']]}};
+const pasoN=v=>{const f=v.fase==='xuizo'?'voto':v.fase;return PASOS[v.xogo||'mor'].f.indexOf(f)};
+const ganaTxt=v=>v.xogo?L(PASOS[v.xogo].g):bandos(v);
+const corDe=v=>CORES[v.xogo?v.tema:H().id];
+const regPropia=v=>v.xogo?(XT(v).r?`<div class="nova"><b>${LL(XT(v).r[0])}.</b> ${LL(XT(v).r[1])}</div>`:''):v.regra?`<div class="nova"><b>${REGRAS[H().regra][U.lang]}.</b> ${REGRAS[H().regra][2+U.lang]}</div>`:'';
+const pasosL=(v,k)=>{const P=PASOS[v.xogo||'mor'];return P.t.map((t,i)=>`<li class="${i===k?'on':''}"><div class="arte">${ESC.paso(P.d[i],corDe(v))}</div><div><b>${i+1}. ${L(P.n[i])}</b><p>${L(t)}</p></div></li>`).join('')};
+const numR=v=>v.xogo?`${v.roldas} ${LL(XG[v.xogo].rolda).toLowerCase()}s`:`${v.roldas} ${T('roldas','rondas')}`;
+function regrasTela(v){return`<div class="pag regp"><ol class="pasl">${pasosL(v)}</ol><div class="nova"><b>${T('Son','Son')} ${numR(v)}.</b> ${ganaTxt(v)}</div>${regPropia(v)}</div><div class="pe">${v.xog.find(x=>x.id===v.eu.id)?.feito?`<p class="sutil" style="text-align:center">${T('Agardando polo resto','Esperando al resto')} · ${v.xog.filter(x=>x.feito).length}/${v.xog.length}</p>`:`<button class="b" data-a="listo">${T('Entendido, ver o meu papel','Entendido, ver mi papel')}</button>`}</div>`}
+function regrasTele(v){return`<div class="regt"><h1>${T('Como se xoga','Cómo se juega')}: ${T('catro pasos,','cuatro pasos,')} ${numR(v)}</h1><ol class="pasl">${pasosL(v)}</ol><div class="fin2"><p><b>${T('Como se gaña','Cómo se gana')}.</b> ${ganaTxt(v)}</p>${v.xogo&&XT(v).r?`<p><b>${LL(XT(v).r[0])}.</b> ${LL(XT(v).r[1])}</p>`:''}<p class="sutil">${T('Empezamos cando todo o mundo prema «Entendido» no móbil.','Empezamos cuando todo el mundo pulse «Entendido» en el móvil.')} ${v.xog.filter(x=>x.feito).length}/${v.xog.length}</p></div></div>`}
+// a barra dos catro pasos, coa libreta e a axuda, sempre no mesmo sitio
+const barraPasos=v=>{const k=pasoN(v),P=PASOS[v.xogo];return k<0?'':`<div class="pasos">${P.n.map((n,i)=>`<span class="${i===k?'on':''}">${L(n)}</span>`).join('')}${v.eu?`<button data-a="libreta" class="lib" aria-label="${T('A miña libreta','Mi libreta')}">${ic('cad')}</button><button data-a="xaxuda" aria-label="${T('Que fago agora?','¿Qué hago ahora?')}">?</button>`:''}</div>`};
+A.xaxuda=()=>{const v=V(),k=pasoN(v),P=PASOS[v.xogo];abre(`<h2>${T('Agora','Ahora')}: ${L(P.n[k])}</h2><ol class="pasl">${pasosL(v,k)}</ol><div class="nova"><b>${T('Como se gaña','Cómo se gana')}.</b> ${ganaTxt(v)}</div>${regPropia(v)}${pechaB()}`)};
+
+// ---- Contaxio, Sabotaxe e Supervivencia: tres capítulos, quen é quen e a pregunta
+function introPlanX(o){let t=3.4;const cap=[],l=[];for(const c of HIST[o.tema].c){cap.push(t);for(const x of partes(LL(c))){const d=Math.max(3.4,x.length*.062+1.5);l.push({t:x,ini:t,dur:d});t+=d+.2}}cap[0]=0;const cs=t;t+=elencoSeg(o);return{l,cap,cs,neg:t,total:t+7}}
+const introSeg=o=>Math.ceil(introPlanX(o.xog?o:{...o,xog:Array(U.cfg.xente||8)}).total);
 const PREG={inf:()=>[T('Quen leva algo dentro?','¿Quién lleva algo dentro?'),T('Alguén desta sala xa non é quen era.','Alguien de esta sala ya no es quien era.')],sab:()=>[T('Quen está a finxir?','¿Quién está fingiendo?'),T('Seis avarías. Alguén desta sala non quere arranxalas.','Seis averías. Alguien de esta sala no quiere arreglarlas.')],sup:()=>[T('Cantos chegaredes?','¿Cuántos llegaréis?'),T('Ou saídes xuntos, ou non sae ninguén.','O salís juntos, o no sale nadie.')]};
-function introX(v){const p=introPlanX(v),z=XT(v),el=((v.pausa||agora())-v.t0)/1000,d=s=>`animation-delay:calc(var(--el) + ${s.toFixed(2)}s)`,m=Math.ceil(p.l.length/2),l=[0,p.l[1]?.ini??5,p.l[Math.min(p.l.length-1,Math.max(2,m))]?.ini??9];if(l[2]<=l[1])l[2]=l[1]+4;
-  return`<div class="intro" style="--el:${(-el).toFixed(2)}s;--T:${p.total.toFixed(1)}s${v.pausa?';--ps:paused':''}"><div class="ifondo">${ESC.planos(v.tema,l)}</div><div class="inegro" style="${d(p.neg)}"></div><div class="ititulo"><h1>${LL(z.n)}</h1><p>${LL(z.l)}</p></div>
-  ${p.l.map(f=>`<p class="icap" style="animation-duration:${f.dur.toFixed(2)}s;${d(f.ini)}">${esc(f.t)}</p>`).join('')}<div class="ifin" style="${d(p.neg+.6)}"><h1>${PREG[v.xogo]()[0]}</h1><p>${PREG[v.xogo]()[1]}</p>${z.r?`<div class="pista"><small>${LL(z.r[0])}</small><p>${LL(z.r[1])}</p></div>`:''}</div></div>`}
-const introTela=v=>introX(v)+`<div class="pe">${v.eu?.host?`<button class="b g p" data-a="seguinte" data-v="intro">${T('Saltar a introdución','Saltar la introducción')}</button>`:`<p class="sutil" style="text-align:center">${T('Mirade a historia. Despois, cada quen verá o seu papel.','Mirad la historia. Después, cada cual verá su papel.')}</p>`}</div>`;
+function introX(v){const p=introPlanX(v),z=XT(v),el=((v.pausa||agora())-v.t0)/1000,d=s=>`animation-delay:calc(var(--el) + ${s.toFixed(2)}s)`;
+  return`<div class="intro" style="--el:${(-el).toFixed(2)}s;--T:${p.total.toFixed(1)}s${v.pausa?';--ps:paused':''}"><div class="ifondo">${ESC.planos(v.tema,p.cap)}</div>${elenco(v,p.cs,p.neg)}<div class="inegro" style="${d(p.neg)}"></div><div class="ititulo"><h1>${LL(z.n)}</h1><p>${LL(z.l)}</p></div>
+  ${p.l.map(f=>`<p class="icap" style="animation-duration:${f.dur.toFixed(2)}s;${d(f.ini)}">${esc(f.t)}</p>`).join('')}<div class="ifin" style="${d(p.neg+.4)}"><h1>${PREG[v.xogo]()[0]}</h1><p>${PREG[v.xogo]()[1]}</p></div></div>`}
+const introTela=v=>introX(v)+`<div class="pe">${v.eu?.host?`<button class="b g p" data-a="seguinte" data-v="intro">${T('Saltar a historia','Saltar la historia')}</button>`:`<p class="sutil" style="text-align:center">${T('Escoitade a historia. Despois explícase como se xoga.','Escuchad la historia. Después se explica cómo se juega.')}</p>`}</div>`;
+
+// ---- a libreta: o que pasou (apúntase só), o que pensas de cada persoa e a historia
+const kLib=v=>'lib_'+v.cod+'_'+v.np+(U.S?.deles?.().length>1?'_'+U.S.quen():'');
+const lib=v=>gl(kLib(v))||{m:{},n:{},t:''};
+function gardaLib(f){const v=V(),l=lib(v);f(l);try{for(const q of Object.keys(localStorage))if(q.startsWith(PRE+'lib_')&&!q.startsWith(PRE+'lib_'+v.cod+'_'+v.np))localStorage.removeItem(q)}catch(e){}ps(kLib(v),l)}
+const MARC=()=>['',T('Fíome','Me fío'),T('Dúbida','Dudo'),T('Sospeito','Sospecho')];
+function logX(v){const e=v.eu,n=i=>`<b>${esc(nomeX(v,i))}</b>`,o=[];const W=XT(v).w,Q=v.xogo==='sup'?QUE():0;
+  for(let r=v.rolda;r>0;r--){const p=(v.log||[]).filter(z=>z.r===r),m=(e.log||[]).filter(z=>z.r===r),l=[];
+    for(const z of m){
+      if(z.k==='n'){l.push(z.vis?`${T('Fuches ver a','Fuiste a ver a')} ${n(z.vis)}.${z.ki!=null?` ${LL(W.kit)}: ${LL(z.ki?W.sucio:W.limpo)}.`:''}`:T('Non visitaches a ninguén.','No visitaste a nadie.'));l.push(`${T('Visitáronte','Te visitaron')}: ${z.vin.length?z.vin.map(n).join(', '):T('ninguén','nadie')}.`);if(z.c)l.push(`<b>${LL(W.mordeu)}</b>`)}
+      if(z.k==='vx'&&z.x)l.push(`${T('Vixiaches a','Vigilaste a')} ${n(z.x)}: ${z.a?T('foi ver a','fue a ver a')+' '+n(z.a):T('non saíu','no salió')}.`);
+      if(z.k==='q')l.push(`${T('Estiveches en','Estuviste en')} <b>${LL(XT(v).s[z.s])}</b> ${z.con.length?T('con','con')+' '+z.con.map(n).join(', '):T('a soas','a solas')}.`);
+      if(z.k==='d'){const a=z.a||{};l.push(`${T('Fixeches','Hiciste')}: ${Q[z.que]?.[0].toLowerCase()||'–'}.${a.f?' '+T('Volviches ferido.','Volviste herido.'):''}${a.c?` +${a.c} ${T('comida','comida')}.`:''}${a.l?` +${a.l} ${T('leña','leña')}.`:''}${a.o!=null?` ${LL(OBXS[a.o][0])}.`:''}`)}}
+    for(const z of p){
+      if(z.k==='n'){l.push(`${T('Esa noite','Esa noche')}: ${z.n} ${LL(z.n===1?W.n1:W.n2)}.`);if(z.so)l.push(`${T('O sónar','El sónar')}: ${n(z.so.x)} ${T('foi ver a','fue a ver a')} ${n(z.so.a)}.`)}
+      if(z.k==='q')l.push(z.p.map((q,i)=>q.n?`${LL(XT(v).s[i])}: ${q.n} ${T('pers.','pers.')}, ${q.d>0?'+':''}${q.d}${q.s?' <b>('+T('sabotaxe','sabotaje')+')</b>':''}`:'').filter(Boolean).join(' · ')+'.');
+      if(z.k==='x')l.push(z.x?`${T('Apartastes a','Apartasteis a')} ${n(z.x)}: ${v.xogo==='inf'?LL(z.inf?W.era:W.nonera):z.sab?T('era de sabotaxe','era de sabotaje'):T('era da tripulación','era de la tripulación')}.`:T('Non apartastes a ninguén.','No apartasteis a nadie.'));
+      if(z.k==='d')l.push(Object.keys(Q).map(k=>{const a=z.l.filter(y=>y[1]===k).map(y=>esc(nomeX(v,y[0])));return a.length?`${Q[k][0]}: ${a.join(', ')}`:''}).filter(Boolean).join(' · ')+'.');
+      if(z.k==='e'){l.push(`${T('Repartiu','Repartió')} ${n(z.x)}. ${T('Comeron','Comieron')}: ${nomes(v,z.rac)}.`);l.push(`${T('Noite','Noche')}: ${LL(CARTA[z.c][0]).toLowerCase()}${z.lume?'':', '+T('sen lume','sin fuego')}.${z.mortos.length?` ${T('Morreu','Murió')}: ${nomes(v,z.mortos)}.`:''}`)}}
+    if(l.length)o.push(`<h3>${LL(XG[v.xogo].rolda)} ${r}</h3>${l.map(x=>`<p>${x}</p>`).join('')}`)}
+  return o.join('')||`<p class="sutil">${T('Aquí irase apuntando só o que vaias sabendo: visitas, votos e resultados.','Aquí se irá apuntando solo lo que vayas sabiendo: visitas, votos y resultados.')}</p>`}
+function libreta(){const v=V(),l=lib(v),t=U.libt||'log',Tt=[['log',T('O que pasou','Lo que ha pasado')],['xente',T('A xente','La gente')],['hist',T('Historia','Historia')]];let h;
+  if(t==='log')h=`<div class="libl">${logX(v)}</div>`;
+  else if(t==='xente')h=`<p class="sutil">${T('Toca a etiqueta para cambiala. Só o ves ti.','Toca la etiqueta para cambiarla. Solo lo ves tú.')}</p><div class="libx">${v.xog.filter(x=>x.id!==v.eu.id).map(x=>`<div class="${forade(v,x)?'no':''}">${mx(v,x,38)}<span><b>${esc(x.nome)}</b><input data-c="libn" data-i="${x.id}" maxlength="60" autocomplete="off" placeholder="${T('apunta algo','apunta algo')}" aria-label="${T('Nota sobre','Nota sobre')} ${esc(x.nome)}" value="${esc(l.n[x.id]||'')}"></span><button data-a="libm" data-v="${x.id}" class="mk${l.m[x.id]||0}">${MARC()[l.m[x.id]||0]||'—'}</button></div>`).join('')}</div>`;
+  else h=`${rumorX(v)}${histDe(v).c.map(c=>`<p>${L(c)}</p>`).join('')}${regPropia(v)}`;
+  abre(`<h2>${T('A miña libreta','Mi libreta')}</h2><div class="op c3">${Tt.map(([k,n])=>`<button data-a="libt" data-v="${k}" class="${k===t?'on':''}" aria-pressed="${k===t}">${n}</button>`).join('')}</div>${t==='log'?`<textarea id="libtx" data-c="libtx" rows="2" maxlength="600" placeholder="${T('As túas notas','Tus notas')}" aria-label="${T('As túas notas','Tus notas')}">${esc(l.t)}</textarea>`:''}${h}${pechaB()}`)}
+Object.assign(A,{libreta,libt(k){U.libt=k;libreta()},libm(id,b){let k;gardaLib(l=>{k=l.m[id]=((l.m[id]||0)+1)%4});b.className='mk'+k;b.textContent=MARC()[k]||'—'}});
+document.addEventListener('input',e=>{const d=e.target.dataset;if(d.c==='libn')gardaLib(l=>{l.n[d.i]=e.target.value});if(d.c==='libtx')gardaLib(l=>{l.t=e.target.value})});

@@ -30,7 +30,7 @@ latitude:{a:[
  ['Corda de escalada','Cuerda de escalada','2200','Aguanta dúas toneladas. Non fixeron falta.','Aguanta dos toneladas. No hicieron falta.'],
  ['Fornelo de gas','Hornillo de gas','3011','Unha chama azul e unha billa mal pechada.','Una llama azul y una llave mal cerrada.'],
  ['Matraz roto','Matraz roto','0110','Quedou a metade boa para o mal.','Quedó la mitad buena para lo malo.'],
- ['Esquí de repostos','Esquí de repuesto','1300','Un só. O outro segue no hangar.','Uno solo. El otro sigue en el hangar.'],
+ ['Esquí de reposto','Esquí de repuesto','1300','Un só. O outro segue no hangar.','Uno solo. El otro sigue en el hangar.'],
  ['Bombona de osíxeno','Bombona de oxígeno','1011','Salva vidas. Case sempre.','Salva vidas. Casi siempre.']],
 b:[['Traxe térmico','Traje térmico','2200'],['Ovo de pingüín','Huevo de pingüino','0301'],['Bandeira da expedición','Bandera de la expedición','1200'],['Compás de navegación','Brújula','0010'],['Microscopio','Microscopio','2011'],['Mapa xeolóxico','Mapa geológico','2100']]},
 unha:{a:[
@@ -48,7 +48,7 @@ directo:{a:[
  ['Pértega do micro','Pértiga del micro','1000','Tres metros de aluminio que nunca deben entrar en plano.','Tres metros de aluminio que nunca deben entrar en plano.'],
  ['Botella do convidado','Botella del invitado','1110','Auga con gas en vidro groso, ao pé do sofá.','Agua con gas en vidrio grueso, junto al sofá.'],
  ['Cadea de seguridade','Cadena de seguridad','2010','Suxeitaba un foco. Xa non.','Sujetaba un foco. Ya no.']],
-b:[['Micrófono de ouro','Micrófono de oro','1010'],['Anel de pedida','Anillo de pedida','0010'],['Cámara do prato','Cámara del plató','2411'],['Traxe de lentexuelas','Traje de lentejuelas','2210'],['Móbil da presentadora','Móvil de la presentadora','0411'],['Mascota do programa','Mascota del programa','1200']]},
+b:[['Micrófono de ouro','Micrófono de oro','1010'],['Anel de pedida','Anillo de pedida','0010'],['Cámara do plató','Cámara del plató','2411'],['Traxe de lentexuelas','Traje de lentejuelas','2210'],['Móbil da presentadora','Móvil de la presentadora','0411'],['Mascota do programa','Mascota del programa','1200']]},
 travesia:{a:[
  ['Machada de emerxencia','Hacha de emergencia','0011','Colgada en cada corredor. Nun deles xa non.','Colgada en cada pasillo. En uno de ellos ya no.'],
  ['Picaxeo','Picahielos','0000','Do bar de primeira, sempre ao lado da cubiteira.','Del bar de primera, siempre al lado de la cubitera.'],
