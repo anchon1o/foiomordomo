@@ -49,6 +49,23 @@ const DBX={
  fera:'a:M10 6c6 10 8 22 4 36l-4-2c3-12 2-22-3-32zM22 4c6 12 8 26 4 40l-4-2c3-12 2-24-3-36zM34 6c6 10 8 22 4 36l-4-2c3-12 2-22-3-32z',
  febre:'t:M20 7a4 4 0 0 1 8 0v20a9.500 9.500 0 1 1-8 0z|a:o24,36,6|a:M22 16h4v18h-4z',
  choiva:'s:M12 24a8 8 0 0 1 2-16 11 11 0 0 1 21 2 7 7 0 0 1 1 14z|l:M16 30l-3 8M24 30l-3 8M32 30l-3 8M20 39l-2 6M28 39l-2 6',
+ lena:'s:M6 30h26v10H6z|t:o32,35,5|a:o32,35,2|s:M14 18h26v10H14z|t:o40,23,5|a:o40,23,2|g:M6 30h4v10H6zM14 18h4v10h-4z',
+ froitos:'l:M24 14V6M24 9q6-5 11-1|a:o16,31,7.500|a:o31,32,7.500|a:o24,20,7.500|t:o13.500,28.500,2|t:o28.500,29.500,2|t:o21.500,17.500,2',
+ raices:'l:M24 17V6M24 13l-8-6M24 13l8-6|s:M16 17h16l-6 27h-4z|g:M18 25h12l-.600 3H18.600zM20 33h8l-.600 3h-6.800z',
+ peza:'a:M5 24q11-13 25 0-14 13-25 0z|a:M28 24l14-10v20z|g:o13,22,1.600|t:M15 27q5 3 10 0-5-1-10 0z',
+ mel:'a:M24 5l8.500 5v9.500L24 24.500 15.500 19.500V10z|s:M14 23l8.500 5v9.500L14 42.500 5.500 37.500V28z|a:M34 23l8.500 5v9.500L34 42.500 25.500 37.500V28z|t:M24 10l4 2.400v4.600L24 19.400 20 17v-4.600z',
+ cogomelos:'t:M16 24h9v18h-9z|a:M5 25a15.500 14 0 0 1 31 0z|t:o13,18,2.200|t:o22,15,2.600|t:o29,20,1.900|t:M32 35h5v8h-5z|s:M26 36a8.500 8 0 0 1 17 0z',
+ lata:'s:M12 11h24v28H12z|t:M12 11h24v5H12z|a:M12 20h24v11H12z|g:M12 37h24v2H12z',
+ galletas:'t:M9 13h24v8H9z|s:M12 21h24v8H12z|t:M15 29h24v8H15z|g:o15,17,1|g:o21,17,1|g:o27,17,1|g:o21,33,1|g:o27,33,1|g:o33,33,1',
+ caixa:'s:M6 13h36v27H6z|t:M6 13h36v4H6z|g:M6 23h36v2H6zM6 32h36v2H6z|a:M20 13h8v27h-8z',
+ choco:'g:M10 10h28v28H10z|s:M12 12h11v11H12zM25 12h11v11H25zM12 25h11v11H12z|a:M25 25h13v13H25z|t:M27 27h9v2h-9z',
+ latam:'s:M13 11h22l-3 14 3 14H13l3-14z|t:M13 11h22l-1 5H14z|a:o24,28,6|g:M23 24.500h2v4h-2zM23 30h2v2h-2z',
+ lapas:'s:M24 42L5 22a19 15 0 0 1 38 0z|g:M24 42L15 9.500l3-1zM24 42l9-32.500-3-1zM24 42L6.500 17l2-2.500zM24 42l17.500-25-2-2.500z',
+ algas:'L:M13 44q-8-12 0-20t0-18M24 44q8-12 0-20t0-16M35 44q-7-10 0-18t0-12',
+ ovos:'t:M6 30a8.500 11.500 0 1 0 17 0a8.500 11.500 0 1 0-17 0z|a:M25 30a8.500 11.500 0 1 0 17 0a8.500 11.500 0 1 0-17 0z|s:M3 41h42v4H3z',
+ globo:'l:M21 8V3M21 45v-5M8 13L5 10M8 35l-3 3M33 11l3-3M4 24H1|a:o21,24,13|a:M32 24l12-8v16z|g:o15,20,2|t:M12 28q5 3 10 0z',
+ ferida:'t:M5 18h38v12H5z|s:M17 18h14v12H17z|g:o21,22,1|g:o27,22,1|g:o21,26,1|g:o27,26,1',
+ descanso:'t:o38,10,4|a:M3 41L24 11l21 30z|g:M24 22l-8 19h16z',
  obx:'t:M8 16l16-8 16 8v18l-16 8-16-8z|s:M24 24l16-8v18l-16 8z|a:M8 16l16 8 16-8-16-8z'};
 const CARTAD=['calma','xeada','treboada','fera','febre','choiva'];
 function dbx(k,tam){const d=DBX[k]||DBX.obx;return`<svg class="dbx" viewBox="0 0 48 48" width="${tam||40}" height="${tam||40}" aria-hidden="true">${d.split('|').map(z=>{const c=z[0],f=z.slice(2);if(f[0]==='o'){const[x,y,r]=f.slice(1).split(',');return`<circle class="d${c}" cx="${x}" cy="${y}" r="${r}"/>`}return`<path class="d${c}" d="${f}"/>`}).join('')}</svg>`}

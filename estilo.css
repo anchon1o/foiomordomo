@@ -239,3 +239,10 @@ body::after{content:"";position:fixed;inset:0;z-index:49;pointer-events:none;bac
 .pmap{margin:0 -4px}.pmap .plano{border:1px solid var(--g)}.opn button{display:flex;align-items:center;gap:8px;text-align:left;padding:8px 10px;min-height:0}.opn button i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--a);color:var(--n);font:600 13px/22px Jost,sans-serif;text-align:center;font-style:normal}.opn button.on i{background:var(--n);color:var(--a)}.opn button small{margin-left:auto}
 .opn{gap:5px}.opn button{font-size:14.5px;padding:6px 8px;gap:7px}.opn button{white-space:nowrap;overflow:hidden}.opn button i{width:20px;height:20px;line-height:20px;font-size:12px}.opn button small{display:none}
 .trz{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;margin-top:6px}.trz>span{display:flex;gap:6px;align-items:baseline;font-size:15px}.tl{opacity:.62;font-size:.82em;letter-spacing:.04em;text-transform:uppercase}.lista p .med{vertical-align:middle;margin-right:4px}
+
+.fchs{display:inline-flex;gap:4px;vertical-align:middle;flex-wrap:wrap}.fch{width:1.5em;height:1.5em;border-radius:50%;display:inline-grid;place-items:center;font:600 .78em/1 Jost,sans-serif;font-style:normal;flex:none}
+.fch.fx,.fch.ca{background:var(--a);color:var(--f)}.fch.cr{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--t) 45%,transparent);background:none}
+.fch.ca,.fch.cr{animation:fchx .7s cubic-bezier(.3,1.4,.5,1) backwards}@keyframes fchx{0%{transform:translateY(-1.6em) rotateX(900deg);opacity:0}60%{opacity:1}100%{transform:none}}
+.fcht{grid-template-columns:1fr 1fr}.fcht>span{display:flex;align-items:center;gap:.5em;line-height:1.25}.fcht .fn{color:var(--a);font-size:1.25em;margin-left:.2em;animation:fnx .4s backwards}@keyframes fnx{from{opacity:0;transform:scale(.4)}}
+.fasx{width:42%;max-width:260px;aspect-ratio:400/260;float:right;position:relative;overflow:hidden;margin:0 0 8px 12px}.fasx svg{position:absolute;inset:0;width:100%;height:100%}
+@media(prefers-reduced-motion:reduce){.fch,.fcht .fn{animation:none}}
