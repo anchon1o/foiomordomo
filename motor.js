@@ -20,6 +20,8 @@ const tok=()=>Array.from({length:22},()=>'abcdefghijkmnpqrstuvwxyz23456789'[rnd(
 const S=1000,lim=(v,a,b)=>Math.max(a,Math.min(b,v|0||a)),txt=(s,n)=>String(s??'').replace(/[<>]/g,'').trim().slice(0,n);
 
 // xogo fixo de 30 tarxetas para agochar pola casa: imprímense unha vez e valen para todas as historias
+// salas: códigos fixos do 1 ao 10. Os carteis imprímense unha vez e valen para calquera casa, partida e persoa que organice
+const SALAK=['UNHA','DOUS','TRES','CATR','CINC','SEIS','SETE','OITO','NOVE','DEZA'];
 const KIT=Array.from({length:30},(_,i)=>'Q'+'BDFGHJKLMNPRSTVWXZ'[i%18]+'AEIOU'[(i*3)%5]+'CGLMRTX'[(i*5)%7]);
 function novo(o,now){
   const casa=o.modo!=='salon',usados=new Set();
@@ -333,7 +335,7 @@ function proximo(st){ // cando convén volver mirar
 function vista(st,t,now){
   const x=eu(st,t),fin=st.fase==='fin';
   const o={cod:st.cod,modo:st.modo,quen:st.quen,delito:st.delito||'crime',equipos:st.equipos||0,h:st.h,caso:st.caso,fase:st.fase,t0:st.t0||0,nivel:st.nivel||'completo',nmal:st.fase==='lobby'?0:st.xog.filter(mal).length,rolda:st.rolda,roldas:st.roldas,fin:st.fin,pausa:st.pausa,agora:now,prox:proximo(st),regra:RG(st),xiro:st.xiro?.[st.rolda]||null,
-    salas:st.salas.map(s=>({tipo:s.tipo,nome:s.nome,al:s.al,t:s.t,...(x&&st.xog[0]===x?{cod:s.cod}:{})})),armas:st.armas||null,pechadas:st.pechadas||[],
+    salas:st.salas.map(s=>({tipo:s.tipo,nome:s.nome,al:s.al,t:s.t,n:SALAK.indexOf(s.cod)+1,...(x&&st.xog[0]===x?{cod:s.cod}:{})})),armas:st.armas||null,pechadas:st.pechadas||[],
     xog:st.xog.map(y=>({id:y.id,nome:y.nome,bot:y.bot,p:y.p,t:y.t,eq:y.eq,pant:y.pantasma||0,feito:['papeis','regras','medio'].includes(st.fase)?!!y.listo:st.fase==='voto'||st.fase==='final'?!!y.voto:st.fase==='busca'?(st.modo==='salon'?y.elixe!=null:y.vis>=maxVis(st)):false,
       ...(fin?{rol:y.rol,obx:y.obx,obxx:y.obxx,cumpriu:y.cumpriu,ment:(st.ditos||[]).filter(d=>(d.x||d.an)===y.id&&d.ment).length,seg:y.seg,gana:y.gana,fin3:y.fin3,salvo:y.salvo,voto:y.voto,resolto:y.resolto}:{})})),
     novas:st.novas||[],amosadas:st.amosadas||[],tope:st.xog.length?topeAmosar(st):0,teorias:st.teorias||[],clau:st.clau||[],ditos:(st.ditos||[]).map(d=>fin?d:{id:d.id,r:d.r,x:d.x,e:d.e,t:d.t}),
@@ -351,6 +353,6 @@ function vista(st,t,now){
       agora:v?{s:v.s,t0:v.t0,t1:v.t1,con:[...new Set(st.visitas.filter(w=>w!==v&&w.r===v.r&&w.s===v.s&&w.t1>v.t0).map(w=>w.x))]}:null};
     if(mal(x)){o.eu.sol=st.sol;o.eu.equipo=st.xog.filter(y=>mal(y)&&y!==x).map(y=>({id:y.id,rol:y.rol}));o.eu.postas=st.trampas.filter(z=>X(st,z.por)&&mal(X(st,z.por))).map(z=>z.s)}
   }return o}
-return{EQ,KIT,CLAVE,NV,encaixa,novo,unir,iniciar,accion,tick,vista,cod,REGRA,mal};
+return{EQ,KIT,SALAK,CLAVE,NV,encaixa,novo,unir,iniciar,accion,tick,vista,cod,REGRA,mal};
 })();
 if(typeof module!=='undefined')module.exports=MOTOR;
