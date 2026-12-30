@@ -40,3 +40,9 @@ Non hai que compilar nada. Se se cambia `motor.js`, hai que executar `sh copiar-
   - *Supervivencia*: cooperativo; vidas ao azar, pota común que reparte unha persoa distinta cada día, obxectos, cartas de noite, espíritos e obxectivo secreto. Temas: illa e inverno.
 - `node sim2.cjs` simula os tres xogos con xente automática; `copiar-motor.sh` xunta `motor.js` e `outros.js` para a Edge Function.
 - Pendente: probar con xente real (o equilibrio sae de simulacións), frase propia de cada personaxe, idiomas, PDF de exemplos.
+
+## Mellora (30-12-2026)
+- Mensaxes escritas tamén en «Foi o mordomo» (acción `falar`, no envoltorio de `outros.js`; as pantasmas non escriben).
+- `debuxos.js`: plano debuxado de cada lugar da Sabotaxe (`PLSAB`, `planoSab`) e 73 debuxos de obxectos (`DBX`, `dbx`): armas e botíns (`ARMD`, `BOTD`), obxectos e cartas de noite da Supervivencia.
+- Fóra a letra de máquina de escribir de pistas e confesión.
+- Función `foi` v14.
