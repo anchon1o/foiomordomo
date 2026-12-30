@@ -86,7 +86,7 @@ G.inf={
     if(x)Object.assign(o.eu,{amu:st.amu===x.id,inf:!!x.inf,orixe:!!x.orixe,novo:x.cando===st.rolda&&st.fase!=='noite',kit:x.kit,sabe:x.sabe,vin:st.fase==='noite'?[]:x.vin,vis:x.vis,usa:x.usa,mord:x.mord,pode:act(x)&&podeM(st,x),viu:x.viu,voto:x.voto,fora:x.fora||0,
       socios:x.inf?st.xog.filter(y=>y.inf&&y!==x).map(y=>y.id):[]})}};
 
-// ---------- SABOTAXE: a tripulación repara seis sistemas; algúns finxen ou estragan. Tras cadaquénda, vótase a quen encerrar.
+// ---------- SABOTAXE: a tripulación repara seis sistemas; algúns finxen ou estragan. Tras cada quenda, vótase a quen encerrar.
 const FS=n=>n<7?.8:.74; // parte do traballo posible que fai falta para gañar
 // regras propias: dirixible (un sistema vale dobre), presa (o máis adiantado perde 1), circo (vese quen estaba nun sitio), asedio (garda secreto)
 const FT={dirixible:n=>1.17,presa:n=>n<10?.86:n<15?.89:.92,asedio:n=>1.03}; // axuste do traballo total para que a regra propia non regale nin rompa a partida

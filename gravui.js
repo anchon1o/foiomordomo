@@ -38,7 +38,7 @@ function epilogo(v){let s,x,quen,sub;const id=v.xogo?v.tema:H().id,c=CORES[id],M
   document.querySelector('.epi')?.remove();const e=document.createElement('div');e.className='epi';e.innerHTML=`<div class="intro" style="--el:0s"><div class="igrav fixo" style="--s:0s">${s}<div class="iquen"><b>${esc(quen)}</b><small>${esc(sub)}</small></div></div>${capas(l,desdeS)}</div><button class="b">${T('Ver o resultado','Ver el resultado')}</button>`;
   const fora=()=>e.remove();e.querySelector('button').onclick=fora;setTimeout(fora,(t+3)*1000);document.body.append(e)}
 
-// ---- a libreta. Non se enche soa: hai quen minte, así que cadaquén apunta o que ve e o que lle contan
+// ---- a libreta. Non se enche soa: hai quen mente, así que cadaquén apunta o que ve e o que lle contan
 const kLib=v=>'lib_'+v.cod+'_'+(v.np??'c'+v.h+(v.delito||'')+v.caso)+(U.S?.deles?.().length>1?'_'+U.S.quen():'');
 const lib=v=>({m:{},n:{},a:[],...(gl(kLib(v))||{})});
 function gardaLib(f){const v=V(),l=lib(v);f(l);try{for(const q of Object.keys(localStorage))if(q.startsWith(PRE+'lib_')&&!q.startsWith(PRE+'lib_'+v.cod+'_'))localStorage.removeItem(q)}catch(e){}ps(kLib(v),l)}
