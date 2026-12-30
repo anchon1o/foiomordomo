@@ -52,3 +52,7 @@ Non hai que compilar nada. Se se cambia `motor.js`, hai que executar `sh copiar-
 - `obxectos.js`: 14 armas e 14 botíns por historia (saen 8 por partida), 10 obxectos de Supervivencia, e un debuxo propio para cada un (`OB`, `dbo`). Os códigos de trazos van tamén en `COD` (motor.js); `node proba-obx.cjs` comproba que coincidan.
 - Supervivencia: cantimplora, botas, machada, trampa e caixa estanca.
 - `rotulo` (debuxos.js): nomes dos mapas con placa e a letra máis grande que caiba. Función `foi` v15.
+
+## Contaxio: catro lugares máis (30-12-2026)
+- `contaxio2.js`: Lúa chea (`lua`), A tumba selada (`tumba`), Baixo presión (`abismo`) e Cara de cera (`cera`): cores, portada, 20 personaxes, textos, narración e finais.
+- Regra propia de cada un en `outros.js` (`chea`, `st.amu`, `st.sonar`, `st.brando`). Trazos de contaxiado en `retrato`: `vl`, `vs`, `vp`, `vc`. Función `foi` v16.
