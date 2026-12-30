@@ -7,7 +7,7 @@ const lim=(v,a,b)=>Math.max(a,Math.min(b,v|0||a)),txt=(s,n)=>String(s??'').repla
 const tok=()=>Array.from({length:22},()=>'abcdefghijkmnpqrstuvwxyz23456789'[rnd(32)]).join('');
 const X=(st,id)=>st.xog.find(x=>x.id===id),eu=(st,t)=>t?st.xog.find(x=>x.tok===t):null;
 const NOMES=['Uxía','Brais','Noa','Antón','Sabela','Iago','Antía','Xoel','Carme','Martiño','Lúa','Roi','Icía','Breixo','Alba','Nuno','Marta','Teo','Sira','Leo'];
-const TEMAS={inf:['sangue','gromo','peste','intruso','lua','tumba','abismo','cera'],sab:['nave','galeon','caldeiras','xerador','dirixible','presa','circo','asedio'],sup:['illa','inverno','riada','deserto']};
+const TEMAS={inf:['sangue','gromo','peste','intruso','lua','tumba','abismo','cera'],sab:['nave','galeon','caldeiras','xerador','dirixible','presa','circo','asedio'],sup:['illa','inverno','riada','deserto','balsa','selva','planeta','apagon']};
 const DUR={papeis:30,noite:50,amencer:18,debate:150,voto:45,xuizo:14,quenda:50,parte:20,dia:50,achados:35,reparto:50,escuro:20};
 const act=x=>!x.fora&&!x.ko&&!x.morto;
 
@@ -121,16 +121,20 @@ G.sab={
 
 // ---------- SUPERVIVENCIA: todo o grupo contra a illa. De día cada quen escolle que facer; ao solpor alguén reparte a pota; de noite pasa o que pasa.
 // cartas de noite: 0 calma, 1 frío, 2 treboada, 3 fera, 4 febre, 5 choiva. Obxectos: 0 lanza, 1 manta, 2 menciña, 3 mistos, 4 rede, 5 cantimplora, 6 botas, 7 machada, 8 trampa, 9 caixa estanca.
-const N_OBX=10,LUME=[1,3,2,1,1,1];
+// 10-17: o obxecto propio de cada lugar (espello, corno, barca, mapa, vela, machete, raíz, radio), na orde de TEMAS.sup
+// regras propias: balsa (banco de peixes), selva (explorar en grupo), planeta (a comida que sobra medra), apagon (trocar obxectos)
+const N_OBX=10,FP={balsa:-.2,selva:-.15,planeta:0,apagon:-.15};
+const ten=(st,o)=>st.xog.some(x=>!x.morto&&x.obx.includes(o)),precisas=st=>Math.ceil(st.xog.length*.6)-(ten(st,10)?1:0);
+const LUME=[1,3,2,1,1,1];
 const vivo=x=>!x.morto,gasta=(x,o)=>{const i=x.obx.indexOf(o);if(i<0)return false;x.obx.splice(i,1);return true};
 function dano(st,x,n,causa,d){if(x.morto)return;if(x.escudo&&n>0){n--;x.escudo=false;d.gardas.push(x.id)}if(n<=0)return;x.vid-=n;d.danos.push({x:x.id,n,c:causa});
   if(x.vid<=0){x.vid=0;x.morto=st.rolda;d.mortos.push(x.id);st.pota+=x.com;x.com=0;const v=st.xog.filter(vivo);if(v.length)for(const o of x.obx)pick(v).obx.push(o);x.obx=[]}}
 G.sup={
   inicia(st){const n=st.xog.length;st.xog.forEach(x=>{x.vid=2+rnd(4);x.v0=x.vid;x.com=0;x.obx=[];x.nexp=0;x.ndes=0;x.dadas=0});
     const ms=mix([0,1,2,3,4,5,6,7,0,1,2,3,4,5,7,1,2,3,4,5]);st.xog.forEach((x,i)=>{x.mis=ms[i];if(x.mis===1)x.prot=pick(st.xog.filter(y=>y!==x)).id});
-    st.pota=Math.ceil(n/2);st.lena=st.k=Math.max(1,Math.round(n/4));st.cartas=Array.from({length:st.roldas},(_,i)=>i?pick([0,1,1,2,3,3,4,5,1,3]):0);st.xefe=rnd(n);st.diario=[];st.rac=null},
+    st.pota=Math.max(1,Math.ceil(n/2)+Math.round(n*(FP[st.tema]||0)));st.banco=false;st.lena=st.k=Math.max(1,Math.round(n/4));st.cartas=Array.from({length:st.roldas},(_,i)=>i?pick([0,1,1,2,3,3,4,5,1,3]):0);st.xefe=rnd(n);st.diario=[];st.rac=null},
   entra(st,f){
-    if(f==='dia'){st.rolda++;st.aug=false;st.rac=null;for(const x of st.xog){x.que=null;x.gar=null;x.achou=null;x.pub=null}
+    if(f==='dia'){st.rolda++;st.banco=st.tema==='balsa'&&Math.random()<(st.xog.length>9?.25:.35);if(ten(st,16))st.lena++;st.aug=false;st.rac=null;for(const x of st.xog){x.que=null;x.gar=null;x.achou=null;x.pub=null}
       const n=st.xog.length;for(let i=1;i<=n;i++){const j=(st.xefe+i)%n;if(vivo(st.xog[j])){st.xefe=j;break}}}},
   toca:(st,x)=>st.fase==='dia'?true:st.fase==='reparto'?st.xog[st.xefe]===x:true,
   acc(st,x,a,d){
@@ -141,19 +145,21 @@ G.sup={
     if(!['achados','reparto'].includes(st.fase)||!vivo(x))return'non';
     if(a==='pota'){const n=lim(d.n,1,9);if(x.com<n)return'non';x.com-=n;st.pota+=n;x.dadas+=n;return null}
     if(a==='dar'){const y=X(st,d.x),i=x.obx.indexOf(+d.o);if(!y||!vivo(y)||y===x||i<0)return'non';x.obx.splice(i,1);y.obx.push(+d.o);return null}
+    if(a==='trocar'&&st.tema==='apagon'){const i=x.obx.indexOf(+d.o);if(i<0)return'non';x.obx.splice(i,1);st.pota+=2;st.trocos=(st.trocos||0)+1;return null}
     if(a==='curar'){const y=X(st,d.x),i=x.obx.indexOf(2);if(!y||!vivo(y)||i<0)return'non';x.obx.splice(i,1);y.vid=Math.min(7,y.vid+2);st.curas=(st.curas||[]).concat({r:st.rolda,de:x.id,a:y.id});return null}
     if(a==='racions'&&st.fase==='reparto'&&st.xog[st.xefe]===x){st.rac=[...new Set(Array.isArray(d.ids)?d.ids:[])].filter(i=>X(st,i)&&vivo(X(st,i))).slice(0,st.pota);x.feito=true;return null}
     return'non'},
   sae(st,now){switch(st.fase){
     case'papeis':return fase(st,'dia',now);
-    case'dia':{const d={danos:[],mortos:[],gardas:[]};
+    case'dia':{const d={danos:[],mortos:[],gardas:[]},nex=st.xog.filter(x=>vivo(x)&&x.que==='exp').length,mal=st.tema==='selva'?(nex>=Math.max(3,Math.ceil(st.xog.filter(vivo).length/2))?2:nex===1?.5:.68):.72;
       for(const x of st.xog){if(!vivo(x)){if(x.que==='aug')st.aug=true;if(x.que==='gar'&&X(st,x.gar))X(st,x.gar).escudo=true;continue}
         x.pub=x.que;const r=Math.random();
-        if(x.que==='exp'){x.nexp++;if(r<.34){x.com+=2;x.achou={c:2}}else if(r<.52){const o=rnd(N_OBX);x.obx.push(o);x.achou={o}}else if(r<.72){x.com++;st.lena+=2;x.achou={c:1,l:2}}else if(gasta(x,6))x.achou={bo:1};else{x.achou={f:1};dano(st,x,1,'exp',d)}}
+        if(x.que==='exp'){x.nexp++;if(x.obx.includes(15))st.lena++;if(r>=mal&&!x.obx.includes(12)){if(x.obx.includes(13))x.com+=2;if(gasta(x,6))x.achou={bo:1};else{x.achou={f:1,c:x.obx.includes(13)?2:0};dano(st,x,1,'exp',d)}}
+          else if(r<.34){x.com+=2;x.achou={c:2}}else if(r<.52){const o=Math.random()<.18?10+TEMAS.sup.indexOf(st.tema):rnd(N_OBX);x.obx.push(o);x.achou={o}}else{x.com++;st.lena+=2;x.achou={c:1,l:2}}}
         else if(x.que==='len'){const n=x.obx.includes(7)?3:2;st.lena+=n;x.achou={l:n}}
-        else if(x.que==='pes'){const n=x.obx.includes(4)?2:1;x.com+=n;x.achou={c:n}}
+        else if(x.que==='pes'){const n=(x.obx.includes(4)?2:1)+(st.banco?1:0);x.com+=n;x.achou={c:n}}
         else if(x.que==='des'){x.ndes++;x.desc=true;x.achou={d:1}}else x.achou={}}
-      st.dia=d;return st.xog.some(vivo)?fase(st,'achados',now):remata(st,false,now)}
+      st.dia=d;if(ten(st,17))st.aug=true;return st.xog.some(vivo)?fase(st,'achados',now):remata(st,false,now)}
     case'achados':return fase(st,'reparto',now);
     case'reparto':{const v=st.xog.filter(vivo),c=st.cartas[st.rolda-1],d={r:st.rolda,c,danos:[],mortos:[],gardas:[],caza:false,perde:0};
       if(!st.rac)st.rac=[...v].sort((a,b)=>(a.com>0)-(b.com>0)||a.vid-b.vid).slice(0,st.pota).map(x=>x.id);
@@ -165,21 +171,24 @@ G.sup={
       const w=Math.max(0,LUME[c]*st.k-(st.xog.some(x=>vivo(x)&&x.obx.includes(3))?1:0));d.w=w;d.lume=st.lena>=w;
       if(d.lume)st.lena-=w;else{st.lena=0;for(const x of st.xog)if(vivo(x)&&!x.obx.includes(1))dano(st,x,1,'frio',d)}
       const vv=st.xog.filter(vivo);
-      if(c===3&&vv.length){const e=vv.filter(x=>x.pub==='exp'),y=pick(e.length?e:vv);d.presa=y.id;if(y.obx.includes(0)){d.caza=true;st.pota+=2}else dano(st,y,2,'fera',d)}
+      if(c===3&&vv.length){const e=vv.filter(x=>x.pub==='exp'),y=pick(e.length?e:vv);d.presa=y.id;if(y.obx.includes(0)){d.caza=true;st.pota+=2}else dano(st,y,ten(st,11)?1:2,'fera',d)}
       if(c===4&&vv.length)dano(st,pick(vv),1,'febre',d);
+      if((c===2||c===5)&&ten(st,14)){st.pota+=2;d.vela=true}
+      if(st.tema==='planeta'&&st.pota>0){st.pota++;d.medra=true}
       if(st.xog.some(x=>vivo(x)&&x.obx.includes(8))){st.pota++;d.trampa=true}
       for(const x of st.xog)x.escudo=false;st.diario.push(d);return fase(st,'escuro',now)}
-    case'escuro':{const v=st.xog.filter(vivo).length;return!v?remata(st,false,now):st.rolda>=st.roldas?remata(st,v>=Math.ceil(st.xog.length*.6),now):fase(st,'dia',now)}}},
+    case'escuro':{const v=st.xog.filter(vivo).length;return!v?remata(st,false,now):st.rolda>=st.roldas?remata(st,v>=precisas(st),now):fase(st,'dia',now)}}},
   peche(st){for(const x of st.xog){const v=vivo(x);
     x.cumpre=[x.com>=2,X(st,x.prot)&&vivo(X(st,x.prot)),v&&x.nexp>=4,x.vid>=5,x.obx.length>=2,x.dadas>=5,!v&&x.morto<st.roldas&&!!st.gana,v&&x.ndes>=3][x.mis]?1:0;x.gana=!!st.gana}},
   bot(st,x){
     if(st.fase==='dia'){if(!vivo(x)){const v=st.xog.filter(vivo);if(Math.random()<.4||!v.length)x.que='aug';else{x.que='gar';x.gar=[...v].sort((a,b)=>a.vid-b.vid)[0].id}return}
       const falta=st.lena<LUME[1]*st.k;x.que=x.vid<=1?'des':falta&&Math.random()<.5?'len':x.vid<=2?pick(['pes','len','des']):pick(['exp','exp','exp','pes','len'])}
     if(st.fase==='achados'&&vivo(x)){const g=x.mis===0?Math.max(0,x.com-2):x.com;if(g>0){x.com-=g;st.pota+=g;x.dadas+=g}
-      if(x.obx.includes(2)){const m=[...st.xog.filter(vivo)].sort((a,b)=>a.vid-b.vid)[0];if(m.vid<=2){x.obx.splice(x.obx.indexOf(2),1);m.vid+=2}}}
+      if(x.obx.includes(2)){const m=[...st.xog.filter(vivo)].sort((a,b)=>a.vid-b.vid)[0];if(m.vid<=2){x.obx.splice(x.obx.indexOf(2),1);m.vid+=2}}
+      if(st.tema==='apagon'&&st.pota<st.xog.filter(vivo).length){const i=x.obx.findIndex(o=>[0,4,5,7,9,17].includes(o));if(i>=0&&Math.random()<.6){x.obx.splice(i,1);st.pota+=2}}}
     if(st.fase==='reparto'&&st.xog[st.xefe]===x)st.rac=st.xog.filter(vivo).sort((a,b)=>(a.com>0)-(b.com>0)||a.vid-b.vid).slice(0,st.pota).map(y=>y.id)},
   vista(st,x,o,fin){const sol=['achados','reparto','escuro'].includes(st.fase)||fin;
-    Object.assign(o,{pota:st.pota,lena:st.lena,k:st.k,xefe:st.xog[st.xefe]?.id,aug:st.aug&&st.fase!=='dia'&&st.fase!=='papeis'?st.cartas[st.rolda-1]:null,frio:LUME[1]*st.k,
+    Object.assign(o,{banco:!!st.banco,pota:st.pota,lena:st.lena,k:st.k,xefe:st.xog[st.xefe]?.id,aug:st.aug&&st.fase!=='dia'&&st.fase!=='papeis'?st.cartas[st.rolda-1]:null,frio:LUME[1]*st.k,
       diario:st.fase==='escuro'||fin?st.diario[st.diario.length-1]||null:null,dia:sol?st.dia:null,rac:st.rac,curas:(st.curas||[]).filter(c=>c.r===st.rolda)});
     o.xog.forEach((p,i)=>{const y=st.xog[i];p.vid=y.vid;p.morto=y.morto||0;p.nobx=y.obx?.length||0;p.que=sol&&vivo(y)?y.pub:null;if(fin){p.mis=y.mis;p.prot=y.prot;p.cumpre=y.cumpre;p.com=y.com;p.obx=y.obx}});
     if(x)Object.assign(o.eu,{vid:x.vid,v0:x.v0,com:x.com,obx:x.obx,mis:x.mis,prot:x.prot,que:x.que,gar:x.gar,achou:sol?x.achou:null,morto:x.morto||0})}};

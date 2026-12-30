@@ -60,3 +60,9 @@ Non hai que compilar nada. Se se cambia `motor.js`, hai que executar `sh copiar-
 ## Sabotaxe: catro lugares máis (30-12-2026)
 - `sabotaxe2.js`: O último dirixible (`dirixible`), A presa (`presa`), A gran carpa (`circo`) e O asedio (`asedio`): cores, portada, plano, iconas, 20 personaxes, textos e finais.
 - Regra propia de cada un en `outros.js` (`st.vento`, `st.fuga`, `st.foco`, `st.garda`; `FT` axusta o traballo total). Dúas tarefas novas para todos os lugares: `pares` e `agulla`; a tarefa dun sistema cambia de quenda en quenda. Función `foi` v17.
+
+## Supervivencia: oito lugares, mapas e obxectos propios
+- `supervivencia2.js`: A balsa, O avión caído, Mundo novo e O apagón (portada, 20 personaxes, narración, dous finais). Cada un ten a súa regra, en `outros.js`: banco de peixes, explorar en grupo, a comida que sobra medra, trocar obxectos por comida.
+- `MAPA` e `planoSup`: o mapa dos oito lugares, coas catro zonas do día. No móbil tócase a zona; na tele vese quen foi a cada sitio.
+- Obxectos 10 a 17: un propio de cada lugar (espello, corno, barca, mapa, vela, machete, raíz, radio), ademais dos 10 comúns.
+- Plano do barco con cubertas máis altas e caixa de escaleira ata o observatorio da casona.

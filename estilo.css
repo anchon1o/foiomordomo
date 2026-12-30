@@ -171,3 +171,4 @@ body::after{content:"";position:fixed;inset:0;z-index:49;pointer-events:none;bac
 .psab .wa{fill:#7fb9c9;opacity:.4}.psab .ra{fill:#c2353f;opacity:.55}.psab .lb{fill:var(--a);opacity:.07}.psab .dob{fill:var(--a)}.psab .dox{fill:var(--n);font-weight:700;font-size:12.5px}
 .xagu{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;height:64px;align-items:end;margin:10px 0}.xagu i{height:30px;background:rgba(255,255,255,.14)}.xagu .m{outline:3px solid var(--a);height:46px}.xagu .n{background:var(--t);height:64px}
 .duo .op.c2 button{text-align:center;display:grid;place-items:center}
+.psab .t2{fill:var(--t);opacity:.85}.psab .cam{fill:none;stroke:var(--t);stroke-width:2.2;stroke-dasharray:1 5;stroke-linecap:round;opacity:.75}.psab .zn{font-size:11.5px;opacity:.85}.psab .za{font-size:14px;font-weight:600}.psab .pt{font-size:11px}.psab .sr.on .za{fill:var(--a)}.psup{max-height:44vh}.tele .psup{max-height:58vh}

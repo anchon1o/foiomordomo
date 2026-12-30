@@ -96,7 +96,7 @@ const MOB={
  armas:'l:M5 .500L15 7.500M15 .500L5 7.500|a:M7 1H13V4.500Q13 6.500 10 7.500Q7 6.500 7 4.500Z|g:M10 1H13V4.500Q13 6.500 10 7.500Z'};
 // Por historia: mob moble de cada sala (orde de TIPOS) · st escaleiras [sala de arriba, sala de abaixo, x] · x pasos soltos [a,b,trazo,(t=túnel)] · b caixa das salas que non son rectángulos · top plano visto dende arriba
 const PLX={
- vontade:{mob:['sofa','mesa','fogon','cama','cadros',0,'plantas','coche','libros','telescopio'],st:[[4,5,69],[9,4,88.300]],b:{6:[10,58,30,22],9:[69,6,22,16]}},
+ vontade:{mob:['sofa','mesa','fogon','cama','cadros',0,'plantas','coche','libros','telescopio'],po:[86.800,22,6.600,12.200],st:[[4,5,69],[9,4,87.600]],b:{6:[10,58,30,22],9:[69,6,22,16]}},
  telon:{mob:['sofa','barra','banco','espello','focos',0,'cheminea','atris','escritorio','roupa'],st:[[6,1,8.800],[9,3,108.800],[8,2,148]],x:[[4,5,'M58 24H51V36']]},
  via:{mob:['butacas','mesa','fogon','litera',0,0,0,0,'escritorio','caixas'],x:[[5,6,'M71.700 60V70']],b:{7:[123.800,40,31.200,20]}},
  latitude:{top:1,mob:[0,'mesa','caixas','litera',0,'radio',0,'avion','frascos','caixas'],b:{0:[57,31,28,28],7:[112,31,30,27]},
@@ -119,6 +119,7 @@ function planoExtra(hid,P,c,act){const X=PLX[hid]||{},ts=P.s.map((_,i)=>i),fl=X.
     else pos+=`<rect x="${xa}" y="${y1-fl-5.4}" width="${wd}" height="5.400" fill="${c.g}"/><rect x="${xa}" y="${y1-fl-5.4}" width="${wd}" height="5.400" fill="${c.a}" opacity=".55"/><rect x="${xa-.4}" y="${y1-fl-6}" width="${wd+.8}" height=".6" fill="${c.a}"/>`}}
   if(X.top&&Math.abs(L[1]+L[3]-R[1])<=tol){const x0=Math.max(L[0],R[0]),x1=Math.min(L[0]+L[2],R[0]+R[2]);if(x1-x0>=5){const ya=L[1]+L[3]-.75,hd=R[1]-L[1]-L[3]+1.5,xm=x0+Math.min(7,(x1-x0)*.22);
     pos+=`<rect x="${xm-2.2}" y="${ya}" width="4.400" height="${hd}" fill="${c.g}"/><path d="M${xm-2.2} ${ya+hd/2}v3.200A3.200 3.200 0 0 0 ${xm+1} ${ya+hd/2}" fill="none" stroke="${c.a}" stroke-width=".35"/>`}}}));
+ if(X.po)pos+=`<rect x="${X.po[0]}" y="${X.po[1]}" width="${X.po[2]}" height="${X.po[3]}" fill="${c.g}" stroke="${c.a}" stroke-width=".4"/>`;
  (X.st||[]).forEach(([u,l,x])=>{if(!on(u)||!on(l))return;const U=bb(u),W=bb(l);if(!U||!W)return;const yu=U[1]+U[3],yl=W[1]+W[3]-fl,n=Math.max(5,Math.round((yl-yu)/2.6)),dy=(yl-yu)/n;let d=`M${(x+n*.6).toFixed(2)} ${yl}`;for(let i=0;i<n;i++)d+=`v${(-dy).toFixed(2)}h-.600`;
   pos+=`<rect x="${x-.3}" y="${yu-1.5}" width="2.400" height="1.900" fill="${c.g}"/><path d="${d}V${yl}Z" fill="${c.s}" opacity=".55"/><path d="${d}" fill="none" stroke="${c.a}" stroke-width=".55" stroke-linejoin="round"/>`});
  const sala=(t,hl)=>{const B=bb(t),k=X.mob&&X.mob[t];if(!B)return'';const[x,y,w,h]=B,rc=rcq(t);let g='';

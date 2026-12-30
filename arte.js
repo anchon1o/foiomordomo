@@ -379,10 +379,10 @@ const PLANOS={
    +[[138,64],[148,64]].map(([x,y])=>`<rect x="${x}" y="${y}" width="7" height="13" rx="1.4" fill="${c.s}" opacity=".7"/><rect x="${x+1}" y="${y+1.2}" width="5" height="3" fill="${c.g}" opacity=".7"/>`).join('')
    +L2('M47 70.5Q72 77 97 70.5M49 74.5Q72 80.5 95 74.5',c.a,.5,'opacity=".4"')},
  travesia:{ // o barco de lado, cortado: tres cubertas e as chemineas enriba
-  f:c=>R(0,0,160,90,c.f)+`<circle cx="140" cy="13" r="6" fill="${c.t}"/>`+P('M0 76Q10 73 20 76T40 76T60 76T80 76T100 76T120 76T140 76T160 76V90H0Z',c.g)
-   +P('M6 44H140L156 40L146 74H16Z',c.g)+P('M6 44H140L156 40L154 47H7Z',c.s,'opacity=".5"')+[62,82,102].map(x=>P(`M${x} 30L${x+1} 13H${x+9}L${x+10} 30Z`,c.a)+R(x+1,13,8,3.4,c.g)).join('')+R(47,10,.8,20,c.s)+R(134,14,.8,16,c.s),
-  s:[rc(40,44,30,14),rc(70,44,30,14),rc(100,44,24,14),rc(48,30,26,14),rc(74,30,34,14),rc(70,58,16,14),rc(12,44,28,14),rc(86,58,40,14),rc(108,30,22,14),rc(28,58,42,14)],
-  e:c=>L2('M14 44V38H38',c.t,.5,'opacity=".5"')+[92,100,108,116].map(x=>`<circle cx="${x}" cy="67" r="1.6" fill="none" stroke="${c.a}" stroke-width=".4" opacity=".5"/>`).join('')},
+  f:c=>R(0,0,160,90,c.f)+`<circle cx="140" cy="13" r="6" fill="${c.t}"/>`+P('M0 81Q10 78 20 81T40 81T60 81T80 81T100 81T120 81T140 81T160 81V90H0Z',c.g)
+   +P('M6 40H140L156 36L146 79H16Z',c.g)+P('M6 40H140L156 36L154 43H7Z',c.s,'opacity=".5"')+[62,82,102].map(x=>P(`M${x} 22L${x+1} 7H${x+9}L${x+10} 22Z`,c.a)+R(x+1,7,8,3.4,c.g)).join('')+R(47,4,.8,18,c.s)+R(134,8,.8,14,c.s),
+  s:[rc(40,40,30,18),rc(70,40,30,18),rc(100,40,24,18),rc(48,22,26,18),rc(74,22,34,18),rc(70,58,16,18),rc(12,40,28,18),rc(86,58,40,18),rc(108,22,22,18),rc(28,58,42,18)],
+  e:c=>L2('M14 40V34H38',c.t,.5,'opacity=".5"')+[92,100,108,116].map(x=>`<circle cx="${x}" cy="70.5" r="2" fill="none" stroke="${c.a}" stroke-width=".4" opacity=".5"/>`).join('')},
  voda:{ // o castelo de fronte: torres aos lados, a homenaxe no medio e o patio á dereita
   f:c=>R(0,0,160,90,c.f)+raios(76,40,22,150,180,360,c.g,.5)+`<circle cx="18" cy="14" r="6.5" fill="${c.t}"/><circle cx="21" cy="12" r="5.6" fill="${c.f}"/>`+P('M0 80H160V90H0Z',c.g)
    +[40,44.8,49.6].map(x=>R(x,32.4,2.6,3.6,c.s)).join('')+[66,71.2,76.4,81.6].map(x=>R(x,12.4,2.8,3.6,c.s)).join('')+[86,92,98,104,110].map(x=>R(x,36.4,3,3.6,c.s)).join('')+R(75.4,3,.8,10,c.s)+P('M76.2 3.4H84L81.6 5.6L84 7.8H76.2Z',c.a),
