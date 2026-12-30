@@ -251,7 +251,8 @@ M.accion=(st,t,a,d,now)=>{
     if(x.ndf!==k){x.ndf=k;x.nd=0}if(x.nd>=6)return'moito';x.nd++;(st.chat=st.chat||[]).push({x:x.id,t:m,r:st.rolda});if(st.chat.length>40)st.chat.shift();return null}
   if(a==='iniciar'&&!st.xogo)st.chat=[];
   if(st.org&&t===st.org){if(!HOSTA.includes(a)||!st.xog.length)return'non';t=st.xog[0].tok}return st.xogo?accion(st,t,a,d,now):v0.accion(st,t,a,d,now)};
-M.tick=(st,now)=>st.xogo?tick(st,now):v0.tick(st,now);
+const pon=st=>{st.log=st.log||[];for(const x of st.xog)x.log=x.log||[]}; // salas creadas antes de que houbese rexistro
+M.tick=(st,now)=>st.xogo?(pon(st),tick(st,now)):v0.tick(st,now);
 M.vista=(st,t,now)=>{const org=!!st.org&&t===st.org,o=st.xogo?vista(st,org?null:t,now):v0.vista(st,org?null:t,now);
   if(!st.xogo)o.chat=st.fase==='lobby'?[]:(st.chat||[]).slice(-14);
   if(st.org){if(o.eu)o.eu.host=false;if(org){o.org=true;if(st.salas)o.salas.forEach((s,i)=>s.cod=st.salas[i].cod);if(st.tarx&&st.fase==='lobby')o.prep=st.tarx}}return o};
