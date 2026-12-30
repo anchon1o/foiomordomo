@@ -46,3 +46,4 @@ Non hai que compilar nada. Se se cambia `motor.js`, hai que executar `sh copiar-
 - `debuxos.js`: plano debuxado de cada lugar da Sabotaxe (`PLSAB`, `planoSab`) e 73 debuxos de obxectos (`DBX`, `dbx`): armas e botíns (`ARMD`, `BOTD`), obxectos e cartas de noite da Supervivencia.
 - Fóra a letra de máquina de escribir de pistas e confesión.
 - Función `foi` v14.
+- Planos refeitos: `planoExtra` (en `debuxos.js`) engade a cada sala parede a dúas luces, chan e moble (`MOB`, `PLX.mob`), e entre salas portas (automáticas entre veciñas), escaleiras (`PLX.st`) e pasos soltos ou túneles (`PLX.x`). Na Sabotaxe, corredores e escalas automáticos (`P.k`) e casco sombreado.

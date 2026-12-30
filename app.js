@@ -167,16 +167,16 @@ function pCad(v){const m=marcas(),c=U.cad||'q',qq=QQ();
 
 // O plano da historia. En pantallas estreitas, as salas levan número e a lista vai debaixo
 function plano(v,o={}){const h=H(),P=PLANOS[h.id],c=CORES[h.id],num=o.num??innerWidth<760,act={};v.salas.forEach((s,i)=>act[s.al??s.tipo]=i);
-  const ver=v.fase==='reunion'&&v.novas[0]?.r===v.rolda?v.novas[0].ver:[],leg=[];let g='';
-  P.s.forEach((z,t)=>{const i=act[t];if(i==null){g+=`<path d="${z.d}" fill="${c.g}" stroke="${c.a}" stroke-width=".35" opacity=".3"/>`;return}
+  const ver=v.fase==='reunion'&&v.novas[0]?.r===v.rolda?v.novas[0].ver:[],leg=[],E=planoExtra(h.id,P,c,act);let g='';
+  P.s.forEach((z,t)=>{const i=act[t];if(i==null){g+=`<path d="${z.d}" fill="${c.g}" stroke="${c.a}" stroke-width=".35" opacity=".5"/>`;return}
     const pe=v.pechadas.includes(i),q=ver.filter(x=>x.s===i).slice(0,6),[lx,ly,lw]=z.l,[mx,my,mw]=z.m;
-    g+=`<path d="${z.d}" fill="${c.g}" stroke="${c.a}" stroke-width=".55" ${pe?'stroke-dasharray="1.6 1.2" opacity=".6"':''}/>`;
+    g+=`<path d="${z.d}" fill="${c.g}"/>${E.sala(t,num)}<path d="${z.d}" fill="${E.bb(t)?'none':c.s}" fill-opacity=".14" stroke="${c.a}" stroke-width=".55" ${pe?'stroke-dasharray="1.6 1.2" opacity=".6"':''}/>`;const B=!z.o&&!z.r&&E.bb(t);
     if(num){leg.push(alias(i)+(pe?` (${T('pechada','cerrada')})`:''));const nx=z.o?mx:lx,ny=z.o?my-10:ly;g+=`<circle cx="${nx}" cy="${ny}" r="3.6" fill="${c.a}"/><text x="${nx}" y="${ny+1.5}" text-anchor="middle" font-size="4.3" font-weight="600" style="fill:${c.n}">${leg.length}</text>`}
     else{const pal=alias(i).split(' '),fs=Math.max(2.3,Math.min(3.6,lw/(Math.max(...pal.map(p=>p.length))*.54))),li=[];pal.forEach(p=>{const u=li[li.length-1];if(u&&(u+' '+p).length*fs*.54<=lw)li[li.length-1]=u+' '+p;else li.push(p)});
-      const up=q.length&&!z.o?2.8:0,y0=k=>(ly+1.1+(k-(li.length-1)/2)*fs*1.12-up).toFixed(2);
+      const up=B?0:q.length&&!z.o?2.8:0,lY=B?B[1]+fs+.6+(li.length-1)/2*fs*1.12:ly,y0=k=>(lY+1.1+(k-(li.length-1)/2)*fs*1.12-up).toFixed(2);
       g+=(z.g?`<path d="M${z.g}" stroke="${c.a}" stroke-width=".3" fill="none"/>`:'')+`<g${z.r?` transform="rotate(${z.r} ${lx} ${ly})"`:''}>${li.map((s,k)=>`<text x="${lx}" y="${y0(k)}" text-anchor="middle" font-size="${fs.toFixed(2)}" font-weight="500"${z.o?` style="paint-order:stroke;stroke:${c.f};stroke-width:1.1px"`:''}>${esc(s)}</text>`).join('')}${pe?`<text x="${lx}" y="${y0(li.length)}" text-anchor="middle" font-size="2.4" font-style="italic">${T('pechada','cerrada')}</text>`:''}</g>`}
     const por=Math.max(1,Math.min(q.length,Math.floor(mw/5.6)));q.forEach((x,k)=>{const r=Math.floor(k/por),n=Math.min(por,q.length-r*por);g+=`<g transform="translate(${(mx-n*2.8+(k%por)*5.6).toFixed(1)} ${(my-5.4-r*5.6).toFixed(1)}) scale(.13)">${med(x.x,40)}</g>`})});
-  return`<svg class="plano" viewBox="0 0 160 90" role="img" aria-label="${T('Plano de','Plano de')} ${esc(L(h.l))}">${P.f(c)}${g}${P.e?P.e(c):''}</svg>${num?`<ol class="lenda">${leg.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:''}`}
+  return`<svg class="plano" viewBox="0 0 160 90" role="img" aria-label="${T('Plano de','Plano de')} ${esc(L(h.l))}">${P.f(c)}${E.pre}${g}${E.pos}${P.e?P.e(c):''}</svg>${num?`<ol class="lenda">${leg.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:''}`}
 const xogB=v=>{const l=v.eu.man.filter(k=>XOGADAS[k][4]===v.fase);return l.length?`<div class="fila">${l.map(k=>`<button class="b g p" data-a="xogada" data-v="${k}">${XOGADAS[k][U.lang]}</button>`).join('')}</div>`:''};
 const xiroTxt=v=>v.xiro?`<div class="nova"><b>${XIROS[v.xiro][U.lang]}.</b> ${XIROS[v.xiro][2+U.lang]}</div>`:'';
 const pechTxt=v=>v.pechadas.length?`<p>${T('Pechadas','Cerradas')}: ${v.pechadas.map(i=>esc(sala(i,1))).join(', ')}.</p>`:'';
