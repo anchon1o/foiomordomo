@@ -56,3 +56,7 @@ Non hai que compilar nada. Se se cambia `motor.js`, hai que executar `sh copiar-
 ## Contaxio: catro lugares máis (30-12-2026)
 - `contaxio2.js`: Lúa chea (`lua`), A tumba selada (`tumba`), Baixo presión (`abismo`) e Cara de cera (`cera`): cores, portada, 20 personaxes, textos, narración e finais.
 - Regra propia de cada un en `outros.js` (`chea`, `st.amu`, `st.sonar`, `st.brando`). Trazos de contaxiado en `retrato`: `vl`, `vs`, `vp`, `vc`. Función `foi` v16.
+
+## Sabotaxe: catro lugares máis (30-12-2026)
+- `sabotaxe2.js`: O último dirixible (`dirixible`), A presa (`presa`), A gran carpa (`circo`) e O asedio (`asedio`): cores, portada, plano, iconas, 20 personaxes, textos e finais.
+- Regra propia de cada un en `outros.js` (`st.vento`, `st.fuga`, `st.foco`, `st.garda`; `FT` axusta o traballo total). Dúas tarefas novas para todos os lugares: `pares` e `agulla`; a tarefa dun sistema cambia de quenda en quenda. Función `foi` v17.

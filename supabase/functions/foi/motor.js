@@ -349,7 +349,7 @@ const lim=(v,a,b)=>Math.max(a,Math.min(b,v|0||a)),txt=(s,n)=>String(s??'').repla
 const tok=()=>Array.from({length:22},()=>'abcdefghijkmnpqrstuvwxyz23456789'[rnd(32)]).join('');
 const X=(st,id)=>st.xog.find(x=>x.id===id),eu=(st,t)=>t?st.xog.find(x=>x.tok===t):null;
 const NOMES=['Uxía','Brais','Noa','Antón','Sabela','Iago','Antía','Xoel','Carme','Martiño','Lúa','Roi','Icía','Breixo','Alba','Nuno','Marta','Teo','Sira','Leo'];
-const TEMAS={inf:['sangue','gromo','peste','intruso','lua','tumba','abismo','cera'],sab:['nave','galeon','caldeiras','xerador'],sup:['illa','inverno','riada','deserto']};
+const TEMAS={inf:['sangue','gromo','peste','intruso','lua','tumba','abismo','cera'],sab:['nave','galeon','caldeiras','xerador','dirixible','presa','circo','asedio'],sup:['illa','inverno','riada','deserto']};
 const DUR={papeis:30,noite:50,amencer:18,debate:150,voto:45,xuizo:14,quenda:50,parte:20,dia:50,achados:35,reparto:50,escuro:20};
 const act=x=>!x.fora&&!x.ko&&!x.morto;
 
@@ -416,11 +416,15 @@ G.inf={
 
 // ---------- SABOTAXE: a tripulación repara seis sistemas; algúns finxen ou estragan. Tras cada quenda, vótase a quen encerrar.
 const FS=n=>n<7?.8:.74; // parte do traballo posible que fai falta para gañar
+// regras propias: dirixible (un sistema vale dobre), presa (o máis adiantado perde 1), circo (vese quen estaba nun sitio), asedio (garda secreto)
+const FT={dirixible:n=>1.17,presa:n=>n<10?.86:n<15?.89:.92,asedio:n=>1.03}; // axuste do traballo total para que a regra propia non regale nin rompa a partida
 const contaSab=st=>{const s=st.xog.filter(x=>x.sab&&act(x)).length,t=st.xog.filter(x=>!x.sab&&act(x)).length;return s===0?'trip':s>=t?'sab':null};
 G.sab={
   inicia(st){const n=st.xog.length,k=n<7?1:n<11?2:n<16?3:4;mix(st.xog).forEach((x,i)=>{x.sab=i<k;x.sosp={}});
-    const T=Math.round((n-k)*st.roldas*FS(n));st.sist=Array.from({length:6},(_,i)=>({p:0,need:Math.floor(T/6)+(i<T%6?1:0)}));st.partes=[];st.xz=null},
-  entra(st,f){if(f==='quenda'){st.rolda++;for(const x of st.xog){x.onde=null;x.que=null;x.voto=null;x.con=[]}}},
+    const T=Math.round((n-k)*st.roldas*FS(n)*(FT[st.tema]?.(n)||1));st.sist=Array.from({length:6},(_,i)=>({p:0,need:Math.floor(T/6)+(i<T%6?1:0)}));st.partes=[];st.xz=null;st.vento=st.garda=st.foco=null;st.fuga=null},
+  entra(st,f){if(f==='quenda'){st.rolda++;st.foco=st.fuga=null;st.pillou=false;
+    if(st.tema==='dirixible'){const l=st.sist.map((z,i)=>i).filter(i=>st.sist[i].p<st.sist[i].need&&i!==st.vento);st.vento=l.length?pick(l):st.sist.findIndex(z=>z.p<z.need)}
+    if(st.tema==='asedio')st.garda=pick(st.xog.filter(x=>act(x)&&x.id!==st.garda)).id;for(const x of st.xog){x.onde=null;x.que=null;x.voto=null;x.con=[]}}},
   toca:(st,x)=>st.fase==='quenda'?!x.fora:st.fase==='voto'?act(x):true,
   acc(st,x,a,d){
     if(a==='ir'&&st.fase==='quenda'&&!x.fora){const s=+d.s;if(!(s>=0&&s<6))return'non';x.onde=s;
@@ -433,12 +437,14 @@ G.sab={
       st.sist.forEach((z,s)=>{const pres=st.xog.filter(x=>act(x)&&x.onde===s),lonxe=st.xog.filter(x=>x.ko&&x.onde===s).length,
           sabs=pres.filter(x=>x.que==='sab').length,reps=pres.filter(x=>x.que==='rep').length+lonxe,kos=[];
         for(const x of pres)if(x.que==='ko'&&pres.length===2){const y=pres.find(p=>p!==x);if(!y.sab){y.ko=st.rolda;kos.push(y.id)}}
-        const d=reps-2*sabs,antes=z.p;z.p=Math.max(0,Math.min(z.need,z.p+d));
+        const gd=st.garda&&pres.some(x=>x.id===st.garda&&!x.sab),dob=st.vento===s?2:1,d=reps*dob-(gd?0:2*sabs),antes=z.p;if(gd&&sabs)st.pillou=true;z.p=Math.max(0,Math.min(z.need,z.p+d));
         for(const x of pres){x.con=pres.filter(p=>p!==x).map(p=>p.id);
-          if(!x.sab&&d<pres.length&&pres.length>1)for(const y of pres)if(y!==x)x.sosp[y.id]=(x.sosp[y.id]||0)+(sabs?2:1)/(pres.length-1)}
-        parte.push({n:pres.length,d:z.p-antes,sab:sabs>0,ko:kos,chea:z.p>=z.need})});
+          if(!x.sab&&d<pres.length*dob&&pres.length>1)for(const y of pres)if(y!==x)x.sosp[y.id]=(x.sosp[y.id]||0)+(sabs&&!gd?2:gd&&sabs&&x.id===st.garda?4:1)/(pres.length-1)}
+        parte.push({n:pres.length,d:z.p-antes,sab:sabs>0&&!gd,ko:kos,chea:z.p>=z.need})});
       st.partes.push(parte);
+      if(st.tema==='circo'){const l=parte.map((z,i)=>i).filter(i=>parte[i].n>0);if(l.length){const s=pick(l);st.foco={s,x:st.xog.filter(x=>act(x)&&x.onde===s).map(x=>x.id)}}}
       if(st.sist.every(z=>z.p>=z.need))return remata(st,'trip',now);
+      if(st.tema==='presa'){const l=st.sist.map((z,i)=>i).filter(i=>st.sist[i].p>0&&st.sist[i].p<st.sist[i].need).sort((a,b)=>st.sist[b].p-st.sist[a].p);if(l.length){st.sist[l[0]].p--;st.fuga={s:l[0]}}}
       const g=contaSab(st);return g?remata(st,g,now):fase(st,'parte',now)}
     case'parte':return fase(st,'debate',now);
     case'debate':return fase(st,'voto',now);
@@ -450,9 +456,9 @@ G.sab={
     if(st.fase==='voto'&&act(x)){const a=st.xog.filter(y=>act(y)&&y!==x);
       if(x.sab){const t=a.filter(y=>!y.sab);x.voto=t.length&&Math.random()<.6?pick(t).id:0}
       else{const m=a.map(y=>[y.id,x.sosp[y.id]||0]).sort((p,q)=>q[1]-p[1])[0];x.voto=m&&m[1]>=1.5?m[0]:0}}},
-  vista(st,x,o,fin){o.sist=st.sist;o.parte=st.partes[st.partes.length-1]||null;o.baixas=st.baixas;o.xz=st.fase==='xuizo'||fin?st.xz:null;o.nsab=st.xog.filter(y=>y.sab).length;
+  vista(st,x,o,fin){o.sist=st.sist;o.parte=st.partes[st.partes.length-1]||null;o.baixas=st.baixas;o.vento=st.vento??null;o.foco=st.foco||null;o.fuga=st.fuga||null;o.xz=st.fase==='xuizo'||fin?st.xz:null;o.nsab=st.xog.filter(y=>y.sab).length;
     o.xog.forEach((p,i)=>{const y=st.xog[i];p.fora=y.fora||0;p.ko=y.ko||0;if(y.fora||fin)p.sab=!!y.sab;if(fin)p.gana=y.gana});
-    if(x)Object.assign(o.eu,{sab:!!x.sab,onde:x.onde,que:x.que,con:st.fase==='quenda'?[]:x.con||[],voto:x.voto,fora:x.fora||0,ko:x.ko||0,
+    if(x)Object.assign(o.eu,{garda:st.garda===x.id,pillou:st.garda===x.id&&!x.sab&&!!st.pillou,sab:!!x.sab,onde:x.onde,que:x.que,con:st.fase==='quenda'?[]:x.con||[],voto:x.voto,fora:x.fora||0,ko:x.ko||0,
       socios:x.sab?st.xog.filter(y=>y.sab&&y!==x).map(y=>y.id):[]})}};
 
 // ---------- SUPERVIVENCIA: todo o grupo contra a illa. De día cada quen escolle que facer; ao solpor alguén reparte a pota; de noite pasa o que pasa.
