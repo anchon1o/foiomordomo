@@ -252,12 +252,17 @@ M.unir=(st,n,b)=>st.xogo?unir(st,n,b):v0.unir(st,n,b);
 M.accion=(st,t,a,d,now)=>{
   if(a==='falar'&&!st.xogo){const x=st.xog.find(y=>y.tok===t),m=String(d&&d.t||'').replace(/\s+/g,' ').trim().slice(0,90),k=st.fase+st.rolda;if(!x||!m||x.pantasma||st.fase==='lobby'||st.fase==='fin')return'non';
     if(x.ndf!==k){x.ndf=k;x.nd=0}if(x.nd>=6)return'moito';x.nd++;(st.chat=st.chat||[]).push({x:x.id,t:m,r:st.rolda});if(st.chat.length>40)st.chat.shift();return null}
+  if(a==='agochar'){ // quen organiza, antes de empezar: cambia un sitio, marca unha sala como lista ou reparte todo de novo
+    if(!st.tarx||st.fase!=='lobby'||!(st.org?t===st.org:st.xog[0]?.tok===t))return'non';d=d||{};
+    if(d.novo){st.tarx=M.agocha(st.delito,st.salas.length,st.ncart||16);return null}
+    if(d.s!=null){st.tarx.forEach(z=>{if(z.s===+d.s)z.f=d.f?1:0});return null}
+    const z=st.tarx.find(z=>z.n===+d.n);if(!z)return'non';z.l=typeof d.l==='number'?Math.max(0,Math.min(9,d.l|0)):String(d.l??'').replace(/[<>]/g,'').trim().slice(0,50)||0;return null}
   if(a==='iniciar'&&!st.xogo)st.chat=[];
   if(st.org&&t===st.org){if(!HOSTA.includes(a)||!st.xog.length)return'non';t=st.xog[0].tok}return st.xogo?accion(st,t,a,d,now):v0.accion(st,t,a,d,now)};
 const pon=st=>{st.log=st.log||[];for(const x of st.xog)x.log=x.log||[]}; // salas creadas antes de que houbese rexistro
 M.tick=(st,now)=>st.xogo?(pon(st),tick(st,now)):v0.tick(st,now);
 M.vista=(st,t,now)=>{const org=!!st.org&&t===st.org,o=st.xogo?vista(st,org?null:t,now):v0.vista(st,org?null:t,now);
   if(!st.xogo)o.chat=st.fase==='lobby'?[]:(st.chat||[]).slice(-14);
-  if(st.org){if(o.eu)o.eu.host=false;if(org){o.org=true;if(st.salas)o.salas.forEach((s,i)=>s.cod=st.salas[i].cod);if(st.tarx&&st.fase==='lobby')o.prep=st.tarx}}return o};
+  if(st.org){if(o.eu)o.eu.host=false;delete o.prep;if(org){o.org=true;if(st.salas)o.salas.forEach((s,i)=>s.cod=st.salas[i].cod);if(st.tarx&&st.fase==='lobby')o.prep=st.tarx.map(z=>({n:z.n,s:z.s,l:z.l,f:z.f}))}}return o};
 M.XOGOS=TEMAS;
 })(typeof MOTOR!=='undefined'?MOTOR:require('./motor.js'));

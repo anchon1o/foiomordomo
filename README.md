@@ -30,7 +30,7 @@ Non hai que compilar nada. Se se cambia `motor.js`, hai que executar `sh copiar-
 
 - Estética noir, cunha cor de acento por historia; portada co mordomo; 120 retratos feitos por pezas (`RETR` en `arte.js`).
 - Introdución narrada coa mensaxe da vítima (`CINTAS`) e confesión final (`CONFESA`), ambas en `datos.js`.
-- Pola casa: carteis por estancia e, se se quere, 30 tarxetas numeradas para agochar (`KIT` en `motor.js`).
+- Pola casa: carteis por estancia e, se se quere, cousas agochadas de verdade: un mazo por lugar con 14 obxectos e 2 notas para sobres (`agochar.js`; códigos en `KIT`, `motor.js`).
 - Equilibrio automático: proba falsa extra se o grupo vai ben, informe certo e rolda de prórroga se vai perdido.
 - Cómplices segundo o número de persoas; variante coa testemuña (opción `test`).
 - Pendente: frase propia e relación coa vítima para cada personaxe, universos novos (transatlántico, castelo), catalán, éuscaro e inglés, e refacer o PDF de exemplos.

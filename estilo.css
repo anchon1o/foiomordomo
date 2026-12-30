@@ -209,3 +209,20 @@ body::after{content:"";position:fixed;inset:0;z-index:49;pointer-events:none;bac
 .ccs .cct{display:flex;align-items:center;justify-content:space-between;gap:3cqw;padding:2.4cqw 4cqw 3cqw;min-height:31cqw}.ccs .cct>div:first-child{flex:1;min-width:0}.ccs h3{font:400 8.4cqw/1.02 Federo,serif;color:#14110f;margin:0;text-wrap:balance}.ccs p{font:500 3.1cqw/1.2 Jost,sans-serif;color:#5b544e;margin:1cqw 0 0}
 .ccs .ccq{flex:none;width:23cqw;text-align:center}.ccs .ccq .qr{width:100%;height:auto;margin:0;padding:0;background:none}.ccs .ccq svg{width:100%;height:auto;display:block}.ccs .ccq b{font:500 3.6cqw/1 Jost,sans-serif;letter-spacing:.2em;color:#14110f}
 @media print{.folla .noimp{display:none!important}.ccs{width:190mm;margin:0 auto 6mm;border:.2mm dashed #999}.folla:has(.ccs){padding:0}.folla:has(.ccs) [data-a=pecha]{display:none}@page{margin:8mm}}
+
+/* cousas agochadas: cartas, asistente e obxectos atopados */
+.cob{container-type:inline-size;width:100%;aspect-ratio:95/67;display:grid;grid-template-columns:43% 1fr;background:#fff;color:#14110f;overflow:hidden;break-inside:avoid;text-align:left;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cob .coa{background:var(--g);display:grid;place-items:center}.cob .coa svg{width:37cqw;height:37cqw}.cob.cos .coa{background:#3a332b}
+.cob .cot{display:flex;flex-direction:column;justify-content:space-between;padding:4cqw 4cqw 3.6cqw;min-width:0}.cob h3{font:400 7cqw/1.02 Federo,serif;color:#14110f;margin:.8cqw 0 0;text-wrap:balance}.cob small{font:500 2.9cqw/1.25 Jost,sans-serif;color:#5b544e;display:block}.cob p{font:400 3.2cqw/1.25 Jost,sans-serif;color:#3a342f;margin:1.2cqw 0 0}
+.cob .coq{display:flex;align-items:flex-end;gap:2.4cqw}.cob .coq .qr{flex:none;width:28cqw;padding:0;margin:0;background:none}.cob .coq svg{display:block;width:100%;height:auto}.cob .coq b{font:500 4cqw/1.2 Jost,sans-serif;letter-spacing:.1em;color:#14110f;display:block}
+.folla:has(.cob){grid-auto-rows:max-content}.mazo{display:grid;gap:12px}
+@media print{.folla:has(.cob){padding:0}.folla:has(.cob) [data-a=pecha]{display:none}.mazo{grid-template-columns:95mm 95mm;gap:0;justify-content:center}.cob{border:.2mm dashed #999}}
+.folla:has(.agp){grid-auto-rows:max-content}.agp{display:grid;gap:10px}.agp .guia .lig{display:inline;padding:0 0 0 .3em;min-height:0;width:auto}
+.agb{display:flex;gap:4px}.agb i{flex:1;height:6px;background:var(--s);opacity:.6}.agb .si{background:var(--a);opacity:1}.agb .on{outline:2px solid var(--t);outline-offset:1px}
+.agi{display:flex;gap:12px;align-items:center;background:var(--g);padding:10px 12px}.agi>div{flex:1;min-width:0}.agi b{color:var(--a)}.agi p{margin:1px 0 4px;font-size:1.06em;line-height:1.25}.agi p::first-letter,.agax::first-letter{text-transform:uppercase}.agz{display:flex;gap:16px}.agz button{background:none;border:0;color:var(--t);font:inherit;font-size:.88em;text-decoration:underline;text-underline-offset:3px;padding:8px 0;opacity:.85}
+.agl{display:grid;gap:6px}.agl button{text-align:left;background:var(--g);color:var(--t);border:0;padding:9px 12px;font:inherit}.agl b{color:var(--a)}.agl small{display:block;line-height:1.35;opacity:.9}.agl em{font-style:normal;background:var(--a);color:var(--g);padding:0 6px;margin-left:6px;font-size:.85em}
+.dato .agax{margin:6px 0 0;opacity:0;animation:agax .5s both}.agax i{font-style:normal;color:var(--a)}@keyframes agax{to{opacity:1}}
+.agalb>div{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}.agalb .non{width:42px;height:42px;display:grid;place-items:center;background:var(--s);opacity:.35;clip-path:polygon(31% 0,69% 0,100% 31%,100% 69%,69% 100%,31% 100%,0 69%,0 31%)}
+.pco .pcc{display:flex;gap:12px;align-items:center}.pco h3{font-size:22px;line-height:1.05;margin:2px 0;color:inherit}.pco p small{display:block;margin-bottom:2px}.pso{background:#efe6d2;color:#2b241d}
+@media(prefers-reduced-motion:reduce){.dato .agax{opacity:1}}
+.lecp h2{font-size:20px}.lecp .anel{width:96px;height:96px;font-size:30px}.pnova{animation:pnova .5s cubic-bezier(.2,1.2,.4,1) both}@keyframes pnova{from{transform:translateY(18px) scale(.94);opacity:0}}
