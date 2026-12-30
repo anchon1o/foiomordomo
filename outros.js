@@ -141,16 +141,17 @@ G.sab={
 // regras propias: balsa (banco de peixes), selva (explorar en grupo), planeta (a comida que sobra medra), apagon (trocar obxectos)
 const N_OBX=10,FP={balsa:-.2,selva:-.15,planeta:0,apagon:-.15};
 const ten=(st,o)=>st.xog.some(x=>!x.morto&&x.obx.includes(o)),precisas=st=>Math.ceil(st.xog.length*.6)-(ten(st,10)?1:0);
+const CALMA=r=>r<=5?0:r>=7?2:1; // noites tranquilas de saída: a partida curta empeza forte, a longa dá aire
 const LUME=[1,3,2,1,1,1];
 const vivo=x=>!x.morto,gasta=(x,o)=>{const i=x.obx.indexOf(o);if(i<0)return false;x.obx.splice(i,1);return true};
 function dano(st,x,n,causa,d){if(x.morto)return;if(x.escudo&&n>0){n--;x.escudo=false;d.gardas.push(x.id)}if(n<=0)return;x.vid-=n;d.danos.push({x:x.id,n,c:causa});
   if(x.vid<=0){x.vid=0;x.morto=st.rolda;d.mortos.push(x.id);st.pota+=x.com;x.com=0;const v=st.xog.filter(vivo);if(v.length)for(const o of x.obx)pick(v).obx.push(o);x.obx=[]}}
 G.sup={
-  inicia(st){const n=st.xog.length;const nf=lim(st.roldas-3,2,5); // 2 vidas fixas e unha ficha ao aire por cada día a partir do cuarto: cara, unha vida máis. Vese na pantalla de todos.
+  inicia(st){const n=st.xog.length;const nf=3; // 2 vidas fixas e unha ficha ao aire por cada día a partir do cuarto: cara, unha vida máis. Vese na pantalla de todos.
     st.xog.forEach(x=>{x.fl=Array.from({length:nf},()=>rnd(2));x.vid=2+x.fl.reduce((a,b)=>a+b,0);
       x.v0=x.vid;x.com=0;x.obx=[];x.nexp=0;x.ndes=0;x.dadas=0});
     const ms=mix([0,1,2,3,4,5,6,7,0,1,2,3,4,5,7,1,2,3,4,5]);st.xog.forEach((x,i)=>{x.mis=ms[i];if(x.mis===1)x.prot=pick(st.xog.filter(y=>y!==x)).id});
-    st.pota=Math.max(1,azar(n*eq('sup',st.tema,n,.5+(FP[st.tema]||0))));st.axuda=null;st.banco=false;st.lena=st.k=Math.max(1,Math.round(n/4));st.cartas=Array.from({length:st.roldas},(_,i)=>i?pick([0,1,1,2,3,3,4,5,1,3]):0);st.xefe=rnd(n);st.diario=[];st.rac=null},
+    st.pota=Math.max(1,azar(n*eq('sup',st.tema,n,.5+(FP[st.tema]||0))));st.axuda=null;st.banco=false;st.lena=st.k=Math.max(1,Math.round(n/4));st.cartas=Array.from({length:st.roldas},(_,i)=>i>=CALMA(st.roldas)?pick([0,1,1,2,3,3,4,5,1,3]):0);st.xefe=rnd(n);st.diario=[];st.rac=null},
   entra(st,f){
     if(f==='dia'){st.rolda++;st.banco=st.tema==='balsa'&&Math.random()<(st.xog.length>7?.16:.3);if(ten(st,16))st.lena++;st.aug=false;st.rac=null;for(const x of st.xog){x.que=null;x.gar=null;x.achou=null;x.pub=null;x.seta=false}
       // se cae moita xente e non hai que comer, unha vez por partida aparece comida
