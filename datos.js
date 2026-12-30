@@ -2,7 +2,7 @@
    Para engadir unha historia: copia un bloque, cambia os textos e engade o seu debuxo en arte.js.
    salas: na orde de TIPOS (salón, comedor, cociña, dormitorio, corredor, escaleiras, exterior, garaxe, despacho, faiado).
    regra: índice da regra propia (REGRAS). xente: 20 personaxes. */
-const TIPOS=[['Salón','Salón'],['Comedor','Comedor'],['Cociña','Cocina'],['Dormitorio','Dormitorio'],['Corredor','Pasillo'],['Escaleiras','Escaleras'],['Terraza ou xardín','Terraza o jardín'],['Garaxe','Garaje'],['Despacho','Despacho'],['Faiado','Desván']];
+const TIPOS=[['Salón','Salón'],['Comedor','Comedor'],['Cociña','Cocina'],['Dormitorio','Dormitorio'],['Corredor','Pasillo'],['Escaleiras','Escaleras'],['Terraza ou xardín','Terraza o jardín'],['Garaxe','Garaje'],['Despacho','Despacho'],['Faiado','Desván'],['Baño','Baño'],['Outra','Otra']];
 const REGRAS=[
  ['As cláusulas','Las cláusulas','En cada reunión lese unha cláusula do testamento cunha proba pública e certa.','En cada reunión se lee una cláusula del testamento con una prueba pública y cierta.'],
  ['Función en marcha','Función en marcha','En cada rolda hai salas pechadas porque alí se está a cantar.','En cada ronda hay salas cerradas porque allí se está cantando.'],

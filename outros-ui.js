@@ -1,5 +1,5 @@
 /* Pantallas dos outros xogos (contaxio, sabotaxe, supervivencia). As regras están en outros.js; aquí só se pinta a vista de cadaquén. */
-const LL=a=>a[U.lang]||a[0];
+const LL=a=>L(a)||a[0];
 const XG={
  inf:{n:['Contaxio','Contagio'],rolda:['Noite','Noche'],d:['Alguén trae algo dentro e pásao de noite, sen testemuñas. De día, o grupo decide a quen apartar.','Alguien trae algo dentro y lo pasa de noche, sin testigos. De día, el grupo decide a quién apartar.'],
   temas:{sangue:{n:['Sangue novo','Sangre nueva'],l:['Un hotel de montaña, 1897','Un hotel de montaña, 1897'],ret:'sangue',mais:'k5 va vr',

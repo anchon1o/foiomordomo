@@ -30,7 +30,7 @@ function agocha(del,ns,tot){const sal=mix([...Array(ns).keys()]),c={},l=[28,29,.
 function novo(o,now){
   const casa=o.modo!=='salon',usados=new Set();
   const salas=(Array.isArray(o.salas)?o.salas:[]).slice(0,10).map(s=>{let c=txt(s.cod,4).toUpperCase();while(c.length!==4||usados.has(c)||KIT.includes(c))c=cod(4);usados.add(c);
-    return{tipo:lim(s.tipo,0,9),nome:txt(s.nome,24),cod:c}});
+    return{tipo:lim(s.tipo,0,11),nome:txt(s.nome,24),cod:c}});
   return{cod:cod(4),modo:casa?'casa':'salon',quen:['infiltrado','clasico','sorpresa'].includes(o.quen)?o.quen:'infiltrado',
     contes:o.test===true||o.test==='true',
     h:lim(o.h,0,N_HIST-1),delito:o.delito==='roubo'?'roubo':'crime',caso:lim(o.caso,0,(o.delito==='roubo'?2:N_CASOS)-1),salas,ver:4,nivel:o.nivel==='completo'?'completo':'simple',obx:(Array.isArray(o.obx)?o.obx:[]).map(x=>({n:txt(x?.n,24),t:/^[0-4][0-4][01][01]$/.test(x?.t)?x.t:'1310'})).filter(x=>x.n).slice(0,N_ARMAS),
@@ -62,7 +62,7 @@ function iniciar(st,now,intro){
   if(st.modo==='salon'||st.salas.length<5)st.salas=Array.from({length:Math.min(10,n<7?8:9)},(_,i)=>({tipo:i,nome:'',cod:cod(4)}));
   if(st.tarx)st.tarx.forEach(z=>delete z.lev);
   // o cartel número n é sempre a sala n da historia; sen cartel fixo, cada sala leva un nome distinto (al), aínda que haxa dous dormitorios
-  {const us=new Set(st.salas.map(s=>{const n=SALAK.indexOf(s.cod);return n>=0?n:s.tipo})),vis=new Set(),lib=[...Array(10).keys()].filter(t=>!us.has(t));for(const s of st.salas){const nc=SALAK.indexOf(s.cod);let t=nc>=0?nc:s.tipo;if(vis.has(t))t=lib.shift();vis.add(t);s.al=t;s.t=le('s',COD.s[st.h][t])}}
+  {const us=new Set(st.salas.map(s=>{const n=SALAK.indexOf(s.cod);return n>=0?n:s.tipo%10})),vis=new Set(),lib=[...Array(10).keys()].filter(t=>!us.has(t));for(const s of st.salas){const nc=SALAK.indexOf(s.cod);let t=nc>=0?nc:s.tipo%10;if(vis.has(t))t=lib.shift();vis.add(t);s.al=t;s.t=le('s',COD.s[st.h][t])}}
   // obxectos: primeiro os da casa e despois os da historia, sen dous co mesmo perfil
   const rou=st.delito==='roubo',ca=rou?'b':'a',vis=new Set(),deCasa=t=>rou?`${t[3]==='1'?2:1}${[0,3,2,4,3][+t[1]]}0${t[1]==='1'?1:0}`:t;
   const agoch=i=>+!!st.tarx?.some(z=>z.n<28&&z.n%N_CART===i); // o que está agochado pola casa entra sempre na lista

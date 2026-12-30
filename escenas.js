@@ -180,7 +180,7 @@ const PASOS={
 const pasoN=v=>{const f=v.fase==='xuizo'?'voto':v.fase;return PASOS[v.xogo||'mor'].f.indexOf(f)};
 const ganaTxt=v=>v.xogo?L(PASOS[v.xogo].g):bandos(v);
 const corDe=v=>CORES[v.xogo?v.tema:H().id];
-const regPropia=v=>v.xogo?(XT(v).r?`<div class="nova"><b>${LL(XT(v).r[0])}.</b> ${LL(XT(v).r[1])}</div>`:''):v.regra?`<div class="nova"><b>${REGRAS[H().regra][U.lang]}.</b> ${REGRAS[H().regra][2+U.lang]}</div>`:'';
+const regPropia=v=>v.xogo?(XT(v).r?`<div class="nova"><b>${LL(XT(v).r[0])}.</b> ${LL(XT(v).r[1])}</div>`:''):v.regra?`<div class="nova"><b>${LX(REGRAS[H().regra],0)}.</b> ${LX(REGRAS[H().regra],2)}</div>`:'';
 const pasosL=(v,k)=>{const P=PASOS[v.xogo||'mor'];return P.t.map((t,i)=>`<li class="${i===k?'on':''}"><div class="arte">${ESC.paso(P.d[i],corDe(v))}</div><div><b>${i+1}. ${L(P.n[i])}</b><p>${L(t)}</p></div></li>`).join('')};
 const numR=v=>v.xogo?`${v.roldas} ${LL(XG[v.xogo].rolda).toLowerCase()}s`:`${v.roldas} ${T('roldas','rondas')}`;
 function regrasTela(v){return`<div class="pag regp"><ol class="pasl">${pasosL(v)}</ol><div class="nova"><b>${T('Son','Son')} ${numR(v)}.</b> ${ganaTxt(v)}</div>${regPropia(v)}</div><div class="pe">${v.xog.find(x=>x.id===v.eu.id)?.feito?`<p class="sutil" style="text-align:center">${T('Agardando polo resto','Esperando al resto')} · ${v.xog.filter(x=>x.feito).length}/${v.xog.length}</p>`:`<button class="b" data-a="listo">${T('Entendido, ver o meu papel','Entendido, ver mi papel')}</button>`}</div>`}

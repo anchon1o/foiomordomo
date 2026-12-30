@@ -7,7 +7,7 @@ function tele(){const v=V();if(!v)return pXogo();if(v.xogo)return teleX(v);const
   const dous=(a,b,cl='')=>`<div class="tele">${cab}<div class="tcorpo ${cl==='arte'?'':cl}"><div class="${cl==='arte'?'arte':''}">${a}</div><div>${b}</div></div>${cart}</div>`,un=a=>`<div class="tele">${cab}<div class="tcorpo un"><div>${a}</div></div>${cart}</div>`;
   const feitos=`<h2>${v.xog.filter(x=>x.feito).length} ${T('de','de')} ${v.xog.length}</h2>`,ol=n=>`<ol class="guia">${GUIA(v)[1].slice(0,n).map(x=>`<li>${x}</li>`).join('')}</ol>`;
   const xente=()=>`<div class="tg">${v.xog.map(x=>`<span style="display:flex;align-items:center;gap:.5em">${med(x.id,44)}<span>${x.p==null?esc(x.nome):`${per(x)[0]}<br><span class="sutil">${esc(x.nome)}</span>`}</span></span>`).join('')}</div>`;
-  const regra=v.regra?`<div class="nova"><b>${REGRAS[h.regra][U.lang]}.</b> ${REGRAS[h.regra][2+U.lang]}</div>`:'';
+  const regra=v.regra?`<div class="nova"><b>${LX(REGRAS[h.regra],0)}.</b> ${LX(REGRAS[h.regra],2)}</div>`:'';
   switch(v.fase){
   case'lobby':return dous(`<p class="cod">${v.cod}</p>${qrsvg(BASE+'?p='+v.cod)}<p style="text-align:center">${T('Escaneade co móbil para entrar','Escanead con el móvil para entrar')}</p>`,`<h1>${T('Quen vén esta noite?','¿Quién viene esta noche?')}</h1>${xente()}`);
   case'medio':return`<div class="tele">${cab}${medioX(v)}</div>`;
