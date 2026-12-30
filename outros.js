@@ -111,9 +111,9 @@ G.sab={
       socios:x.sab?st.xog.filter(y=>y.sab&&y!==x).map(y=>y.id):[]})}};
 
 // ---------- SUPERVIVENCIA: todo o grupo contra a illa. De día cada quen escolle que facer; ao solpor alguén reparte a pota; de noite pasa o que pasa.
-// cartas de noite: 0 calma, 1 frío, 2 treboada, 3 fera, 4 febre, 5 choiva. Obxectos: 0 lanza, 1 manta, 2 menciña, 3 mistos, 4 rede.
-const LUME=[1,3,2,1,1,1];
-const vivo=x=>!x.morto;
+// cartas de noite: 0 calma, 1 frío, 2 treboada, 3 fera, 4 febre, 5 choiva. Obxectos: 0 lanza, 1 manta, 2 menciña, 3 mistos, 4 rede, 5 cantimplora, 6 botas, 7 machada, 8 trampa, 9 caixa estanca.
+const N_OBX=10,LUME=[1,3,2,1,1,1];
+const vivo=x=>!x.morto,gasta=(x,o)=>{const i=x.obx.indexOf(o);if(i<0)return false;x.obx.splice(i,1);return true};
 function dano(st,x,n,causa,d){if(x.morto)return;if(x.escudo&&n>0){n--;x.escudo=false;d.gardas.push(x.id)}if(n<=0)return;x.vid-=n;d.danos.push({x:x.id,n,c:causa});
   if(x.vid<=0){x.vid=0;x.morto=st.rolda;d.mortos.push(x.id);st.pota+=x.com;x.com=0;const v=st.xog.filter(vivo);if(v.length)for(const o of x.obx)pick(v).obx.push(o);x.obx=[]}}
 G.sup={
@@ -140,8 +140,8 @@ G.sup={
     case'dia':{const d={danos:[],mortos:[],gardas:[]};
       for(const x of st.xog){if(!vivo(x)){if(x.que==='aug')st.aug=true;if(x.que==='gar'&&X(st,x.gar))X(st,x.gar).escudo=true;continue}
         x.pub=x.que;const r=Math.random();
-        if(x.que==='exp'){x.nexp++;if(r<.34){x.com+=2;x.achou={c:2}}else if(r<.52){const o=rnd(5);x.obx.push(o);x.achou={o}}else if(r<.72){x.com++;st.lena+=2;x.achou={c:1,l:2}}else{x.achou={f:1};dano(st,x,1,'exp',d)}}
-        else if(x.que==='len'){st.lena+=2;x.achou={l:2}}
+        if(x.que==='exp'){x.nexp++;if(r<.34){x.com+=2;x.achou={c:2}}else if(r<.52){const o=rnd(N_OBX);x.obx.push(o);x.achou={o}}else if(r<.72){x.com++;st.lena+=2;x.achou={c:1,l:2}}else if(gasta(x,6))x.achou={bo:1};else{x.achou={f:1};dano(st,x,1,'exp',d)}}
+        else if(x.que==='len'){const n=x.obx.includes(7)?3:2;st.lena+=n;x.achou={l:n}}
         else if(x.que==='pes'){const n=x.obx.includes(4)?2:1;x.com+=n;x.achou={c:n}}
         else if(x.que==='des'){x.ndes++;x.desc=true;x.achou={d:1}}else x.achou={}}
       st.dia=d;return st.xog.some(vivo)?fase(st,'achados',now):remata(st,false,now)}
@@ -150,14 +150,15 @@ G.sup={
       if(!st.rac)st.rac=[...v].sort((a,b)=>(a.com>0)-(b.com>0)||a.vid-b.vid).slice(0,st.pota).map(x=>x.id);
       d.rac=st.rac;
       for(const x of v){let comeu=false;if(st.rac.includes(x.id)&&st.pota>0){st.pota--;comeu=true}else if(x.com>0){x.com--;comeu=true}
-        if(comeu){if(x.desc)x.vid=Math.min(7,x.vid+1)}else dano(st,x,1,'fame',d);x.desc=false}
+        if(comeu){if(x.desc)x.vid=Math.min(7,x.vid+1)}else if(gasta(x,5))d.auga=(d.auga||[]).concat(x.id);else dano(st,x,1,'fame',d);x.desc=false}
       if(c===5)st.lena=Math.max(0,st.lena-2*st.k);
-      if(c===2){d.perde=Math.ceil(st.pota/2);st.pota-=d.perde}
+      if(c===2&&st.xog.some(x=>vivo(x)&&x.obx.includes(9)))d.caixa=true;else if(c===2){d.perde=Math.ceil(st.pota/2);st.pota-=d.perde}
       const w=Math.max(0,LUME[c]*st.k-(st.xog.some(x=>vivo(x)&&x.obx.includes(3))?1:0));d.w=w;d.lume=st.lena>=w;
       if(d.lume)st.lena-=w;else{st.lena=0;for(const x of st.xog)if(vivo(x)&&!x.obx.includes(1))dano(st,x,1,'frio',d)}
       const vv=st.xog.filter(vivo);
       if(c===3&&vv.length){const e=vv.filter(x=>x.pub==='exp'),y=pick(e.length?e:vv);d.presa=y.id;if(y.obx.includes(0)){d.caza=true;st.pota+=2}else dano(st,y,2,'fera',d)}
       if(c===4&&vv.length)dano(st,pick(vv),1,'febre',d);
+      if(st.xog.some(x=>vivo(x)&&x.obx.includes(8))){st.pota++;d.trampa=true}
       for(const x of st.xog)x.escudo=false;st.diario.push(d);return fase(st,'escuro',now)}
     case'escuro':{const v=st.xog.filter(vivo).length;return!v?remata(st,false,now):st.rolda>=st.roldas?remata(st,v>=Math.ceil(st.xog.length*.6),now):fase(st,'dia',now)}}},
   peche(st){for(const x of st.xog){const v=vivo(x);

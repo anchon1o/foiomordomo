@@ -47,3 +47,8 @@ Non hai que compilar nada. Se se cambia `motor.js`, hai que executar `sh copiar-
 - Fóra a letra de máquina de escribir de pistas e confesión.
 - Función `foi` v14.
 - Planos refeitos: `planoExtra` (en `debuxos.js`) engade a cada sala parede a dúas luces, chan e moble (`MOB`, `PLX.mob`), e entre salas portas (automáticas entre veciñas), escaleiras (`PLX.st`) e pasos soltos ou túneles (`PLX.x`). Na Sabotaxe, corredores e escalas automáticos (`P.k`) e casco sombreado.
+
+## Obxectos e rótulos (30-12-2026, tarde)
+- `obxectos.js`: 14 armas e 14 botíns por historia (saen 8 por partida), 10 obxectos de Supervivencia, e un debuxo propio para cada un (`OB`, `dbo`). Os códigos de trazos van tamén en `COD` (motor.js); `node proba-obx.cjs` comproba que coincidan.
+- Supervivencia: cantimplora, botas, machada, trampa e caixa estanca.
+- `rotulo` (debuxos.js): nomes dos mapas con placa e a letra máis grande que caiba. Función `foi` v15.

@@ -7,9 +7,9 @@ const REGRA=['clausulas','funcion','senluz','aforo','poxa','directo','clausulas'
 const RG=st=>st.nivel==='simple'?'':REGRA[st.h]; // na partida sinxela non hai regra propia, nin xiros, nin segredos, nin xogadas
 // Trazos de cada cousa. Armas: dano, material, ruído, peso · Salas: chan, luz, temperatura · Botín: tamaño, material, brillo, fráxil (ver probas.js)
 const COD={
- a:['0000 1011 2200 3400 1001 4010 1111 1010','1011 0300 0000 2201 1111 3400 1010 2000','1011 1001 0000 1110 3400 2200 3110 1010','0001 4010 1401 3401 2000 1010 3410 0011','1310 0001 3400 1311 1111 2000 1100 1011','1001 2200 1011 3410 1300 3400 1310 0011','0001 1111 2201 3400 4010 1001 2200 1311','0000 1001 2201 3400 4300 3300 2200 1010'].map(s=>s.split(' ')),
+ a:['0000 1011 2200 3400 1001 4010 1111 1010 0010 0001 3100 1300 4011 2011','1011 0300 0000 2201 1111 3400 1010 2000 0011 4010 2200 3111 0100 1311','1011 1001 0000 1110 3400 2200 3110 1010 4010 0001 1311 2011 3000 0110','0001 4010 1401 3401 2000 1010 3410 0011 0000 2200 3011 0110 1300 1011','1310 0001 3400 1311 1111 2000 1100 1011 0000 2200 4010 1301 3300 1001','1001 2200 1011 3410 1300 3400 1310 0011 0000 1111 4011 1000 1110 2010','0001 1111 2201 3400 4010 1001 2200 1311 0011 0000 3110 1300 2011 3100','0000 1001 2201 3400 4300 3300 2200 1010 0001 3411 2011 1301 0100 1310'].map(s=>s.split(' ')),
  s:['011 211 101 210 200 100 111 110 201 010','111 211 011 201 001 200 110 000 210 101','211 011 101 210 200 100 110 111 001 000','201 011 000 211 100 010 110 101 111 200','201 211 011 210 010 000 110 101 001 100','001 101 111 211 000 200 110 010 201 100','001 211 111 210 010 201 110 101 011 100','111 201 101 211 110 100 210 200 011 010'].map(s=>s.split(' ')),
- b:['0310 0301 1100 0011 1310 0010 2100 2401','1100 1010 1301 2100 1401 1201 0100 2210','1010 2200 0310 0100 1411 1100 0101 2400','1300 0011 1301 1100 1000 1101 0311 1001','1111 0010 2101 1010 2311 1101 1311 1401','2100 0100 1401 2010 1100 1210 1101 0101','0310 0100 1011 2200 1101 1010 1401 1311','1010 0010 2400 2200 1311 1101 1110 0301'].map(s=>s.split(' '))};
+ b:['0310 0301 1100 0011 1310 0010 2100 2401 2201 2010 0000 1311 1101 0401','1100 1010 1301 2100 1401 1201 0100 2210 1200 0311 2411 0101 0010 2300','1010 2200 0310 0100 1411 1100 0101 2400 0010 2010 2311 2401 1310 0200','1300 0011 1301 1100 1000 1101 0311 1001 2200 0301 1200 0010 2011 2100','1111 0010 2101 1010 2311 1101 1311 1401 2200 0101 2400 0310 1211 2401','2100 0100 1401 2010 1100 1210 1101 0101 1010 0010 2411 2210 0411 1200','0310 0100 1011 2200 1101 1010 1401 1311 1001 0000 2311 0010 2100 2201','1010 0010 2400 2200 1311 1101 1110 0301 1201 0011 2010 1400 0310 0200'].map(s=>s.split(' '))};
 const CLAVE={q:'zrom',s:'cft',a:'dmrp',b:'tmbf'},NV={q:[3,3,3,2],s:[3,2,2],a:[5,5,2,2],b:[3,5,2,2]}; // trazos e cantos valores ten cada un
 const le=(c,t)=>Object.fromEntries([...CLAVE[c]].map((k,i)=>[k,+t[i]]));
 const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
@@ -50,7 +50,7 @@ function iniciar(st,now,intro){
   {const us=new Set(st.salas.map(s=>s.tipo)),vis=new Set(),lib=[...Array(10).keys()].filter(t=>!us.has(t));for(const s of st.salas){let t=s.tipo;if(vis.has(t))t=lib.shift();vis.add(t);s.al=t;s.t=le('s',COD.s[st.h][t])}}
   // obxectos: primeiro os da casa e despois os da historia, sen dous co mesmo perfil
   const rou=st.delito==='roubo',ca=rou?'b':'a',vis=new Set(),deCasa=t=>rou?`${t[3]==='1'?2:1}${[0,3,2,4,3][+t[1]]}0${t[1]==='1'?1:0}`:t;
-  st.armas=[...st.obx.map(o=>({o:o.n,k:deCasa(o.t)})),...mix([...Array(N_ARMAS).keys()]).map(i=>({i,k:COD[ca][st.h][i]}))].filter(a=>!vis.has(a.k)&&vis.add(a.k)).slice(0,8).map(({k,...a})=>({...a,t:le(ca,k)}));
+  st.armas=[...st.obx.map(o=>({o:o.n,k:deCasa(o.t)})),...mix([...COD[ca][st.h].keys()]).map(i=>({i,k:COD[ca][st.h][i]}))].filter(a=>!vis.has(a.k)&&vis.add(a.k)).slice(0,8).map(({k,...a})=>({...a,t:le(ca,k)}));
   const xente=mix([...Array(N_XENTE).keys()]),rb=st.delito==='roubo',segr=mix([...Array(N_SEGR).keys()].filter(i=>!rb||!SEGR_CRIME.includes(i)));
   if(rb&&st.quen==='sorpresa')st.quen='infiltrado'; // nos roubos vense os equipos: non se pode agochar
   st.tipo=st.quen==='sorpresa'?(Math.random()<.6?'inf':'cla'):st.quen==='clasico'?'cla':'inf';
@@ -453,9 +453,9 @@ G.sab={
       socios:x.sab?st.xog.filter(y=>y.sab&&y!==x).map(y=>y.id):[]})}};
 
 // ---------- SUPERVIVENCIA: todo o grupo contra a illa. De día cada quen escolle que facer; ao solpor alguén reparte a pota; de noite pasa o que pasa.
-// cartas de noite: 0 calma, 1 frío, 2 treboada, 3 fera, 4 febre, 5 choiva. Obxectos: 0 lanza, 1 manta, 2 menciña, 3 mistos, 4 rede.
-const LUME=[1,3,2,1,1,1];
-const vivo=x=>!x.morto;
+// cartas de noite: 0 calma, 1 frío, 2 treboada, 3 fera, 4 febre, 5 choiva. Obxectos: 0 lanza, 1 manta, 2 menciña, 3 mistos, 4 rede, 5 cantimplora, 6 botas, 7 machada, 8 trampa, 9 caixa estanca.
+const N_OBX=10,LUME=[1,3,2,1,1,1];
+const vivo=x=>!x.morto,gasta=(x,o)=>{const i=x.obx.indexOf(o);if(i<0)return false;x.obx.splice(i,1);return true};
 function dano(st,x,n,causa,d){if(x.morto)return;if(x.escudo&&n>0){n--;x.escudo=false;d.gardas.push(x.id)}if(n<=0)return;x.vid-=n;d.danos.push({x:x.id,n,c:causa});
   if(x.vid<=0){x.vid=0;x.morto=st.rolda;d.mortos.push(x.id);st.pota+=x.com;x.com=0;const v=st.xog.filter(vivo);if(v.length)for(const o of x.obx)pick(v).obx.push(o);x.obx=[]}}
 G.sup={
@@ -482,8 +482,8 @@ G.sup={
     case'dia':{const d={danos:[],mortos:[],gardas:[]};
       for(const x of st.xog){if(!vivo(x)){if(x.que==='aug')st.aug=true;if(x.que==='gar'&&X(st,x.gar))X(st,x.gar).escudo=true;continue}
         x.pub=x.que;const r=Math.random();
-        if(x.que==='exp'){x.nexp++;if(r<.34){x.com+=2;x.achou={c:2}}else if(r<.52){const o=rnd(5);x.obx.push(o);x.achou={o}}else if(r<.72){x.com++;st.lena+=2;x.achou={c:1,l:2}}else{x.achou={f:1};dano(st,x,1,'exp',d)}}
-        else if(x.que==='len'){st.lena+=2;x.achou={l:2}}
+        if(x.que==='exp'){x.nexp++;if(r<.34){x.com+=2;x.achou={c:2}}else if(r<.52){const o=rnd(N_OBX);x.obx.push(o);x.achou={o}}else if(r<.72){x.com++;st.lena+=2;x.achou={c:1,l:2}}else if(gasta(x,6))x.achou={bo:1};else{x.achou={f:1};dano(st,x,1,'exp',d)}}
+        else if(x.que==='len'){const n=x.obx.includes(7)?3:2;st.lena+=n;x.achou={l:n}}
         else if(x.que==='pes'){const n=x.obx.includes(4)?2:1;x.com+=n;x.achou={c:n}}
         else if(x.que==='des'){x.ndes++;x.desc=true;x.achou={d:1}}else x.achou={}}
       st.dia=d;return st.xog.some(vivo)?fase(st,'achados',now):remata(st,false,now)}
@@ -492,14 +492,15 @@ G.sup={
       if(!st.rac)st.rac=[...v].sort((a,b)=>(a.com>0)-(b.com>0)||a.vid-b.vid).slice(0,st.pota).map(x=>x.id);
       d.rac=st.rac;
       for(const x of v){let comeu=false;if(st.rac.includes(x.id)&&st.pota>0){st.pota--;comeu=true}else if(x.com>0){x.com--;comeu=true}
-        if(comeu){if(x.desc)x.vid=Math.min(7,x.vid+1)}else dano(st,x,1,'fame',d);x.desc=false}
+        if(comeu){if(x.desc)x.vid=Math.min(7,x.vid+1)}else if(gasta(x,5))d.auga=(d.auga||[]).concat(x.id);else dano(st,x,1,'fame',d);x.desc=false}
       if(c===5)st.lena=Math.max(0,st.lena-2*st.k);
-      if(c===2){d.perde=Math.ceil(st.pota/2);st.pota-=d.perde}
+      if(c===2&&st.xog.some(x=>vivo(x)&&x.obx.includes(9)))d.caixa=true;else if(c===2){d.perde=Math.ceil(st.pota/2);st.pota-=d.perde}
       const w=Math.max(0,LUME[c]*st.k-(st.xog.some(x=>vivo(x)&&x.obx.includes(3))?1:0));d.w=w;d.lume=st.lena>=w;
       if(d.lume)st.lena-=w;else{st.lena=0;for(const x of st.xog)if(vivo(x)&&!x.obx.includes(1))dano(st,x,1,'frio',d)}
       const vv=st.xog.filter(vivo);
       if(c===3&&vv.length){const e=vv.filter(x=>x.pub==='exp'),y=pick(e.length?e:vv);d.presa=y.id;if(y.obx.includes(0)){d.caza=true;st.pota+=2}else dano(st,y,2,'fera',d)}
       if(c===4&&vv.length)dano(st,pick(vv),1,'febre',d);
+      if(st.xog.some(x=>vivo(x)&&x.obx.includes(8))){st.pota++;d.trampa=true}
       for(const x of st.xog)x.escudo=false;st.diario.push(d);return fase(st,'escuro',now)}
     case'escuro':{const v=st.xog.filter(vivo).length;return!v?remata(st,false,now):st.rolda>=st.roldas?remata(st,v>=Math.ceil(st.xog.length*.6),now):fase(st,'dia',now)}}},
   peche(st){for(const x of st.xog){const v=vivo(x);

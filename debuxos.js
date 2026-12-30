@@ -43,72 +43,6 @@ function planoSab(v,t,sel,p){const P=PLSAB[v.tema]||PLSAB.nave;
 
 // Obxectos debuxados (48×48). Cada trazo: clase:forma. a acento, t claro, s medio, g escuro, l liña fina, L liña grosa. «o x,y,r» é un círculo.
 const DBX={
- daga:'t:M24 3 30 27H18z|s:M24 3 30 27h-6z|a:M14 27h20v4H14z|s:M21 31h6v10h-6z|a:M20 41h8v4h-8z',
- sable:'t:M38 4C40 18 30 32 16 38l-2-3C26 28 34 18 35 5z|a:M10 34l8 8-3 2-8-8z|s:M6 40l4 4-3 3-4-4z',
- agulla:'t:M22.500 12h3l-1.500 33z|a:o24,8,5|t:o22.500,6.500,1.500',
- busto:'t:o24,13,8|t:M10 36c0-10 6-14 14-14s14 4 14 14z|s:M24 5a8 8 0 0 1 0 16zM24 22c8 0 14 4 14 14H24z|a:M8 36h32v4H8zM12 40h24v5H12z',
- copa:'l:M12 9H6c0 8 4 10 8 10M36 9h6c0 8-4 10-8 10|a:M12 6h24c0 12-5 18-12 18S12 18 12 6z|s:M24 6h12c0 12-5 18-12 18z|a:M22 24h4v10h-4zM14 34h20v4H14z|t:M10 38h28v5H10z',
- coctel:'a:M11 12h26L24 26z|l:M7 8h34L24 26zM24 26v16M15 43h18|t:o32,6,3',
- botella:'s:M21 3h6v9l5 8v24H16V20l5-8z|t:M16 26h16v10H16z|a:M21 3h6v4h-6zM19 29h10v4H19z',
- frasco:'a:M20 4h8v5h-8z|t:M21 9h6v6l9 20c1 4-1 8-5 8H17c-4 0-6-4-5-8l9-20z|s:M14 33l3-6h14l3 6c2 5-1 10-5 10H17c-4 0-5-5-3-10z',
- taza:'l:M34 20h4c5 0 5 10 0 10h-4M15 10c-3-3 3-4 0-7M24 10c-3-3 3-4 0-7|t:M8 16h26v14c0 8-5 12-13 12S8 38 8 30z|s:M21 16h13v14c0 8-5 12-13 12z',
- corda:'L:o22,28,13|L:o22,28,6|L:M32 19c9-3 9-10 4-14|a:M32 1h8v5h-8z',
- cable:'L:o24,26,14|l:o24,26,9|l:o24,26,4|a:M36 8l6-6 4 4-6 6z|L:M34 16l5-5',
- atizador:'L:M10 40 36 10M36 10l6 1M30 17l8 3|a:M5 38l6 6-4 2-4-4z',
- chave:'t:M30 4a9 9 0 0 0-8 13L6 33l5 6 4 5 16-17a9 9 0 0 0 13-8l-6 5-6-5 1-7z|s:M22 17 6 33l4.500 5.500L27 22z',
- pa:'s:M22 6h4v22h-4z|t:M16 28h16v8c0 6-4 10-8 10s-8-4-8-10z|a:M17 2h14v5H17z|s:M24 28h8v8c0 6-4 10-8 10z',
- piolet:'s:M22 10h4v34h-4z|t:M5 16c8-9 27-10 38-3l-2 4c-9-5-23-4-32 3z|a:M21 39h6v6h-6z',
- gancho:'a:M16 3h16v5H16z|s:M22 8h4v12h-4z|L:M24 20c13 6 11 22-2 22-8 0-10-8-5-12',
- pistola:'t:M4 14h34v8H22l-2 4h-8z|s:M10 22h10l-4 18H8z|a:M36 12h6v10h-6z|l:M20 26c0 4 4 4 6 0',
- ballesta:'s:M22 8h4v36h-4z|L:M6 20c10-12 26-12 36 0|l:M6 20h36|a:M24 2l5 9H19z',
- candelabro:'l:M8 20c0 6 6 8 16 8s16-2 16-8|a:M22 20h4v20h-4zM14 40h20v4H14z|t:M6 11h4v9H6zM22 8h4v12h-4zM38 11h4v9h-4z|a:M8 3c2 2 2 5 0 7-2-2-2-5 0-7zM24 0c2 2 2 5 0 7-2-2-2-5 0-7zM40 3c2 2 2 5 0 7-2-2-2-5 0-7z',
- farol:'l:M18 9a6 6 0 0 1 12 0|s:M14 10h20v4H14z|t:M15 14h18l3 22H12z|a:M24 18c4 5 5 9 0 14-5-5-4-9 0-14z|s:M10 36h28v6H10z',
- foco:'s:M8 12h20l8 6v12l-8 6H8z|a:M36 18l10-5v22l-10-5z|t:M8 12h9v24H8z|l:M18 36v8M10 44h16',
- antorcha:'s:M20 24h8l-2 22h-4z|a:M24 2c9 8 11 16 4 22h-8c-7-6-3-11-1-15 2 3 3 4 5 4 2-4 2-7 0-11z|t:M24 14c3 4 3 7 1 10h-3c-2-3-1-6 2-10z',
- mazo:'s:M20 22l4-2 18 22-4 3z|t:M8 8h22v14H8z|s:M19 8h11v14H19z|a:M5 6h5v18H5zM28 6h5v18h-5z',
- peso:'l:o24,8,5|t:M14 14h20l6 30H8z|s:M24 14h10l6 30H24z|a:M18 26h12v6H18z',
- telescopio:'l:M22 28l-8 18M22 28l8 18M22 28v16|t:M4 30l26-16 4 7L8 37z|s:M30 14l8-5 5 9-9 5z|a:M2 31l4-3 4 7-4 3z',
- lupa:'s:M29 31l4-4 13 13-4 4z|t:o20,20,14|g:o20,20,10|a:M13 19a7 7 0 0 1 7-7v3a4 4 0 0 0-4 4z',
- marco:'a:M6 6h36v36H6z|g:M12 12h24v24H12z|s:M12 36l8-10 6 6 4-4 6 8z|t:o30,18,3',
- claqueta:'t:M6 18h36v24H6z|s:M4 8l36-6 1 7-36 6z|g:M6 18h36v5H6z|a:M10 28h20v3H10zM10 34h14v3H10z',
- reloxo:'a:M8 40h32v5H8z|t:M12 16c0-8 6-12 12-12s12 4 12 12v24H12z|g:o24,20,9|l:M24 20v-6M24 20l4 3',
- anfora:'l:M17 14c-8 0-8 10-3 12M31 14c8 0 8 10 3 12|t:M18 4h12v4l-2 4c8 4 10 12 6 22l-6 10h-8l-6-10c-4-10-2-18 6-22l-2-4z|s:M24 4h6v4l-2 4c8 4 10 12 6 22l-6 10h-4z|a:M14 22h20v3H14z',
- atril:'l:M12 45l12-5 12 5|s:M22 27h4v14h-4z|t:M8 6h32l-2 18H10z|s:M24 6h16l-2 18H24z|a:M8 24h32v3H8z',
- ventilador:'l:o24,20,17|t:M24 16c-6-10 6-12 4 0zM28 20c10-6 12 6 0 4zM24 24c6 10-6 12-4 0zM20 20c-10 6-12-6 0-4z|a:o24,20,4|s:M22 37h4v6h-4zM14 43h20v3H14z',
- almofada:'a:M3 9l8 5-5 3zM45 9l-8 5 5 3zM3 39l8-5-5-3zM45 39l-8-5 5-3z|t:M8 12c10 3 22 3 32 0 3 8 3 16 0 24-10-3-22-3-32 0-3-8-3-16 0-24z|s:M24 14c6 0 11-1 16-2 3 8 3 16 0 24-5-1-10-2-16-2z|g:o24,24,2',
- bengala:'l:M24 12V3M17 13l-5-6M31 13l5-6M14 18H7M34 18h7|s:M21 18h6v26h-6z|a:M21 18h6v5h-6z',
- tripode:'L:M24 12 10 44M24 12l14 32M24 12v30|t:M17 3h14v9H17z|a:M31 5h5v5h-5z',
- testigo:'t:M16 4h16v40H16z|s:M24 4h8v40h-8z|a:M16 14h16v3H16zM16 28h16v3H16z',
- lata:'s:M10 12h20l8 6v26H10z|t:M10 12h9v32h-9z|a:M22 5h10v7H22zM21 26h13v5H21z',
- xoia:'l:M8 5c0 24 32 24 32 0|a:M24 22l7 9-7 13-7-13z|t:M24 22l7 9H17z|t:o10,14,2.500|t:o38,14,2.500|t:o15,20,2.500|t:o33,20,2.500',
- coroa:'a:M6 16l8 8 10-14 10 14 8-8-4 22H10z|s:M24 10l10 14 8-8-4 22H24z|t:M10 34h28v5H10z|t:o6,14,3|t:o24,8,3|t:o42,14,3',
- ovo:'t:M24 4c9 0 14 14 14 24 0 9-6 16-14 16s-14-7-14-16C10 18 15 4 24 4z|s:M24 4c9 0 14 14 14 24 0 9-6 16-14 16z|a:M10 24h28v4H10z',
- papel:'t:M10 4h20l8 8v32H10z|s:M30 4l8 8h-8zM15 18h18v2H15zM15 24h18v2H15zM15 30h9v2h-9z|a:o31,36,5',
- folla:'t:M9 4h30v40H9z|s:M21 13h13v2H21zM21 22h13v2H21zM21 31h13v2H21z|a:M13 12l2 2 3-4 1 1-4 6-3-4zM13 21l2 2 3-4 1 1-4 6-3-4zM13 30h5v5h-5z',
- cheque:'t:M3 13h42v22H3z|s:M7 17h12v2H7zM7 22h8v2H7zM29 29h12v2H29z|a:o33,21,5',
- sobre:'t:M4 11h40v27H4z|s:M4 11h40L24 27z|a:o24,29,5',
- peto:'l:o24,7,4|a:o24,29,16|t:o24,29,12|g:M23 20h2v10h-2zM24 28h7v2h-7z',
- moeda:'a:o24,24,19|s:M24 5a19 19 0 0 1 0 38z|t:o24,24,12|a:M24 15l3 6h6l-5 4 2 7-6-4-6 4 2-7-5-4h6z',
- anel:'L:o24,31,12|a:M24 5l8 8-8 8-8-8z|t:M24 5l8 8H16z',
- violin:'t:M24 14c-8 0-10 8-6 12-6 4-6 16 6 18 12-2 12-14 6-18 4-4 2-12-6-12z|s:M24 14c8 0 10 8 6 12 6 4 6 16-6 18z|a:M22 2h4v24h-4z|g:M19 34h10v2H19z',
- saca:'t:M17 3l7 4 7-4-2 8H19z|t:M16 14h16c8 8 12 18 8 26-2 4-6 5-16 5s-14-1-16-5c-4-8 0-18 8-26z|s:M24 14h8c8 8 12 18 8 26-2 4-6 5-16 5z|a:M15 10h18v5H15z',
- mascara:'l:M8 30 4 45|a:M37 13l7-10 1 14z|t:M4 14c12-6 28-6 40 0 0 12-6 18-12 18-4 0-6-4-8-4s-4 4-8 4C10 32 4 26 4 14z|g:M10 18c4-3 8-2 10 2-4 3-8 2-10-2zM38 18c-4-3-8-2-10 2 4 3 8 2 10-2z',
- abano:'a:M24 42 4 20a28 28 0 0 1 40 0z|s:M24 42V12a28 28 0 0 1 20 8z|t:M23 12h2v30h-2zM11 15l2-1 12 28-2 1zM35 14l2 1-12 28-2-1z|t:o24,42,3',
- tea:'a:M10 8h28l6 34c-4 3-8 3-11 0-3 3-7 3-9 0-3 3-7 3-10 0-3 3-6 3-10 0z|s:M24 8h14l6 34c-4 3-8 3-11 0-3 3-6 3-9 0z|t:M10 5h28v6H10z',
- lingote:'a:M12 16h24l8 22H4z|s:M24 16h12l8 22H24z|t:M12 16h24l-3-5H15z',
- diamante:'t:M12 8h24l8 12H4z|s:M24 8h12l8 12H24z|a:M4 20h40L24 44z|t:M16 20h16l-8 24z',
- libro:'a:M8 6h28a4 4 0 0 1 4 4v32H12a4 4 0 0 1-4-4z|s:M12 38h28v6H12z|t:M16 12h18v8H16z',
- cofre:'a:M6 20c0-8 6-12 18-12s18 4 18 12z|s:M6 20h36v22H6z|t:M4 20h40v4H4zM20 22h8v10h-8z|g:o24,27,2',
- caixa:'l:M40 31h5v-6|a:M9 8h34l-3 14H6z|s:M6 22h36v20H6z|t:M6 22h36v4H6z',
- pedra:'s:M10 16l10-10 14 4 8 14-6 14-18 4-10-12z|t:M20 6l14 4-8 10-12-4z|a:o22,28,3|a:o32,32,2',
- disco:'t:o24,24,19|g:o24,24,5|s:o14,20,4|s:o34,20,4|s:o24,36,4',
- valvula:'s:M22 14h4v16h-4z|t:M4 30h40v12H4z|a:M10 10h28v5H10zM2 28h6v16H2zM40 28h6v16h-6z',
- telefono:'a:M28 2h4v12h-4z|s:M15 12h19v33H15z|t:M18 16h13v8H18z|t:o21,30,1.500|t:o24.500,30,1.500|t:o28,30,1.500|t:o21,35,1.500|t:o24.500,35,1.500|t:o28,35,1.500',
- perruca:'a:M24 4c12 0 18 8 18 20 0 8-2 14-6 20-2-6-2-10-2-16-6 0-14-2-18-8-2 4-4 6-4 10 0 6 0 10-2 14C6 38 4 32 6 24 6 12 12 4 24 4z|s:M24 4c12 0 18 8 18 20 0 8-2 14-6 20-2-6-2-10-2-16-4 0-8-1-10-3z',
- lanza:'s:M22 16h4v30h-4z|t:M24 1l7 15H17z|a:M19 16h10v4H19z',
- menciña:'a:M17 5h14v9H17z|t:M11 14h26v30H11z|a:M22 20h4v6h6v4h-6v6h-4v-6h-6v-4h6z',
- mistos:'s:M5 24h30v18H5z|t:M5 24h30v5H5z|t:M31 8l3 2-10 16-3-2z|a:o33.500,7,4',
- rede:'s:M30 31l3-3 13 13-3 3z|l:o20,20,15|l:M7 13l26 14M7 27l26-14M20 5v30M11 8l18 24M29 8 11 32',
  calma:'a:M28 4a20 20 0 1 0 16 28A17 17 0 0 1 28 4z|t:o38,10,1.500|t:o42,20,1.500|t:o34,18,1',
  xeada:'L:M24 4v40M6.700 14l34.600 20M6.700 34l34.600-20|l:M24 4l-5 5M24 4l5 5M24 44l-5-5M24 44l5-5M6.700 14l7 1M6.700 14l2 7M41.300 34l-7-1M41.300 34l-2-7M6.700 34l2-7M6.700 34l7-1M41.300 14l-7 1M41.300 14l-2 7',
  treboada:'s:M12 26a8 8 0 0 1 2-16 11 11 0 0 1 21 2 7 7 0 0 1 1 14z|a:M24 20l-8 13h7l-3 13 12-17h-7l4-9z',
@@ -116,11 +50,8 @@ const DBX={
  febre:'t:M20 7a4 4 0 0 1 8 0v20a9.500 9.500 0 1 1-8 0z|a:o24,36,6|a:M22 16h4v18h-4z',
  choiva:'s:M12 24a8 8 0 0 1 2-16 11 11 0 0 1 21 2 7 7 0 0 1 1 14z|l:M16 30l-3 8M24 30l-3 8M32 30l-3 8M20 39l-2 6M28 39l-2 6',
  obx:'t:M8 16l16-8 16 8v18l-16 8-16-8z|s:M24 24l16-8v18l-16 8z|a:M8 16l16 8 16-8-16-8z'};
-const ARMD={vontade:['daga','busto','corda','botella','atizador','pistola','telescopio','candelabro'],telon:['peso','agulla','daga','corda','foco','frasco','atril','cable'],via:['pa','atizador','agulla','botella','frasco','corda','farol','chave'],latitude:['piolet','bengala','testigo','frasco','cable','chave','lata','lanza'],unha:['mazo','sable','frasco','marco','anfora','cable','lupa','reloxo'],directo:['copa','cable','tripode','frasco','peso','taza','claqueta','ventilador'],travesia:['gancho','botella','corda','coctel','pistola','chave','tea','pa'],voda:['daga','mazo','corda','copa','ballesta','antorcha','almofada','taza']};
-const BOTD={vontade:['xoia','ovo','papel','peto','coroa','moeda','folla','violin'],telon:['papel','coroa','agulla','saca','mascara','abano','sobre','tea'],via:['lingote','saca','diamante','libro','marco','folla','frasco','cofre'],latitude:['pedra','disco','pedra','caixa','valvula','libro','frasco','telefono'],unha:['marco','anel','papel','mascara','anfora','libro','lupa','caixa'],directo:['cheque','sobre','disco','copa','libro','perruca','folla','papel'],travesia:['xoia','libro','peto','tea','papel','lingote','caixa','busto'],voda:['coroa','moeda','cofre','tea','caixa','sobre','libro','busto']};
-const OBXD=['lanza','tea','menciña','mistos','rede'],CARTAD=['calma','xeada','treboada','fera','febre','choiva'];
+const CARTAD=['calma','xeada','treboada','fera','febre','choiva'];
 function dbx(k,tam){const d=DBX[k]||DBX.obx;return`<svg class="dbx" viewBox="0 0 48 48" width="${tam||40}" height="${tam||40}" aria-hidden="true">${d.split('|').map(z=>{const c=z[0],f=z.slice(2);if(f[0]==='o'){const[x,y,r]=f.slice(1).split(',');return`<circle class="d${c}" cx="${x}" cy="${y}" r="${r}"/>`}return`<path class="d${c}" d="${f}"/>`}).join('')}</svg>`}
-const dbxArma=(hid,a,rb,tam)=>dbx(a&&a.i!=null?(rb?BOTD:ARMD)[hid]?.[a.i]:'obx',tam);
 
 // Mobles e pasos dos planos de «Foi o mordomo». Cada moble vai nunha caixa 20×8 pousada no chan (m medio, a acento, t claro, g escuro, l liña).
 const MOB={
@@ -190,8 +121,16 @@ function planoExtra(hid,P,c,act){const X=PLX[hid]||{},ts=P.s.map((_,i)=>i),fl=X.
     pos+=`<rect x="${xm-2.2}" y="${ya}" width="4.400" height="${hd}" fill="${c.g}"/><path d="M${xm-2.2} ${ya+hd/2}v3.200A3.200 3.200 0 0 0 ${xm+1} ${ya+hd/2}" fill="none" stroke="${c.a}" stroke-width=".35"/>`}}}));
  (X.st||[]).forEach(([u,l,x])=>{if(!on(u)||!on(l))return;const U=bb(u),W=bb(l);if(!U||!W)return;const yu=U[1]+U[3],yl=W[1]+W[3]-fl,n=Math.max(5,Math.round((yl-yu)/2.6)),dy=(yl-yu)/n;let d=`M${(x+n*.6).toFixed(2)} ${yl}`;for(let i=0;i<n;i++)d+=`v${(-dy).toFixed(2)}h-.600`;
   pos+=`<rect x="${x-.3}" y="${yu-1.5}" width="2.400" height="1.900" fill="${c.g}"/><path d="${d}V${yl}Z" fill="${c.s}" opacity=".55"/><path d="${d}" fill="none" stroke="${c.a}" stroke-width=".55" stroke-linejoin="round"/>`});
- const sala=(t,num)=>{const B=bb(t),k=X.mob&&X.mob[t];if(!B)return'';const[x,y,w,h]=B,rc=rcq(t);let g='';
+ const sala=(t,hl)=>{const B=bb(t),k=X.mob&&X.mob[t];if(!B)return'';const[x,y,w,h]=B,rc=rcq(t);let g='';
   if(rc)g+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c.s}" opacity=".16"/><rect x="${x+w/2}" y="${y}" width="${w/2}" height="${h}" fill="#000" opacity=".2"/>`+(fl?`<rect x="${x}" y="${y+h-fl}" width="${w}" height="${fl}" fill="${c.a}" opacity=".45"/>`:`<rect x="${x+1}" y="${y+1}" width="${w-2}" height="${h-2}" fill="none" stroke="${c.s}" stroke-width=".25" opacity=".6"/>`);
-  if(k){const s=Math.min((w-3)/20,(h-(num?8.5:9.5)-fl)/8,1.2);if(s>=.4)g+=mob(k,x+w/2-10*s,y+h-fl-(X.top?1:0)-8*s,s,c)}
+  if(k){const s=Math.min((w-3)/20,(h-hl-.6-fl)/8,1.2);if(s>=.3)g+=mob(k,x+w/2-10*s,y+h-fl-(X.top?1:0)-8*s,s,c)}
   return g};
  return{pre,pos,sala,bb:t=>rcq(t)&&bb(t)}}
+
+// Rótulo dunha sala: busca o corte en liñas que permite a letra máis grande e ponlle placa escura detrás, sempre por riba dos mobles e das escaleiras.
+const LARG=s=>[...s].reduce((a,c)=>a+('iíljtfr.I '.includes(c)?.29:'mwMW'.includes(c)?.8:c===c.toUpperCase()?.63:.53),0);
+function rotulo(txt,z,B,pe){const w=(B?B[2]:z.l[2]+1.5)-1.2,hm=B?B[3]:z.r?14:z.o?9:14,pal=txt.split(' ');if(pe)pal[pal.length-1]+=' ✕';let me=null;
+ for(let m=0;m<1<<(pal.length-1);m++){const li=[pal[0]];for(let i=1;i<pal.length;i++)if(m>>(i-1)&1)li.push(pal[i]);else li[li.length-1]+=' '+pal[i];
+  if(li.length>3)continue;const an=Math.max(...li.map(LARG)),fs=Math.min(4.3,w/an,(hm-1.5)/(li.length*1.06)),v=fs-(li.length-1)*.12;if(!me||v>me.v)me={v,li,fs,an}}
+ const fs=Math.max(3,me.fs),n=me.li.length,al=n*fs*1.06+.7,lw=me.an*fs+1.6,x=z.l[0],y=B?B[1]+.5:z.o?z.l[1]-al/2:z.l[1]-al/2;
+ return{alto:B?al+.5:al,svg:c=>`<g${z.r?` transform="rotate(${z.r} ${x} ${z.l[1]})"`:''}><rect x="${(x-lw/2).toFixed(2)}" y="${y.toFixed(2)}" width="${lw.toFixed(2)}" height="${al.toFixed(2)}" rx=".7" fill="${z.o?c.f:c.g}" opacity=".86"/>${me.li.map((s,k)=>`<text x="${x}" y="${(y+.2+fs*.86+k*fs*1.06).toFixed(2)}" text-anchor="middle" font-size="${fs.toFixed(2)}" font-weight="600" fill="${c.t}">${esc(s)}</text>`).join('')}</g>`}}
