@@ -42,6 +42,14 @@ function unir(st,nome,bot){
 }
 const NOMES=['Uxía','Brais','Noa','Antón','Sabela','Iago','Antía','Xoel','Carme','Martiño','Lúa','Roi','Icía','Breixo','Alba','Nuno','Marta','Teo','Sira','Leo'];
 
+// equilibrio: canto axudan as probas segundo canta xente xoga (1 = o de sempre); sae de simulacións, ver equilibrio.cjs
+// columnas: 4, 6, 8, 10, 14 e 20 persoas
+const EQ={
+ mor:{cs:[-0.56,-0.2,-0.13,0.82,1.23,1.48],cc:[-0.69,-0.4,-0.26,0.57,0.82,1.07],rs:[0.42,0.55,0.53,0.55,0.6,1.03],rc:[-0.78,0.55,0.55,0.55,0.57,0.94]},
+ inf:{sangue:[0.72,1.32,1.9,2.12,3.1,4.32],gromo:[0.76,1.35,1.9,2.19,3.02,4.15],peste:[0.79,1.37,1.88,2.25,2.95,4.26],intruso:[0.8,1.35,1.92,2.25,3.02,4.26],lua:[0.3,1.06,1.54,1.89,3.02,3.78],tumba:[1.44,1.6,2.18,2.48,3.24,4.53],abismo:[0.72,1.34,1.82,2.17,3.13,4.26],cera:[0.3,1.35,1.82,2.19,3.06,4.26]},
+ sab:{nave:[0.86,0.81,0.71,0.74,0.71,0.72],galeon:[0.85,0.81,0.71,0.75,0.71,0.72],caldeiras:[0.85,0.82,0.71,0.74,0.71,0.72],xerador:[0.86,0.81,0.71,0.74,0.71,0.72],dirixible:[0.99,0.93,0.84,0.87,0.85,0.85],presa:[0.69,0.67,0.6,0.65,0.64,0.67],circo:[0.86,0.82,0.71,0.74,0.71,0.72],asedio:[0.9,0.84,0.76,0.78,0.75,0.75]},
+ sup:{illa:[0.64,0.58,0.21,0.35,0.28,0.08],inverno:[0.73,0.7,0.32,0.42,0.34,0.21],riada:[0.85,0.71,0.32,0.4,0.27,0.18],deserto:[0.76,0.66,0.32,0.35,0.35,0.16],balsa:[0.35,0.37,0.03,0.15,0.11,0.01],selva:[0.73,0.39,0.18,0.2,0.16,0.15],planeta:[0.7,0.58,0.28,0.34,0.32,0.21],apagon:[0.54,0.49,0.15,0.15,0.09,0.01]}},NQ=[4,6,8,10,14,20];
+const eqm=(st)=>{const l=EQ.mor?.[(st.delito==='roubo'?'r':'c')+(st.modo==='salon'?'s':'c')],n=st.xog.length;if(!l||st.tipo!=='inf')return 1;for(let i=1;i<6;i++)if(n<=NQ[i]){const a=NQ[i-1],b=NQ[i];return l[i-1]+(l[i]-l[i-1])*Math.max(0,n-a)/(b-a)}return l[5]};
 function iniciar(st,now,intro){
   const n=st.xog.length,simple=st.nivel==='simple';if(n<4)return'poucos';
   if(st.modo==='salon'||st.salas.length<5)delete st.tarx;
@@ -68,6 +76,8 @@ function iniciar(st,now,intro){
     if(x.obx==='con')x.obxx=pick(st.xog.filter(y=>y!==x)).id;
     x.tramp=x.rol==='asasino'?(n>=8?3:2):x.rol==='complice'?1:0;x.moedas=3;x.vant=x.rol==='asasino'?(x.bot||simple?{s:rnd(st.salas.length)}:null):undefined;x.listo=!!x.bot;x.pistas=[];x.vis=0;x.lidas=[];x.tx=0;x.ult=null;x.queima=st.tarx&&mal(x)?(x.rol==='asasino'?Math.ceil(n/4):1):0;
   });
+  // con pouca xente é doado descartar: quen foi ten entón algunha proba falsa máis, e as probas falan menos da xente
+  {const m=st.xog.find(x=>x.rol==='asasino'),e=(.2-eqm(st))*2;if(m&&e>0)m.tramp+=Math.floor(e+Math.random())}
   st.sol={q,s:rnd(st.salas.length),a:rnd(st.armas.length)};
   // a testemuña: unha persoa inocente sabe quen foi; se quen foi a sinala ao final, gaña aínda que o pillasen
   delete st.tes;delete st.caza;if(st.contes&&st.tipo==='inf'&&n>=7)st.tes=pick(st.xog.filter(x=>!mal(x))).id;
@@ -100,7 +110,7 @@ const valida=(st,d)=>{if(!d||!['q','s','a'].includes(d.c))return null;const T=ta
 function inventada(st){const c=pick(['q','q','s','a']),T=tabla(st,c),i=rnd(CLAVE[T].length),k=CLAVE[T][i],t=verdade(st,c),vs=[...new Set(grupo(st,c).map(z=>z.t[k]))].filter(v=>v!==t[k]);return vs.length?{c,k,v:pick(vs),n:0}:inventada(st)}
 function darPista(st,x,o,now){
   const ten=x.pistas.flatMap(p=>p.e),novo=l=>l.filter(e=>!ten.some(z=>igual(z,e)));
-  const saca=g=>{for(const c of mix(['q','s','a'])){const l=novo(posibles(st,c,g));if(l.length)return pick(l)}return pick(posibles(st,pick(['q','s','a']),g))};
+  const menosq=Math.random()<.2-eqm(st),saca=g=>{for(const c of menosq?[...mix(['s','a']),'q']:mix(['q','s','a'])){const l=novo(posibles(st,c,g));if(l.length)return pick(l)}return pick(posibles(st,pick(['q','s','a']),g))};
   const e=o.falsa?[o.falsa.e||inventada(st)]:[saca(Math.min(2,o.k))];if(o.k>2){ten.push(e[0]);e.push(saca(2))}
   const p={id:st.cod+(st.nid=(st.nid||0)+1),r:st.rolda,s:o.s??null,f:!!o.f,t:rnd(2),e,via:o.via||'busca'};
   if(o.falsa){p.falsa=true;p.por=o.falsa.por}
@@ -114,7 +124,7 @@ function rematarVisita(st,v,now){
   v.con=[...new Set(st.visitas.filter(w=>w!==v&&w.r===v.r&&w.s===v.s&&w.x!==v.x&&w.t0<v.t1&&w.t1>v.t0).map(w=>w.x))];
   const f=!v.con.length||x.pantasma,i=mal(x)?-1:st.trampas.findIndex(t=>t.s===v.s&&t.r===st.rolda);
   let falsa=null;if(i>=0)falsa=st.trampas.splice(i,1)[0];
-  v.p=darPista(st,x,{k:st.tarx?1:f&&Math.random()<(st.modo==='salon'?.8:.6)?2:1,s:v.s,f,falsa},now).id;
+  v.p=darPista(st,x,{k:Math.random()<(st.tarx?0:f?(st.modo==='salon'?.8:.6):0)+(eqm(st)-1)?2:1,s:v.s,f,falsa},now).id;
 }
 function fase(st,f,now){
   st.fase=f;st.t0=now;
@@ -338,6 +348,6 @@ function vista(st,t,now){
       agora:v?{s:v.s,t0:v.t0,t1:v.t1,con:[...new Set(st.visitas.filter(w=>w!==v&&w.r===v.r&&w.s===v.s&&w.t1>v.t0).map(w=>w.x))]}:null};
     if(mal(x)){o.eu.sol=st.sol;o.eu.equipo=st.xog.filter(y=>mal(y)&&y!==x).map(y=>({id:y.id,rol:y.rol}));o.eu.postas=st.trampas.filter(z=>X(st,z.por)&&mal(X(st,z.por))).map(z=>z.s)}
   }return o}
-return{KIT,CLAVE,NV,encaixa,novo,unir,iniciar,accion,tick,vista,cod,REGRA,mal};
+return{EQ,KIT,CLAVE,NV,encaixa,novo,unir,iniciar,accion,tick,vista,cod,REGRA,mal};
 })();
 if(typeof module!=='undefined')module.exports=MOTOR;

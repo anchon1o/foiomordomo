@@ -66,3 +66,10 @@ Non hai que compilar nada. Se se cambia `motor.js`, hai que executar `sh copiar-
 - `MAPA` e `planoSup`: o mapa dos oito lugares, coas catro zonas do día. No móbil tócase a zona; na tele vese quen foi a cada sitio.
 - Obxectos 10 a 17: un propio de cada lugar (espello, corno, barca, mapa, vela, machete, raíz, radio), ademais dos 10 comúns.
 - Plano do barco con cubertas máis altas e caixa de escaleira ata o observatorio da casona.
+
+## Xogar sen xente, equilibrio, introducións e planos sen contornos
+- **Un só aparato:** «Probar só» pregunta cantas persoas levas; `mesa.js` pon a fila de caras (`asentos`) e `salaProba` cambia de persoa. Con máis dunha, o reloxo agarda.
+- **Varios aparatos (en liña):** `?mesa=COD&n=4` abre de 2 a 6 móbiles nunha pantalla; cada un é a mesma app con `?as=N` e garda o seu á parte. `?t=COD` é a pantalla común.
+- **Equilibrio:** a táboa `EQ` de `motor.js` ten un número por lugar e cantidade de persoas; sae de `node equilibrio.cjs inf|sab|sup|mor`. A duración compénsase en `outros.js`. Unha vez por partida, se un bando vai moi afundido, chega unha axuda (`st.axuda`).
+- **Introducións:** `escenas.js`. Cada lugar: portada e dúas escenas en SVG animado con CSS, sen contornos e con xente sen cara. Todo vai co reloxo da partida (`--el`). Os catro xogos teñen fase `intro`.
+- **Estilo:** nada de trazos de contorno en planos, mapas nin escenas: manchas planas, metade en luz e metade en sombra.

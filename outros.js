@@ -8,7 +8,11 @@ const tok=()=>Array.from({length:22},()=>'abcdefghijkmnpqrstuvwxyz23456789'[rnd(
 const X=(st,id)=>st.xog.find(x=>x.id===id),eu=(st,t)=>t?st.xog.find(x=>x.tok===t):null;
 const NOMES=['Uxía','Brais','Noa','Antón','Sabela','Iago','Antía','Xoel','Carme','Martiño','Lúa','Roi','Icía','Breixo','Alba','Nuno','Marta','Teo','Sira','Leo'];
 const TEMAS={inf:['sangue','gromo','peste','intruso','lua','tumba','abismo','cera'],sab:['nave','galeon','caldeiras','xerador','dirixible','presa','circo','asedio'],sup:['illa','inverno','riada','deserto','balsa','selva','planeta','apagon']};
-const DUR={papeis:30,noite:50,amencer:18,debate:150,voto:45,xuizo:14,quenda:50,parte:20,dia:50,achados:35,reparto:50,escuro:20};
+// equilibrio: un número por lugar e cantidade de persoas, sacado de simulacións para que gañe cada bando arredor da metade das veces (ver equilibrio.cjs)
+const EQ=M.EQ=M.EQ||{},NS=[4,6,8,10,14,20];
+const eq=(g,tema,n,def)=>{const l=EQ[g]?.[tema];if(!l)return def;for(let i=1;i<6;i++)if(n<=NS[i]){const a=NS[i-1],b=NS[i];return l[i-1]+(l[i]-l[i-1])*Math.max(0,n-a)/(b-a)}return l[5]};
+const azar=v=>Math.floor(v+Math.random()); // 1,3 é 1 case sempre e 2 ás veces
+const DUR={intro:30,papeis:30,noite:50,amencer:18,debate:150,voto:45,xuizo:14,quenda:50,parte:20,dia:50,achados:35,reparto:50,escuro:20};
 const act=x=>!x.fora&&!x.ko&&!x.morto;
 
 function novo(o,now){const g=o.xogo;
@@ -32,13 +36,16 @@ function xulga(st){const vs=st.xog.filter(x=>act(x)&&x.voto!=null),c={};let non=
 const G={};
 // ---------- INFECCIÓN: quen está contaxiado? De noite cada quen visita a alguén; de día fálase e apártase a unha persoa.
 const chea=st=>st.tema==='lua'&&st.rolda%3===0;
-const tope=st=>{const n=st.xog.length;const t=n<7?1:n<10?2:n<15?3:4;return chea(st)?Math.max(1,t>>1):t+(st.brando?1:0)}; // contaxios por noite, como moito
+const tope=st=>st.top??1;
+const topeBase=n=>n<9?1:n<12?2:n<17?3:5; // canto máis xente, máis contaxios caben nunha noite // contaxios por noite, como moito
 // regras propias: lúa (cada 3ª noite as testemuñas non salvan), tumba (amuleto), abismo (sónar), cera (se ninguén vai fóra, un contaxio máis)
 const podeM=(st,x)=>!!x.inf;
 const contaInf=(st,final)=>{const a=st.xog.filter(act),i=a.filter(x=>x.inf).length;return i===0?'sans':i===a.length?'inf':final?(i>=a.length-i?'inf':'sans'):null};
 G.inf={
-  inicia(st){const n=st.xog.length,k=n<7?1:n<13?2:3;mix(st.xog).forEach((x,i)=>{x.inf=i<k;x.orixe=i<k;x.kit=1;x.sabe=[]});st.hist=[];st.xz=null;st.amu=null;st.sonar=null;st.brando=false},
-  entra(st,f){if(f==='noite'){st.rolda++;st.brando=st.tema==='cera'&&!!st.xz&&!st.xz.x;st.amu=st.tema==='tumba'?pick(st.xog.filter(x=>act(x)&&x.id!==st.amu)).id:null;st.sonar=null;for(const x of st.xog){x.vis=null;x.usa=false;x.mord=false;x.voto=null;x.vin=[];x.viu=null}}},
+  inicia(st){const n=st.xog.length,q=eq('inf',st.tema,n,n<7?1:n<13?2:3)*(1+(5-st.roldas)*(n<7?.12:.17)), // menos noites, máis contaxio de saída
+    k=Math.max(1,Math.min(Math.floor(n*.4),azar(q)));st.forza=Math.min(1,q);mix(st.xog).forEach((x,i)=>{x.inf=i<k;x.orixe=i<k;x.kit=1;x.sabe=[]});st.hist=[];st.xz=null;st.amu=null;st.sonar=null;st.brando=false;st.axuda=null;st.top=1},
+  entra(st,f){if(f==='noite'){st.rolda++;st.brando=st.tema==='cera'&&!!st.xz&&!st.xz.x;st.amu=st.tema==='tumba'?pick(st.xog.filter(x=>act(x)&&x.id!==st.amu)).id:null;st.sonar=null;for(const x of st.xog){x.vis=null;x.usa=false;x.mord=false;x.voto=null;x.vin=[];x.viu=null}
+      const n=st.xog.length,t=azar(topeBase(n)*(st.forza??1));st.top=Math.max(st.rolda===1?1:0,chea(st)?Math.max(1,t>>1):t+(st.brando?1:0))}},
   toca:(st,x)=>st.fase==='voto'?act(x):true,
   acc(st,x,a,d){
     if(a==='visitar'&&st.fase==='noite'){const y=X(st,d.x);if(!y||y===x||!act(y))return'non';x.vis=y.id;
@@ -55,7 +62,9 @@ G.inf={
       for(const x of st.xog)if(x.fora&&x.vis)x.viu={x:x.vis,a:X(st,x.vis).vis};
       if(st.tema==='abismo'){const s=a.filter(x=>x.vis);if(s.length){const x=pick(s);st.sonar={x:x.id,a:x.vis}}}
       for(const y of novos){y.inf=true;y.cando=st.rolda}
-      st.hist.push({r:st.rolda,n:novos.size});const g=contaInf(st);return g?remata(st,g,now):fase(st,'amencer',now)}
+      st.hist.push({r:st.rolda,n:novos.size});
+      // se o contaxio vai moi por diante, unha vez por partida aparece unha caixa de probas: todos os sans teñen unha comprobación máis
+      {const v=st.xog.filter(act),q=v.filter(x=>x.inf).length/v.length;if(!st.axuda&&q>=.4&&q<1){st.axuda={r:st.rolda};for(const x of v)x.kit++}}const g=contaInf(st);return g?remata(st,g,now):fase(st,'amencer',now)}
     case'amencer':return fase(st,'debate',now);
     case'debate':return fase(st,'voto',now);
     case'voto':{st.xz=xulga(st);if(st.xz.x)st.xz.inf=!!X(st,st.xz.x).inf;return fase(st,'xuizo',now)}
@@ -79,7 +88,7 @@ const FT={dirixible:n=>1.17,presa:n=>n<10?.86:n<15?.89:.92,asedio:n=>1.03}; // a
 const contaSab=st=>{const s=st.xog.filter(x=>x.sab&&act(x)).length,t=st.xog.filter(x=>!x.sab&&act(x)).length;return s===0?'trip':s>=t?'sab':null};
 G.sab={
   inicia(st){const n=st.xog.length,k=n<7?1:n<11?2:n<16?3:4;mix(st.xog).forEach((x,i)=>{x.sab=i<k;x.sosp={}});
-    const T=Math.round((n-k)*st.roldas*FS(n)*(FT[st.tema]?.(n)||1));st.sist=Array.from({length:6},(_,i)=>({p:0,need:Math.floor(T/6)+(i<T%6?1:0)}));st.partes=[];st.xz=null;st.vento=st.garda=st.foco=null;st.fuga=null},
+    const T=Math.max(6,azar((n-k)*st.roldas*eq('sab',st.tema,n,FS(n)*(FT[st.tema]?.(n)||1))*(1+(st.roldas-5)*(st.roldas>5?.012:.035))));st.axuda=null;st.sist=Array.from({length:6},(_,i)=>({p:0,need:Math.floor(T/6)+(i<T%6?1:0)}));st.partes=[];st.xz=null;st.vento=st.garda=st.foco=null;st.fuga=null},
   entra(st,f){if(f==='quenda'){st.rolda++;st.foco=st.fuga=null;st.pillou=false;
     if(st.tema==='dirixible'){const l=st.sist.map((z,i)=>i).filter(i=>st.sist[i].p<st.sist[i].need&&i!==st.vento);st.vento=l.length?pick(l):st.sist.findIndex(z=>z.p<z.need)}
     if(st.tema==='asedio')st.garda=pick(st.xog.filter(x=>act(x)&&x.id!==st.garda)).id;for(const x of st.xog){x.onde=null;x.que=null;x.voto=null;x.con=[]}}},
@@ -103,6 +112,8 @@ G.sab={
       if(st.tema==='circo'){const l=parte.map((z,i)=>i).filter(i=>parte[i].n>0);if(l.length){const s=pick(l);st.foco={s,x:st.xog.filter(x=>act(x)&&x.onde===s).map(x=>x.id)}}}
       if(st.sist.every(z=>z.p>=z.need))return remata(st,'trip',now);
       if(st.tema==='presa'){const l=st.sist.map((z,i)=>i).filter(i=>st.sist[i].p>0&&st.sist[i].p<st.sist[i].need).sort((a,b)=>st.sist[b].p-st.sist[a].p);if(l.length){st.sist[l[0]].p--;st.fuga={s:l[0]}}}
+      // se as reparacións van moi atrasadas, unha vez por partida chega un recambio para o sistema que peor está
+      {const p=st.sist.reduce((a,z)=>a+z.p,0),t=st.sist.reduce((a,z)=>a+z.need,0);if(!st.axuda&&st.rolda>=2&&st.rolda<st.roldas&&p/t<.62*st.rolda/st.roldas){const s=st.sist.map((z,i)=>i).sort((a,b)=>(st.sist[b].need-st.sist[b].p)-(st.sist[a].need-st.sist[a].p))[0],z=st.sist[s],n=Math.min(z.need-z.p,Math.max(1,Math.round(t*.07)));z.p+=n;st.axuda={r:st.rolda,s,n}}}
       const g=contaSab(st);return g?remata(st,g,now):fase(st,'parte',now)}
     case'parte':return fase(st,'debate',now);
     case'debate':return fase(st,'voto',now);
@@ -130,11 +141,14 @@ const vivo=x=>!x.morto,gasta=(x,o)=>{const i=x.obx.indexOf(o);if(i<0)return fals
 function dano(st,x,n,causa,d){if(x.morto)return;if(x.escudo&&n>0){n--;x.escudo=false;d.gardas.push(x.id)}if(n<=0)return;x.vid-=n;d.danos.push({x:x.id,n,c:causa});
   if(x.vid<=0){x.vid=0;x.morto=st.rolda;d.mortos.push(x.id);st.pota+=x.com;x.com=0;const v=st.xog.filter(vivo);if(v.length)for(const o of x.obx)pick(v).obx.push(o);x.obx=[]}}
 G.sup={
-  inicia(st){const n=st.xog.length;st.xog.forEach(x=>{x.vid=2+rnd(4);x.v0=x.vid;x.com=0;x.obx=[];x.nexp=0;x.ndes=0;x.dadas=0});
+  inicia(st){const n=st.xog.length;st.xog.forEach(x=>{x.vid=Math.max(1,2+rnd(4)+azar((st.roldas-6)*.4)); // máis días, algo máis de vida de saída
+      x.v0=x.vid;x.com=0;x.obx=[];x.nexp=0;x.ndes=0;x.dadas=0});
     const ms=mix([0,1,2,3,4,5,6,7,0,1,2,3,4,5,7,1,2,3,4,5]);st.xog.forEach((x,i)=>{x.mis=ms[i];if(x.mis===1)x.prot=pick(st.xog.filter(y=>y!==x)).id});
-    st.pota=Math.max(1,Math.ceil(n/2)+Math.round(n*(FP[st.tema]||0)));st.banco=false;st.lena=st.k=Math.max(1,Math.round(n/4));st.cartas=Array.from({length:st.roldas},(_,i)=>i?pick([0,1,1,2,3,3,4,5,1,3]):0);st.xefe=rnd(n);st.diario=[];st.rac=null},
+    st.pota=Math.max(1,azar(n*eq('sup',st.tema,n,.5+(FP[st.tema]||0))));st.axuda=null;st.banco=false;st.lena=st.k=Math.max(1,Math.round(n/4));st.cartas=Array.from({length:st.roldas},(_,i)=>i?pick([0,1,1,2,3,3,4,5,1,3]):0);st.xefe=rnd(n);st.diario=[];st.rac=null},
   entra(st,f){
-    if(f==='dia'){st.rolda++;st.banco=st.tema==='balsa'&&Math.random()<(st.xog.length>9?.25:.35);if(ten(st,16))st.lena++;st.aug=false;st.rac=null;for(const x of st.xog){x.que=null;x.gar=null;x.achou=null;x.pub=null}
+    if(f==='dia'){st.rolda++;st.banco=st.tema==='balsa'&&Math.random()<(st.xog.length>7?.16:.3);if(ten(st,16))st.lena++;st.aug=false;st.rac=null;for(const x of st.xog){x.que=null;x.gar=null;x.achou=null;x.pub=null}
+      // se cae moita xente e non hai que comer, unha vez por partida aparece comida
+      {const v=st.xog.filter(vivo).length;if(!st.axuda&&st.rolda>=3&&v<st.xog.length*.8&&st.pota<v*.6){const c=Math.ceil(v*.6);st.pota+=c;st.axuda={r:st.rolda,n:c}}}
       const n=st.xog.length;for(let i=1;i<=n;i++){const j=(st.xefe+i)%n;if(vivo(st.xog[j])){st.xefe=j;break}}}},
   toca:(st,x)=>st.fase==='dia'?true:st.fase==='reparto'?st.xog[st.xefe]===x:true,
   acc(st,x,a,d){
@@ -197,7 +211,8 @@ G.sup={
 function accion(st,t,a,d,now){const x=eu(st,t);if(!x)return'quen';const host=st.xog[0]===x,g=G[st.xogo];d=d||{};
   if(st.pausa&&a!=='pausa')return'pausa';
   switch(a){
-  case'iniciar':{if(!host||st.fase!=='lobby')return'non';if(st.xog.length<4)return'poucos';const ps=mix([...Array(20).keys()]);st.xog.forEach((y,i)=>y.p=ps[i]);st.rolda=0;st.chat=[];g.inicia(st,now);fase(st,'papeis',now);return null}
+  case'iniciar':{if(!host||st.fase!=='lobby')return'non';if(st.xog.length<4)return'poucos';const ps=mix([...Array(20).keys()]);st.xog.forEach((y,i)=>y.p=ps[i]);st.rolda=0;st.chat=[];g.inicia(st,now);
+    if(d.intro){st.fase='intro';st.t0=now;st.fin=now+lim(d.intro,8,120)*S;for(const y of st.xog)y.feito=!!y.bot}else fase(st,'papeis',now);return null}
   case'bots':{if(!host||st.fase!=='lobby')return'non';let n=lim(d.n,0,19);while(n-->0&&st.xog.length<20){const nm=NOMES.find(m=>!st.xog.some(z=>z.nome===m));if(!nm)break;unir(st,nm,true)}return null}
   case'botar':if(!host||st.fase!=='lobby'||d.x===x.id)return'non';st.xog=st.xog.filter(y=>y.id!==d.x);return null;
   case'pausa':if(!host||st.fase==='lobby'||st.fase==='fin')return'non';if(st.pausa){const p=now-st.pausa;st.fin+=p;st.t0+=p;st.pausa=0}else st.pausa=now;return null;
@@ -211,15 +226,15 @@ function accion(st,t,a,d,now){const x=eu(st,t);if(!x)return'quen';const host=st.
   return g.acc(st,x,a,d,now)}
 function tick(st,now){if(st.pausa||st.fase==='lobby'||st.fase==='fin')return false;let c=false;const g=G[st.xogo];
   for(const x of st.xog)if(x.bot&&!x.feito&&now>=x.pb){if(g.toca(st,x))g.bot(st,x,now);x.feito=true;c=true}
-  const q=st.xog.filter(x=>g.toca(st,x));
+  const q=st.fase==='intro'?st.xog:st.xog.filter(x=>g.toca(st,x));
   if(q.length&&q.every(x=>x.feito)&&st.fin-now>2.5*S){st.fin=now+(st.fase==='debate'?1:2)*S;c=true}
-  if(st.fin<=now){g.sae(st,now);c=true}
+  if(st.fin<=now){if(st.fase==='intro')fase(st,'papeis',now);else g.sae(st,now);c=true}
   return c}
 function vista(st,t,now){const x=eu(st,t),fin=st.fase==='fin',g=G[st.xogo];
   const o={xogo:st.xogo,tema:st.tema,cod:st.cod,fase:st.fase,rolda:st.rolda,roldas:st.roldas,fin:st.fin,t0:st.t0,pausa:st.pausa,agora:now,prox:st.pausa?0:st.fin,gana:fin?st.gana:undefined,
-    xog:st.xog.map(y=>({id:y.id,nome:y.nome,bot:y.bot,p:y.p,feito:!!y.feito})),chat:(st.chat||[]).slice(-14)};
+    xog:st.xog.map(y=>({id:y.id,nome:y.nome,bot:y.bot,p:y.p,feito:!!y.feito})),chat:(st.chat||[]).slice(-14),axuda:st.axuda&&st.axuda.r===st.rolda?st.axuda:null};
   if(x)o.eu={id:x.id,host:st.xog[0]===x,p:x.p,feito:!!x.feito};
-  if(st.fase!=='lobby')g.vista(st,x,o,fin);
+  if(st.fase!=='lobby'&&st.fase!=='intro')g.vista(st,x,o,fin);
   return o}
 
 const v0={novo:M.novo,unir:M.unir,accion:M.accion,tick:M.tick,vista:M.vista};

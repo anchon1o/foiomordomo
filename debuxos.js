@@ -111,19 +111,19 @@ function mob(k,x,y,s,c){const d=MOB[k];if(!d)return'';const F={m:c.s,a:c.a,t:c.t
 function planoExtra(hid,P,c,act){const X=PLX[hid]||{},ts=P.s.map((_,i)=>i),fl=X.top?0:1.1,
   bb=t=>{const m=/^M([\d.]+) ([\d.]+)h([\d.]+)v([\d.]+)h/.exec(P.s[t].d);return m?m.slice(1).map(Number):X.b&&X.b[t]},on=t=>true,rcq=t=>/^M[\d.]+ [\d.]+h/.test(P.s[t].d);
  let pre='',pos='';const tol=X.top?2.2:1.4;
- (X.x||[]).forEach(([a,b,d,k])=>{if(!on(a)||!on(b))return;if(k==='t')pre+=`<path d="${d}" fill="none" stroke="${c.s}" stroke-width="3" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c.g}" stroke-width="1.6" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c.a}" stroke-width=".4" stroke-dasharray=".2 1.4" stroke-linecap="round"/>`;
-  else pos+=`<path d="${d}" fill="none" stroke="${c.g}" stroke-width="2.2" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c.a}" stroke-width=".55" stroke-dasharray="1.1 .7" stroke-linejoin="round"/>`});
+ (X.x||[]).forEach(([a,b,d,k])=>{if(!on(a)||!on(b))return;if(k==='t')pre+=`<path d="${d}" fill="none" stroke="${c.s}" stroke-width="3" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c.g}" stroke-width="1.6" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c.a}" stroke-width=".8" stroke-dasharray=".1 2" stroke-linecap="round"/>`;
+  else pos+=`<path d="${d}" fill="none" stroke="${c.g}" stroke-width="2.2" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c.a}" stroke-width="1" stroke-dasharray=".1 1.9" stroke-linecap="round"/>`});
  ts.forEach(a=>ts.forEach(b=>{if(a===b)return;const L=bb(a),R=bb(b);if(!L||!R)return;
   if(Math.abs(L[0]+L[2]-R[0])<=tol){const y0=Math.max(L[1],R[1]),y1=Math.min(L[1]+L[3],R[1]+R[3]);if(y1-y0>=5){const xa=L[0]+L[2]-.75,wd=R[0]-L[0]-L[2]+1.5;
-    if(X.top){const ym=(y0+y1)/2;pos+=`<rect x="${xa}" y="${ym-2.2}" width="${wd}" height="4.400" fill="${c.g}"/><path d="M${xa+wd/2} ${ym-2.2}h3.200A3.200 3.200 0 0 1 ${xa+wd/2} ${ym+1}" fill="none" stroke="${c.a}" stroke-width=".35"/>`}
-    else pos+=`<rect x="${xa}" y="${y1-fl-5.4}" width="${wd}" height="5.400" fill="${c.g}"/><rect x="${xa}" y="${y1-fl-5.4}" width="${wd}" height="5.400" fill="${c.a}" opacity=".55"/><rect x="${xa-.4}" y="${y1-fl-6}" width="${wd+.8}" height=".6" fill="${c.a}"/>`}}
+    if(X.top){const ym=(y0+y1)/2;pos+=`<rect x="${xa}" y="${ym-2.2}" width="${wd}" height="4.400" fill="${c.g}"/><rect x="${xa}" y="${ym-1.7}" width="${wd}" height="3.400" fill="${c.a}"/>`}
+    else pos+=`<rect x="${xa}" y="${y1-fl-5.4}" width="${wd}" height="5.400" fill="${c.g}"/><rect x="${xa}" y="${y1-fl-5.4}" width="${wd}" height="5.400" fill="${c.a}"/>`}}
   if(X.top&&Math.abs(L[1]+L[3]-R[1])<=tol){const x0=Math.max(L[0],R[0]),x1=Math.min(L[0]+L[2],R[0]+R[2]);if(x1-x0>=5){const ya=L[1]+L[3]-.75,hd=R[1]-L[1]-L[3]+1.5,xm=x0+Math.min(7,(x1-x0)*.22);
-    pos+=`<rect x="${xm-2.2}" y="${ya}" width="4.400" height="${hd}" fill="${c.g}"/><path d="M${xm-2.2} ${ya+hd/2}v3.200A3.200 3.200 0 0 0 ${xm+1} ${ya+hd/2}" fill="none" stroke="${c.a}" stroke-width=".35"/>`}}}));
- if(X.po)pos+=`<rect x="${X.po[0]}" y="${X.po[1]}" width="${X.po[2]}" height="${X.po[3]}" fill="${c.g}" stroke="${c.a}" stroke-width=".4"/>`;
+    pos+=`<rect x="${xm-2.2}" y="${ya}" width="4.400" height="${hd}" fill="${c.g}"/><rect x="${xm-1.7}" y="${ya}" width="3.400" height="${hd}" fill="${c.a}"/>`}}}));
+ if(X.po)pos+=`<rect x="${X.po[0]}" y="${X.po[1]}" width="${X.po[2]}" height="${X.po[3]}" fill="${c.g}"/>`;
  (X.st||[]).forEach(([u,l,x])=>{if(!on(u)||!on(l))return;const U=bb(u),W=bb(l);if(!U||!W)return;const yu=U[1]+U[3],yl=W[1]+W[3]-fl,n=Math.max(5,Math.round((yl-yu)/2.6)),dy=(yl-yu)/n;let d=`M${(x+n*.6).toFixed(2)} ${yl}`;for(let i=0;i<n;i++)d+=`v${(-dy).toFixed(2)}h-.600`;
-  pos+=`<rect x="${x-.3}" y="${yu-1.5}" width="2.400" height="1.900" fill="${c.g}"/><path d="${d}V${yl}Z" fill="${c.s}" opacity=".55"/><path d="${d}" fill="none" stroke="${c.a}" stroke-width=".55" stroke-linejoin="round"/>`});
+  pos+=`<rect x="${x-.3}" y="${yu-1.5}" width="2.400" height="1.900" fill="${c.g}"/><path d="${d}V${yl}Z" fill="${c.a}" opacity=".85"/>`});
  const sala=(t,hl)=>{const B=bb(t),k=X.mob&&X.mob[t];if(!B)return'';const[x,y,w,h]=B,rc=rcq(t);let g='';
-  if(rc)g+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c.s}" opacity=".16"/><rect x="${x+w/2}" y="${y}" width="${w/2}" height="${h}" fill="#000" opacity=".2"/>`+(fl?`<rect x="${x}" y="${y+h-fl}" width="${w}" height="${fl}" fill="${c.a}" opacity=".45"/>`:`<rect x="${x+1}" y="${y+1}" width="${w-2}" height="${h-2}" fill="none" stroke="${c.s}" stroke-width=".25" opacity=".6"/>`);
+  if(rc)g+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c.s}" opacity=".34"/><rect x="${x+w/2}" y="${y}" width="${w/2}" height="${h}" fill="#000" opacity=".2"/>`+(fl?`<rect x="${x}" y="${y+h-fl}" width="${w}" height="${fl}" fill="${c.a}" opacity=".45"/>`:'');
   if(k){const s=Math.min((w-3)/20,(h-hl-.6-fl)/8,1.2);if(s>=.3)g+=mob(k,x+w/2-10*s,y+h-fl-(X.top?1:0)-8*s,s,c)}
   return g};
  return{pre,pos,sala,bb:t=>rcq(t)&&bb(t)}}
