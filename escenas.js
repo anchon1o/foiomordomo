@@ -140,7 +140,7 @@ const DX={
  conta:c=>B(-20,-20,440,300,c.f)+[70,170,270].map((x,i)=>B(x-10,80,84,100,c.g)+(i<2?medra(Q(`M${x+8} 128L${x+26} 148L${x+58} 104L${x+66} 112L${x+27} 164L${x} 136Z`,c.a),x+32,130,.5+i*.7,.5):sube(Q(`M${x+10} 104L${x+18} 96L${x+32} 118L${x+46} 96L${x+54} 104L${x+40} 130L${x+54} 156L${x+46} 164L${x+32} 142L${x+18} 164L${x+10} 156L${x+24} 130Z`,'#e2343f'),2,.3))).join('')};
 function planos(id,l){const c=CORES[id],s=S[id]||[],v=[portada(id),...s.map(f=>svg(f(c)))];
   return l.slice(0,v.length).map((t,i)=>`<div class="plan" style="--s:${t.toFixed(2)}s;animation:${i?`entraE .7s linear calc(var(--el) + ${t.toFixed(2)}s) both var(--ps,running)`:'none'}"><div style="animation:camara ${((l[i+1]??t+12)-t+1).toFixed(1)}s linear calc(var(--el) + ${t.toFixed(2)}s) both var(--ps,running)">${v[i]}</div></div>`).join('')}
-return{planos,S,svg,paso:(k,c,t=0)=>`<svg class="portada" style="--el:0s;--s:${t}s" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${DX[k](c)}</svg>`}})();
+return{planos,S,svg,k:{an,sempre,g,at,vai,ven,abala,xira,sae,sube,latexa,medra,Q,C,E,B,fig,anda,chan,luz,fiestra,porta,rnd,neve,chuvia,sobe,estrelas,ondas,lume,leña,vela,fume,piñeiro,fronda,ollos,nube,cadros,K},paso:(k,c,t=0)=>`<svg class="portada" style="--el:0s;--s:${t}s" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${DX[k](c)}</svg>`}})();
 
 // ---- a historia, frase a frase. Únense as frases curtas e nunca se corta dentro dunhas comiñas
 function partes(x){const f=x.match(/[^.!?…]+[.!?…]+[»”"]?\.?\s*/g)||[x],o=[];let b='';for(const s of f){b+=s;const q=(b.match(/«/g)||[]).length>(b.match(/»/g)||[]).length;if(!q&&b.trim().length>=34){o.push(b.trim());b=''}}if(b.trim())(b.trim().length<34&&o.length)?o[o.length-1]+=' '+b.trim():o.push(b.trim());return o}
@@ -190,38 +190,5 @@ const barraPasos=v=>{const k=pasoN(v),P=PASOS[v.xogo];return k<0?'':`<div class=
 A.xaxuda=()=>{const v=V(),k=pasoN(v),P=PASOS[v.xogo];abre(`<h2>${T('Agora','Ahora')}: ${L(P.n[k])}</h2><ol class="pasl">${pasosL(v,k)}</ol><div class="nova"><b>${T('Como se gaña','Cómo se gana')}.</b> ${ganaTxt(v)}</div>${regPropia(v)}${pechaB()}`)};
 
 // ---- Contaxio, Sabotaxe e Supervivencia: tres capítulos, quen é quen e a pregunta
-function introPlanX(o){let t=3.4;const cap=[],l=[];for(const c of HIST[o.tema].c){cap.push(t);for(const x of partes(LL(c))){const d=Math.max(3.4,x.length*.062+1.5);l.push({t:x,ini:t,dur:d});t+=d+.2}}cap[0]=0;const cs=t;t+=elencoSeg(o);return{l,cap,cs,neg:t,total:t+7}}
-const introSeg=o=>Math.ceil(introPlanX(o.xog?o:{...o,xog:Array(U.cfg.xente||8)}).total);
-const PREG={inf:()=>[T('Quen leva algo dentro?','¿Quién lleva algo dentro?'),T('Alguén desta sala xa non é quen era.','Alguien de esta sala ya no es quien era.')],sab:()=>[T('Quen está a finxir?','¿Quién está fingiendo?'),T('Seis avarías. Alguén desta sala non quere arranxalas.','Seis averías. Alguien de esta sala no quiere arreglarlas.')],sup:()=>[T('Cantos chegaredes?','¿Cuántos llegaréis?'),T('Ou saídes xuntos, ou non sae ninguén.','O salís juntos, o no sale nadie.')]};
-function introX(v){const p=introPlanX(v),z=XT(v),el=((v.pausa||agora())-v.t0)/1000,d=s=>`animation-delay:calc(var(--el) + ${s.toFixed(2)}s)`;
-  return`<div class="intro" style="--el:${(-el).toFixed(2)}s;--T:${p.total.toFixed(1)}s${v.pausa?';--ps:paused':''}"><div class="ifondo">${ESC.planos(v.tema,p.cap)}</div>${elenco(v,p.cs,p.neg)}<div class="inegro" style="${d(p.neg)}"></div><div class="ititulo"><h1>${LL(z.n)}</h1><p>${LL(z.l)}</p></div>
-  ${p.l.map(f=>`<p class="icap" style="animation-duration:${f.dur.toFixed(2)}s;${d(f.ini)}">${esc(f.t)}</p>`).join('')}<div class="ifin" style="${d(p.neg+.4)}"><h1>${PREG[v.xogo]()[0]}</h1><p>${PREG[v.xogo]()[1]}</p></div></div>`}
 const introTela=v=>introX(v)+`<div class="pe">${v.eu?.host?`<button class="b g p" data-a="seguinte" data-v="intro">${T('Saltar a historia','Saltar la historia')}</button>`:`<p class="sutil" style="text-align:center">${T('Escoitade a historia. Despois explícase como se xoga.','Escuchad la historia. Después se explica cómo se juega.')}</p>`}</div>`;
 
-// ---- a libreta: o que pasou (apúntase só), o que pensas de cada persoa e a historia
-const kLib=v=>'lib_'+v.cod+'_'+v.np+(U.S?.deles?.().length>1?'_'+U.S.quen():'');
-const lib=v=>gl(kLib(v))||{m:{},n:{},t:''};
-function gardaLib(f){const v=V(),l=lib(v);f(l);try{for(const q of Object.keys(localStorage))if(q.startsWith(PRE+'lib_')&&!q.startsWith(PRE+'lib_'+v.cod+'_'+v.np))localStorage.removeItem(q)}catch(e){}ps(kLib(v),l)}
-const MARC=()=>['',T('Fíome','Me fío'),T('Dúbida','Dudo'),T('Sospeito','Sospecho')];
-function logX(v){const e=v.eu,n=i=>`<b>${esc(nomeX(v,i))}</b>`,o=[];const W=XT(v).w,Q=v.xogo==='sup'?QUE():0;
-  for(let r=v.rolda;r>0;r--){const p=(v.log||[]).filter(z=>z.r===r),m=(e.log||[]).filter(z=>z.r===r),l=[];
-    for(const z of m){
-      if(z.k==='n'){l.push(z.vis?`${T('Fuches ver a','Fuiste a ver a')} ${n(z.vis)}.${z.ki!=null?` ${LL(W.kit)}: ${LL(z.ki?W.sucio:W.limpo)}.`:''}`:T('Non visitaches a ninguén.','No visitaste a nadie.'));l.push(`${T('Visitáronte','Te visitaron')}: ${z.vin.length?z.vin.map(n).join(', '):T('ninguén','nadie')}.`);if(z.c)l.push(`<b>${LL(W.mordeu)}</b>`)}
-      if(z.k==='vx'&&z.x)l.push(`${T('Vixiaches a','Vigilaste a')} ${n(z.x)}: ${z.a?T('foi ver a','fue a ver a')+' '+n(z.a):T('non saíu','no salió')}.`);
-      if(z.k==='q')l.push(`${T('Estiveches en','Estuviste en')} <b>${LL(XT(v).s[z.s])}</b> ${z.con.length?T('con','con')+' '+z.con.map(n).join(', '):T('a soas','a solas')}.`);
-      if(z.k==='d'){const a=z.a||{};l.push(`${T('Fixeches','Hiciste')}: ${Q[z.que]?.[0].toLowerCase()||'–'}.${a.f?' '+T('Volviches ferido.','Volviste herido.'):''}${a.c?` +${a.c} ${T('comida','comida')}.`:''}${a.l?` +${a.l} ${T('leña','leña')}.`:''}${a.o!=null?` ${LL(OBXS[a.o][0])}.`:''}`)}}
-    for(const z of p){
-      if(z.k==='n'){l.push(`${T('Esa noite','Esa noche')}: ${z.n} ${LL(z.n===1?W.n1:W.n2)}.`);if(z.so)l.push(`${T('O sónar','El sónar')}: ${n(z.so.x)} ${T('foi ver a','fue a ver a')} ${n(z.so.a)}.`)}
-      if(z.k==='q')l.push(z.p.map((q,i)=>q.n?`${LL(XT(v).s[i])}: ${q.n} ${T('pers.','pers.')}, ${q.d>0?'+':''}${q.d}${q.s?' <b>('+T('sabotaxe','sabotaje')+')</b>':''}`:'').filter(Boolean).join(' · ')+'.');
-      if(z.k==='x')l.push(z.x?`${T('Apartastes a','Apartasteis a')} ${n(z.x)}: ${v.xogo==='inf'?LL(z.inf?W.era:W.nonera):z.sab?T('era de sabotaxe','era de sabotaje'):T('era da tripulación','era de la tripulación')}.`:T('Non apartastes a ninguén.','No apartasteis a nadie.'));
-      if(z.k==='d')l.push(Object.keys(Q).map(k=>{const a=z.l.filter(y=>y[1]===k).map(y=>esc(nomeX(v,y[0])));return a.length?`${Q[k][0]}: ${a.join(', ')}`:''}).filter(Boolean).join(' · ')+'.');
-      if(z.k==='e'){l.push(`${T('Repartiu','Repartió')} ${n(z.x)}. ${T('Comeron','Comieron')}: ${nomes(v,z.rac)}.`);l.push(`${T('Noite','Noche')}: ${LL(CARTA[z.c][0]).toLowerCase()}${z.lume?'':', '+T('sen lume','sin fuego')}.${z.mortos.length?` ${T('Morreu','Murió')}: ${nomes(v,z.mortos)}.`:''}`)}}
-    if(l.length)o.push(`<h3>${LL(XG[v.xogo].rolda)} ${r}</h3>${l.map(x=>`<p>${x}</p>`).join('')}`)}
-  return o.join('')||`<p class="sutil">${T('Aquí irase apuntando só o que vaias sabendo: visitas, votos e resultados.','Aquí se irá apuntando solo lo que vayas sabiendo: visitas, votos y resultados.')}</p>`}
-function libreta(){const v=V(),l=lib(v),t=U.libt||'log',Tt=[['log',T('O que pasou','Lo que ha pasado')],['xente',T('A xente','La gente')],['hist',T('Historia','Historia')]];let h;
-  if(t==='log')h=`<div class="libl">${logX(v)}</div>`;
-  else if(t==='xente')h=`<p class="sutil">${T('Toca a etiqueta para cambiala. Só o ves ti.','Toca la etiqueta para cambiarla. Solo lo ves tú.')}</p><div class="libx">${v.xog.filter(x=>x.id!==v.eu.id).map(x=>`<div class="${forade(v,x)?'no':''}">${mx(v,x,38)}<span><b>${esc(x.nome)}</b><input data-c="libn" data-i="${x.id}" maxlength="60" autocomplete="off" placeholder="${T('apunta algo','apunta algo')}" aria-label="${T('Nota sobre','Nota sobre')} ${esc(x.nome)}" value="${esc(l.n[x.id]||'')}"></span><button data-a="libm" data-v="${x.id}" class="mk${l.m[x.id]||0}">${MARC()[l.m[x.id]||0]||'—'}</button></div>`).join('')}</div>`;
-  else h=`${rumorX(v)}${histDe(v).c.map(c=>`<p>${L(c)}</p>`).join('')}${regPropia(v)}`;
-  abre(`<h2>${T('A miña libreta','Mi libreta')}</h2><div class="op c3">${Tt.map(([k,n])=>`<button data-a="libt" data-v="${k}" class="${k===t?'on':''}" aria-pressed="${k===t}">${n}</button>`).join('')}</div>${t==='log'?`<textarea id="libtx" data-c="libtx" rows="2" maxlength="600" placeholder="${T('As túas notas','Tus notas')}" aria-label="${T('As túas notas','Tus notas')}">${esc(l.t)}</textarea>`:''}${h}${pechaB()}`)}
-Object.assign(A,{libreta,libt(k){U.libt=k;libreta()},libm(id,b){let k;gardaLib(l=>{k=l.m[id]=((l.m[id]||0)+1)%4});b.className='mk'+k;b.textContent=MARC()[k]||'—'}});
-document.addEventListener('input',e=>{const d=e.target.dataset;if(d.c==='libn')gardaLib(l=>{l.n[d.i]=e.target.value});if(d.c==='libtx')gardaLib(l=>{l.t=e.target.value})});

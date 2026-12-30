@@ -10,6 +10,7 @@ function tele(){const v=V();if(!v)return pXogo();if(v.xogo)return teleX(v);const
   const regra=v.regra?`<div class="nova"><b>${REGRAS[h.regra][U.lang]}.</b> ${REGRAS[h.regra][2+U.lang]}</div>`:'';
   switch(v.fase){
   case'lobby':return dous(`<p class="cod">${v.cod}</p>${qrsvg(BASE+'?p='+v.cod)}<p style="text-align:center">${T('Escaneade co móbil para entrar','Escanead con el móvil para entrar')}</p>`,`<h1>${T('Quen vén esta noite?','¿Quién viene esta noche?')}</h1>${xente()}`);
+  case'medio':return`<div class="tele">${cab}${medioX(v)}</div>`;
   case'regras':return`<div class="tele">${cab}${regrasTele(v)}</div>`;
   case'intro':return`<div class="tele">${cab}${intro(v)}</div>`;
   case'papeis':return dous(portada(h.id),`<h1>${T('Mirade o voso papel','Mirad vuestro papel')}</h1><p>${T('No móbil, sen que o vexa ninguén.','En el móvil, sin que lo vea nadie.')}</p><div class="nova"><b>${T('Como se gaña','Cómo se gana')}.</b> ${bandos(v)}</div>${v.equipos?[...Array(v.equipos).keys()].map(e=>`<p><b>${EQ()[e]}:</b> ${v.xog.filter(x=>x.eq===e).map(x=>esc(x.nome)).join(', ')}</p>`).join(''):''}<p><b>${T('Primeiro informe','Primer informe')}:</b> ${esc(dito(v.clau[0]))}</p>${feitos}`,'arte');

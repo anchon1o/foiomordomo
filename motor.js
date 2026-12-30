@@ -129,6 +129,7 @@ function rematarVisita(st,v,now){
 function fase(st,f,now){
   st.fase=f;st.t0=now;
   if(f==='regras'){st.fin=now+75*S;st.xog.forEach(x=>x.listo=!!x.bot)} // como se xoga, antes de ver o papel
+  if(f==='medio'){st.med=1;st.fin=now+21*S;st.xog.forEach(x=>x.listo=!!x.bot)} // a media partida, alguén do lugar declara
   if(f==='papeis')st.xog.forEach(x=>x.listo=!!x.bot);
   if(f==='papeis')st.fin=now+120*S*Math.max(.25,Math.min(1,st.ritmo));
   if(f==='busca'){st.rolda++;st.trampas=[];
@@ -217,9 +218,9 @@ function reconto(st){
   else{const val=x=>x.fin3*10+(x.resolto?st.roldas+1-x.resolto:0),mx=Math.max(...st.xog.map(val));
     st.xog.forEach(x=>x.gana=x.fin3>0&&val(x)===mx);st.gana=st.xog.some(x=>x.gana)?'alguen':'ninguen'}
 }
-const SEG={intro:'regras',regras:'papeis',papeis:'busca',busca:'reunion',reunion:'voto',voto:'teoria'};
+const SEG={intro:'regras',regras:'papeis',papeis:'busca',medio:'busca',busca:'reunion',reunion:'voto',voto:'teoria'};
 function seguinte(st,now){
-  if(st.fase==='teoria')return fase(st,st.pechado?'fin':st.fecho||st.rolda>=st.roldas?'final':'busca',now);
+  if(st.fase==='teoria')return fase(st,st.pechado?'fin':st.fecho||st.rolda>=st.roldas?'final':!st.med&&st.roldas>2&&st.rolda===Math.ceil(st.roldas/2)?'medio':'busca',now);
   if(st.fase==='final'){reconto(st);return fase(st,st.tes!=null&&st.gana==='inocentes'?'caza':'fin',now)}
   if(st.fase==='caza')return fase(st,'fin',now);
   if(SEG[st.fase])fase(st,SEG[st.fase],now);
@@ -234,7 +235,7 @@ function accion(st,t,a,d,now){ // devolve null se foi ben, ou un código de erro
   case'bots':{if(!host||st.fase!=='lobby')return'non';let n=lim(d.n,0,19);while(n-->0&&st.xog.length<20){const nm=NOMES.find(m=>!st.xog.some(z=>z.nome===m));if(!nm)break;unir(st,nm,true)}return null}
   case'botar':if(!host||st.fase!=='lobby'||d.x===x.id)return'non';st.xog=st.xog.filter(y=>y.id!==d.x);return null;
   case'historia':if(!host||st.fase!=='lobby')return'non';st.h=lim(d.h,0,N_HIST-1);st.caso=lim(d.caso,0,N_CASOS-1);return null;
-  case'outra':{if(!host||st.fase!=='fin')return'non';st.h=lim(d.h,0,N_HIST-1);st.caso=lim(d.caso,0,N_CASOS-1);st.fase='lobby';st.rolda=0;
+  case'outra':{if(!host||st.fase!=='fin')return'non';st.h=lim(d.h,0,N_HIST-1);st.caso=lim(d.caso,0,N_CASOS-1);st.fase='lobby';st.rolda=0;st.med=0;
     if(['crime','roubo'].includes(d.delito)){st.delito=d.delito;st.caso=Math.min(st.caso,d.delito==='roubo'?1:2)}
     if(st.prorroga)st.roldas--;
     for(const k of['tes','caza','prorroga','pechado','fecho','gana','ben','equipos','clau','hist','sol','poxa','ditos','chave'])delete st[k];
@@ -243,7 +244,7 @@ function accion(st,t,a,d,now){ // devolve null se foi ben, ou un código de erro
   case'pausa':if(!host||!st.fin)return'non';
     if(st.pausa){const q=now-st.pausa;st.fin+=q;st.xog.forEach(y=>{if(y.prox)y.prox+=q});(st.visitas||[]).forEach(v=>{if(!v.ok){v.t0+=q;v.t1+=q}});st.pausa=0}else st.pausa=now;return null;
   case'mais':if(!host||!st.fin)return'non';st.fin+=60*S;return null;
-  case'listo':if(st.fase!=='papeis'&&st.fase!=='regras')return null;x.listo=true;return null;
+  case'listo':if(!['papeis','regras','medio'].includes(st.fase))return null;x.listo=true;return null;
   case'vantaxe':if(st.fase!=='papeis'||x.rol!=='asasino')return'non';{if(d.s==null||d.s===''){x.vant=null;return null}if(!st.salas[+d.s])return'non';const e=d.e?valida(st,d.e):null;if(e&&encaixa(verdade(st,e.c),e))return'verdade';x.vant={s:+d.s,e};return null}
   case'entrar':{ // rexistrar unha sala
     if(st.fase!=='busca')return'fase';
@@ -320,20 +321,20 @@ function tick(st,now){let c=false;if(st.pausa||st.fase==='lobby'||st.fase==='fin
   if(bots(st,now))c=true;
   if(st.fase==='busca'&&st.modo==='casa')for(const v of st.visitas)if(!v.ok&&v.t1<=now){rematarVisita(st,v,now);c=true}
   // se xa están todos, non se agarda polo reloxo
-  const xa=st.fase==='papeis'||st.fase==='regras'?st.xog.every(x=>x.listo):st.fase==='voto'||st.fase==='final'?st.xog.every(x=>x.voto):st.fase==='busca'?(st.modo==='salon'?st.xog.every(x=>x.elixe!=null):st.xog.every(x=>x.vis>=maxVis(st))&&st.visitas.every(v=>v.ok)):false;
+  const xa=['papeis','regras','medio'].includes(st.fase)?st.xog.every(x=>x.listo):st.fase==='voto'||st.fase==='final'?st.xog.every(x=>x.voto):st.fase==='busca'?(st.modo==='salon'?st.xog.every(x=>x.elixe!=null):st.xog.every(x=>x.vis>=maxVis(st))&&st.visitas.every(v=>v.ok)):false;
   if(xa&&st.fin-now>6*S){st.fin=now+(st.fase==='busca'?6:2)*S;c=true}
   if(st.fin&&st.fin<=now){seguinte(st,now);c=true}
   return c}
 function proximo(st){ // cando convén volver mirar
   if(st.pausa||!st.fin)return 0;let t=st.fin;
   if(st.fase==='busca')for(const v of st.visitas)if(!v.ok)t=Math.min(t,v.t1);
-  for(const x of st.xog)if(x.bot&&x.prox&&x.prox<9e15&&!(st.fase==='busca'&&(x.vis>=maxVis(st)||x.elixe!=null))&&!((st.fase==='voto'||st.fase==='final')&&x.voto)&&st.fase!=='papeis'&&st.fase!=='regras'&&st.fase!=='teoria')t=Math.min(t,x.prox);
+  for(const x of st.xog)if(x.bot&&x.prox&&x.prox<9e15&&!(st.fase==='busca'&&(x.vis>=maxVis(st)||x.elixe!=null))&&!((st.fase==='voto'||st.fase==='final')&&x.voto)&&!['papeis','regras','medio','teoria'].includes(st.fase))t=Math.min(t,x.prox);
   return t}
 function vista(st,t,now){
   const x=eu(st,t),fin=st.fase==='fin';
   const o={cod:st.cod,modo:st.modo,quen:st.quen,delito:st.delito||'crime',equipos:st.equipos||0,h:st.h,caso:st.caso,fase:st.fase,t0:st.t0||0,nivel:st.nivel||'completo',nmal:st.fase==='lobby'?0:st.xog.filter(mal).length,rolda:st.rolda,roldas:st.roldas,fin:st.fin,pausa:st.pausa,agora:now,prox:proximo(st),regra:RG(st),xiro:st.xiro?.[st.rolda]||null,
     salas:st.salas.map(s=>({tipo:s.tipo,nome:s.nome,al:s.al,t:s.t,...(x&&st.xog[0]===x?{cod:s.cod}:{})})),armas:st.armas||null,pechadas:st.pechadas||[],
-    xog:st.xog.map(y=>({id:y.id,nome:y.nome,bot:y.bot,p:y.p,t:y.t,eq:y.eq,pant:y.pantasma||0,feito:st.fase==='papeis'||st.fase==='regras'?!!y.listo:st.fase==='voto'||st.fase==='final'?!!y.voto:st.fase==='busca'?(st.modo==='salon'?y.elixe!=null:y.vis>=maxVis(st)):false,
+    xog:st.xog.map(y=>({id:y.id,nome:y.nome,bot:y.bot,p:y.p,t:y.t,eq:y.eq,pant:y.pantasma||0,feito:['papeis','regras','medio'].includes(st.fase)?!!y.listo:st.fase==='voto'||st.fase==='final'?!!y.voto:st.fase==='busca'?(st.modo==='salon'?y.elixe!=null:y.vis>=maxVis(st)):false,
       ...(fin?{rol:y.rol,obx:y.obx,obxx:y.obxx,cumpriu:y.cumpriu,ment:(st.ditos||[]).filter(d=>(d.x||d.an)===y.id&&d.ment).length,seg:y.seg,gana:y.gana,fin3:y.fin3,salvo:y.salvo,voto:y.voto,resolto:y.resolto}:{})})),
     novas:st.novas||[],amosadas:st.amosadas||[],tope:st.xog.length?topeAmosar(st):0,teorias:st.teorias||[],clau:st.clau||[],ditos:(st.ditos||[]).map(d=>fin?d:{id:d.id,r:d.r,x:d.x,e:d.e,t:d.t}),
     inm:st.tarx?'agochadas':'carteis',ntarx:st.tarx?st.tarx.length:0,destap:(st.destapados||[]).map(d=>({...d,seg:X(st,d.x).seg})),maxvis:maxVis(st),aforo:aforo(st),regdur:regDur(st)};
