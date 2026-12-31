@@ -21,9 +21,20 @@ function visita(st,k,l,h){const c=h.cabeL(st);h.mix(l).forEach((x,i)=>{if(i>=c||
   else if(k==='pes')a.cs.push(h.come(st,x,h.pick([3,4]),a));
   else{const o=st.un&&Math.random()<.5?h.pick([0,7]):h.rnd(10);x.obx.push(o);a.o=o;a.cs.push({o})}});
   if(l.length&&st.lug[k]<1)st.esg.push({r:st.rolda,k})}
-function tolea(st,f){const us=new Set();for(const x of st.xog){if(x.morto||x.vid>1){x.tol=null;continue}if(x.tol!=null&&f!=='dia'){us.add(x.tol);continue}
-  const l=[...Array(16).keys()].filter(i=>!us.has(i)&&i!==x.tol&&!st.xog.some(y=>y!==x&&y.tol===i));x.tol=pick(l.length?l:[1]);us.add(x.tol);x.ntol=(x.ntol||0)+1;const v=st.xog.filter(y=>!y.morto&&y!==x);x.tox=v.length?pick(v).id:null;
+function tolea(st,f){const us=new Set();for(const x of st.xog){if(x.morto||x.vid>1){x.tol=null;x.tdi=0;continue}if(f==='dia')x.tdi=(x.tdi||0)+1;if(x.tol!=null&&f!=='dia'){us.add(x.tol);continue}
+  const l=[...Array(16).keys()].filter(i=>!us.has(i)&&i!==x.tol&&!st.xog.some(y=>y!==x&&y.tol===i));x.tol=pick(l.length?l:[1]);us.add(x.tol);x.ops=mix([x.tol,...mix([...Array(16).keys()].filter(i=>i!==x.tol)).slice(0,3)]);x.ntol=(x.ntol||0)+1;const v=st.xog.filter(y=>!y.morto&&y!==x);x.tox=v.length?pick(v).id:null;
   const c=st.cartas[f==='escuro'?st.rolda:st.rolda-1];x.tov=Math.random()<.5&&c!=null?c:rnd(17)}}
+// de noite: quen coida di que cre que lle pasa á outra persoa; se acerta, cúraa e dálle 1 vida. Quen coida non dorme
+function coida(st,d){d.cura=[];for(const x of st.xog){x.cur=null;const n=x.noi;if(x.morto||n?.q!=='coidar')continue;x.desc=false;const y=st.xog.find(z=>z.id===n.o);if(!y||y.morto||y.tol==null)continue;const ok=y.tol===n.m;x.cur={x:y.id,ok};
+    if(ok){const c=d.cura.find(z=>z.x===y.id);c?c.de.push(x.id):d.cura.push({x:y.id,de:[x.id]})}}
+  for(const c of d.cura){const y=st.xog.find(z=>z.id===c.x);y.vid++;y.tol=null;y.tdi=0}}
+function cad(st){for(const x of st.xog){const h=x.her;if(!h||h.vis)continue;h.vis=true;if(h.por)continue;let l=st.xog.filter(y=>!y.morto&&!st.xog.some(z=>z.her?.por===y.id));
+  if(h.ex){h.solo=!st.xog.some(y=>y!==x&&y.que==='exp');l=l.filter(y=>y.que==='exp')}else{const g=l.filter(y=>y.noi?.q==='vixiar');if(g.length)l=g}
+  if(!h.solo&&l.length&&(h.com||h.obx.length))h.por=pick(l).id}}
+function legarT(st){for(const x of st.xog){const h=x.her,y=h?.por&&st.xog.find(z=>z.id===h.por);if(!h)continue;x.her=null;
+  if(!h.solo){if(y&&!y.morto&&h.col!=null){y.nrou++;if(h.col==='com'){h.com--;if(h.dur>0){h.dur--;y.dur++}y.com++}else y.obx.push(h.obx.splice(h.obx.indexOf(h.col),1)[0])}
+    st.pota+=h.com;st.pdur+=h.dur;st.arc.push(...h.obx)}
+  st.leg.push({r:st.rolda,f:st.fase,x:x.id,...(h.solo?{solo:1}:{com:h.com,obx:h.obx})})}}
 function soUn(h){const{X,vivo,dano,pick,mix,remata}=h;
 const ARMAS=[0,7,15],armado=x=>x.obx.some(o=>ARMAS.includes(o)),socio=(st,x)=>{const y=x.pac&&X(st,x.pac);return y&&vivo(y)&&y.pac===x.id?y:null};
 // xiros: 1 abundancia, 2 escaseza, 3 tregua, 4 sen lúa (vixiar non serve), 5 cartas á vista, 6 unha arma no arcón, 7 a pota sortéase, 8 festín
@@ -41,7 +52,7 @@ function ataques(st,d){const l=mix(st.xog.filter(x=>vivo(x)&&x.noi?.q==='atacar'
     const ve=st.giro===4?[]:gar.filter(g=>g!==y&&Math.random()<.7);if(vivo(y)&&n&&Math.random()<.35)ve.push(y);for(const g of new Set(ve))g.viu.push({x:x.id,atk:y.id});
     if(n){dano(st,y,n,'atk',d);if(y.morto&&(y.her.com||y.her.obx.length)&&!st.xog.some(q=>q.her?.por===x.id))y.her.por=x.id}}}
 return{ARMAS,armado,socio,maioria,prazas,atras,acabaU,ataques}}
-export const TB={levanta,visita,soUn,tolea,S,rnd,pick,mix,lim,txt,tok,
+export const TB={levanta,visita,soUn,tolea,coida,cad,legarT,S,rnd,pick,mix,lim,txt,tok,
 COD:{
  a:['0000 1011 2200 3400 1001 4010 1111 1010 0010 0001 3100 1300 4011 2011','1011 0300 0000 2201 1111 3400 1010 2000 0011 4010 2200 3111 0100 1311','1011 1001 0000 1110 3400 2200 3110 1010 4010 0001 1311 2011 3000 0110','0001 4010 1401 3401 2000 1010 3410 0011 0000 2200 3011 0110 1300 1011','1310 0001 3400 1311 1111 2000 1100 1011 0000 2200 4010 1301 3300 1001','1001 2200 1011 3410 1300 3400 1310 0011 0000 1111 4011 1000 1110 2010','0001 1111 2201 3400 4010 1001 2200 1311 0011 0000 3110 1300 2011 3100','0000 1001 2201 3400 4300 3300 2200 1010 0001 3411 2011 1301 0100 1310'].map(s=>s.split(' ')),
  s:['011 211 101 210 200 100 111 110 201 010','111 211 011 201 001 200 110 000 210 101','211 011 101 210 200 100 110 111 001 000','201 011 000 211 100 010 110 101 111 200','201 211 011 210 010 000 110 101 001 100','001 101 111 211 000 200 110 010 201 100','001 211 111 210 010 201 110 101 011 100','111 201 101 211 110 100 210 200 011 010'].map(s=>s.split(' ')),
