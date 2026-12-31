@@ -16,7 +16,7 @@ const DUR={intro:30,medio:21,regras:75,papeis:30,noite:50,amencer:18,debate:150,
 const act=x=>!x.fora&&!x.ko&&!x.morto;
 
 function novo(o,now){const g=o.xogo;
-  return{xogo:g,tema:TEMAS[g].includes(o.tema)?o.tema:TEMAS[g][0],cod:M.cod(4),ver:4,xog:[],fase:'lobby',rolda:0,roldas:lim(o.roldas||(g==='sup'?6:5),3,8),
+  return{xogo:g,tema:TEMAS[g].includes(o.tema)?o.tema:TEMAS[g][0],cod:M.cod(4),ver:4,xog:[],fase:'lobby',rolda:0,roldas:lim(o.roldas||(g==='sup'?7:5),3,8),
     ritmo:[.25,.7,1,1.4].includes(+o.ritmo)?+o.ritmo:1,baixas:o.baixas===true||o.baixas==='true',fin:0,pausa:0,t0:0,creada:now}}
 function unir(st,nome,bot){nome=txt(nome,14);if(!nome)return{erro:'nome'};
   if(st.fase!=='lobby')return{erro:'empezada'};if(st.xog.length>=20)return{erro:'chea'};
@@ -141,17 +141,21 @@ G.sab={
 // regras propias: balsa (banco de peixes), selva (explorar en grupo), planeta (a comida que sobra medra), apagon (trocar obxectos)
 const N_OBX=10,FP={balsa:-.2,selva:-.15,planeta:0,apagon:-.15};
 const ten=(st,o)=>st.xog.some(x=>!x.morto&&x.obx.includes(o)),precisas=st=>Math.ceil(st.xog.length*.6)-(ten(st,10)?1:0);
-const CALMA=r=>r<=5?0:r>=7?2:1; // noites tranquilas de saída: a partida curta empeza forte, a longa dá aire
+// Partida sen final fixo: st.roldas é o máximo. A carta de rescate vai barallada nas tres últimas noites (st.rescate, que a vista non conta ata que sae).
+// O mazo vai en tres tramos (comezo, medio, final), cada un coa súa mestura, sacada sen repor: noites e comida do día (0 escasa, 1 normal, 2 abundante).
+const TRAMO=[{n:[0,1,5,3,0,1,4,2],c:[1,1,1,2,0,1]},{n:[0,1,1,2,3,3,4,5],c:[0,1,1,2]},{n:[0,1,1,2,3,3,4,5,2],c:[0,2,1,2,0,2]}];
+const mazo=r=>{const a=Math.floor((r-3)/2),q=[a,r-3-a,3],o={n:[],c:[]};q.forEach((k,i)=>['n','c'].forEach(z=>o[z].push(...mix([...TRAMO[i][z]]).slice(0,k))));return o};
+const COMES=[[0,0,0,0,0,0,1,1,1,1,4,4,4,4,4,4,4,4,4,4],[0,0,0,0,0,0,0,1,1,1,1,1,2,2,2,3,4,4,4,4],[0,0,0,0,0,1,1,1,2,2,2,2,2,2,3,3,3,4,4,4]];
 const LUME=[1,3,2,1,1,1];
 const vivo=x=>!x.morto,gasta=(x,o)=>{const i=x.obx.indexOf(o);if(i<0)return false;x.obx.splice(i,1);return true};
 function dano(st,x,n,causa,d){if(x.morto)return;if(x.escudo&&n>0){n--;x.escudo=false;d.gardas.push(x.id)}if(n<=0)return;x.vid-=n;d.danos.push({x:x.id,n,c:causa});
   if(x.vid<=0){x.vid=0;x.morto=st.rolda;d.mortos.push(x.id);st.pota+=x.com;x.com=0;const v=st.xog.filter(vivo);if(v.length)for(const o of x.obx)pick(v).obx.push(o);x.obx=[]}}
 G.sup={
-  inicia(st){const n=st.xog.length;const nf=3; // 2 vidas fixas e unha ficha ao aire por cada día a partir do cuarto: cara, unha vida máis. Vese na pantalla de todos.
+  inicia(st){const n=st.xog.length;const nf=3; // 2 vidas fixas e 3 fichas ao aire: cada cara, unha vida máis. Vese na pantalla de todos.
     st.xog.forEach(x=>{x.fl=Array.from({length:nf},()=>rnd(2));x.vid=2+x.fl.reduce((a,b)=>a+b,0);
       x.v0=x.vid;x.com=0;x.obx=[];x.nexp=0;x.ndes=0;x.dadas=0});
     const ms=mix([0,1,2,3,4,5,6,7,0,1,2,3,4,5,7,1,2,3,4,5]);st.xog.forEach((x,i)=>{x.mis=ms[i];if(x.mis===1)x.prot=pick(st.xog.filter(y=>y!==x)).id});
-    st.pota=Math.max(1,azar(n*eq('sup',st.tema,n,.5+(FP[st.tema]||0))));st.axuda=null;st.banco=false;st.lena=st.k=Math.max(1,Math.round(n/4));st.cartas=Array.from({length:st.roldas},(_,i)=>i>=CALMA(st.roldas)?pick([0,1,1,2,3,3,4,5,1,3]):0);st.xefe=rnd(n);st.diario=[];st.rac=null},
+    st.pota=Math.max(1,azar(n*eq('sup',st.tema,n,.5+(FP[st.tema]||0))));st.axuda=null;st.banco=false;st.lena=st.k=Math.max(1,Math.round(n/4));{const z=mazo(st.roldas);st.cartas=z.n;st.comes=z.c;st.rescate=st.roldas-rnd(3)}st.xefe=rnd(n);st.diario=[];st.rac=null},
   entra(st,f){
     if(f==='dia'){st.rolda++;st.banco=st.tema==='balsa'&&Math.random()<(st.xog.length>7?.16:.3);if(ten(st,16))st.lena++;st.aug=false;st.rac=null;for(const x of st.xog){x.que=null;x.gar=null;x.achou=null;x.pub=null;x.seta=false}
       // se cae moita xente e non hai que comer, unha vez por partida aparece comida
@@ -183,7 +187,7 @@ G.sup={
           else if(r<.34){x.com+=2;x.achou={c:2}}else if(r<.52){const o=Math.random()<.18?10+TEMAS.sup.indexOf(st.tema):rnd(N_OBX);x.obx.push(o);x.achou={o}}else{x.com++;st.lena+=2;x.achou={c:1,l:2}}}
         else if(x.que==='len'){const n=x.obx.includes(7)?3:2;st.lena+=n;x.achou={l:n}}
         else if(x.que==='pes'){ // que comida aparece: 0 froitos, 1 raíces, 2 boa peza (2), 3 mel (cura 1), 4 cogomelos (0 ata que alguén os probe)
-          const t=[0,0,0,0,0,0,0,1,1,1,1,1,2,2,2,3,4,4,4,4][rnd(20)],m=(x.obx.includes(4)?1:0)+(st.banco?1:0),n=(t===2?2:t===4?0:1)+m;x.com+=n;x.achou={c:n,t};
+          const t=COMES[st.comes?.[st.rolda-1]??1][rnd(20)],m=(x.obx.includes(4)?1:0)+(st.banco?1:0),n=(t===2?2:t===4?0:1)+m;x.com+=n;x.achou={c:n,t};
           if(t===3&&x.vid<7){x.vid++;x.achou.v=1}if(t===4)x.seta=true}
         else if(x.que==='des'){x.ndes++;x.desc=true;x.achou={d:1}}else x.achou={}}
       st.log.push({r:st.rolda,k:'d',l:st.xog.filter(x=>x.que).map(x=>[x.id,x.que])});for(const x of st.xog)if(x.achou)x.log.push({r:st.rolda,k:'d',que:x.que,a:x.achou});
@@ -205,18 +209,18 @@ G.sup={
       if(st.tema==='planeta'&&st.pota>0){st.pota++;d.medra=true}
       if(st.xog.some(x=>vivo(x)&&x.obx.includes(8))){st.pota++;d.trampa=true}
       for(const x of st.xog)x.escudo=false;st.diario.push(d);st.log.push({r:st.rolda,k:'e',c,x:st.xog[st.xefe].id,rac:d.rac,lume:d.lume,mortos:d.mortos});return fase(st,'escuro',now)}
-    case'escuro':{const v=st.xog.filter(vivo).length;return!v?remata(st,false,now):st.rolda>=st.roldas?remata(st,v>=precisas(st),now):fase(st,'dia',now)}}},
+    case'escuro':{const v=st.xog.filter(vivo).length;return!v?remata(st,false,now):st.rolda>=(st.rescate||st.roldas)?remata(st,v>=precisas(st),now):fase(st,'dia',now)}}},
   peche(st){for(const x of st.xog){const v=vivo(x);
-    x.cumpre=[x.com>=2,X(st,x.prot)&&vivo(X(st,x.prot)),v&&x.nexp>=4,x.vid>=5,x.obx.length>=2,x.dadas>=5,!v&&x.morto<st.roldas&&!!st.gana,v&&x.ndes>=3][x.mis]?1:0;x.gana=!!st.gana}},
+    x.cumpre=[x.com>=2,X(st,x.prot)&&vivo(X(st,x.prot)),v&&x.nexp>=4,x.vid>=5,x.obx.length>=2,x.dadas>=5,!v&&x.morto<st.rolda&&!!st.gana,v&&x.ndes>=3][x.mis]?1:0;x.gana=!!st.gana}},
   bot(st,x){
     if(st.fase==='dia'){if(!vivo(x)){const v=st.xog.filter(vivo);if(Math.random()<.4||!v.length)x.que='aug';else{x.que='gar';x.gar=[...v].sort((a,b)=>a.vid-b.vid)[0].id}return}
-      const falta=st.lena<LUME[1]*st.k;x.que=x.vid<=1?'des':falta&&Math.random()<.5?'len':x.vid<=2?pick(['pes','len','des']):pick(['exp','exp','exp','pes','len'])}
+      const falta=st.lena<LUME[1]*st.k;x.que=x.vid<=1?'des':falta&&Math.random()<.5?'len':x.vid<=2?pick(['pes','len','des']):pick(st.comes?.[st.rolda-1]===2?['exp','pes','pes','pes','len']:['exp','exp','exp','pes','len'])}
     if(st.fase==='achados'&&vivo(x)){if(x.seta){x.seta=false;if(x.vid>=3||(x.vid===1&&x.com+st.pota<1)){if(Math.random()<.5){x.vid=Math.min(7,x.vid+1);x.com+=2;x.achou.sr=1}else{x.achou.sr=2;dano(st,x,1,'seta',st.dia)}st.setas=(st.setas||[]).concat({r:st.rolda,x:x.id,b:x.achou.sr===1})}else x.achou.sr=0}if(!vivo(x))return;const g=x.mis===0?Math.max(0,x.com-2):x.com;if(g>0){x.com-=g;st.pota+=g;x.dadas+=g}
       if(x.obx.includes(2)){const m=[...st.xog.filter(vivo)].sort((a,b)=>a.vid-b.vid)[0];if(m.vid<=2){x.obx.splice(x.obx.indexOf(2),1);m.vid+=2}}
       if(st.tema==='apagon'&&st.pota<st.xog.filter(vivo).length){const i=x.obx.findIndex(o=>[0,4,5,7,9,17].includes(o));if(i>=0&&Math.random()<.6){x.obx.splice(i,1);st.pota+=2}}}
     if(st.fase==='reparto'&&st.xog[st.xefe]===x)st.rac=st.xog.filter(vivo).sort((a,b)=>(a.com>0)-(b.com>0)||a.vid-b.vid).slice(0,st.pota).map(y=>y.id)},
   vista(st,x,o,fin){const sol=['achados','reparto','escuro'].includes(st.fase)||fin;
-    Object.assign(o,{banco:!!st.banco,pota:st.pota,lena:st.lena,k:st.k,xefe:st.xog[st.xefe]?.id,aug:st.aug&&st.fase!=='dia'&&st.fase!=='papeis'?st.cartas[st.rolda-1]:null,frio:LUME[1]*st.k,
+    Object.assign(o,{come:st.comes?.[st.rolda-1]??1,chega:(st.fase==='escuro'||fin)&&st.rolda>=(st.rescate||st.roldas),banco:!!st.banco,pota:st.pota,lena:st.lena,k:st.k,xefe:st.xog[st.xefe]?.id,aug:st.aug&&st.fase!=='dia'&&st.fase!=='papeis'?st.cartas[st.rolda-1]:null,frio:LUME[1]*st.k,
       diario:st.fase==='escuro'||fin?st.diario[st.diario.length-1]||null:null,dia:sol?st.dia:null,rac:st.rac,curas:(st.curas||[]).filter(c=>c.r===st.rolda),setas:(st.setas||[]).filter(c=>c.r===st.rolda),nf:st.xog[0]?.fl?.length||0});
     o.xog.forEach((p,i)=>{const y=st.xog[i];p.vid=y.vid;p.morto=y.morto||0;p.fl=y.fl;p.v0=y.v0;p.nobx=y.obx?.length||0;p.que=sol&&vivo(y)?y.pub:null;if(fin){p.mis=y.mis;p.prot=y.prot;p.cumpre=y.cumpre;p.com=y.com;p.obx=y.obx}});
     if(x)Object.assign(o.eu,{vid:x.vid,v0:x.v0,com:x.com,obx:x.obx,mis:x.mis,prot:x.prot,que:x.que,gar:x.gar,achou:sol?x.achou:null,seta:!!x.seta,fl:x.fl,morto:x.morto||0})}};

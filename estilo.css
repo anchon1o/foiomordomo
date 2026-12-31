@@ -246,3 +246,5 @@ body::after{content:"";position:fixed;inset:0;z-index:49;pointer-events:none;bac
 .fcht{grid-template-columns:1fr 1fr}.fcht>span{display:flex;align-items:center;gap:.5em;line-height:1.25}.fcht .fn{color:var(--a);font-size:1.25em;margin-left:.2em;animation:fnx .4s backwards}@keyframes fnx{from{opacity:0;transform:scale(.4)}}
 .fasx{width:42%;max-width:260px;aspect-ratio:400/260;float:right;position:relative;overflow:hidden;margin:0 0 8px 12px}.fasx svg{position:absolute;inset:0;width:100%;height:100%}
 @media(prefers-reduced-motion:reduce){.fch,.fcht .fn{animation:none}}
+
+.diam{display:flex;align-items:center;gap:8px;margin:0;line-height:1.2}.diam svg{flex:none}.diam b{color:var(--a)}
