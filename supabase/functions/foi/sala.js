@@ -1,5 +1,6 @@
 // Partidas en liña de "Foi o mordomo". O navegador só pide accións; aquí gárdase o estado e devólvese só o que cada quen pode saber.
 import { MOTOR as M } from './motor.js';
+import './outros.js';
 const T=t=>typeof t==='string'&&t.length<40?t:null,C=c=>typeof c==='string'&&/^[A-Z]{4}$/.test(c)?c:null;
 export async function atende(d,db,agora=()=>Date.now()){
   if(d?.a==='crear'){

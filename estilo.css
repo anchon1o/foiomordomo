@@ -254,3 +254,5 @@ body::after{content:"";position:fixed;inset:0;z-index:49;pointer-events:none;bac
 .cons{display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0}.cons span{display:inline-flex;align-items:center;gap:5px}
 
 .arcb{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;clear:both}.arcb button{display:flex;align-items:center;gap:8px;padding:7px 10px;text-align:left;background:var(--g);color:var(--t);border:1px solid color-mix(in srgb,var(--a) 60%,transparent);font:inherit;line-height:1.15}.arcb button.on{background:var(--a);color:var(--g)}.arcb button.on .da{fill:var(--g)}.arcb small{display:block;color:var(--a);font-size:13px}
+
+.obr.un1{grid-template-columns:1fr}.obr button.on{background:var(--a);color:var(--g)}.obr button.on b{color:inherit}.obr button.on .da{fill:var(--g)}
