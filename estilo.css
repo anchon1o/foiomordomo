@@ -277,3 +277,4 @@ body::after{content:"";position:fixed;inset:0;z-index:49;pointer-events:none;bac
 .tolb{line-height:1.25}.tolb small{display:block;margin-top:3px;opacity:.8}.xente .dbx,.txe .dbx{display:inline-block;vertical-align:-.25em;margin-left:.25em}.ncar button{text-align:center;min-height:46px;padding:5px}.ncar button:disabled{opacity:.35}
 .psup .mar{fill:var(--a);stroke:var(--g);stroke-width:2.5}.psup .lonx{fill:none;stroke:var(--t);stroke-width:2.2}.psup [data-a]{cursor:pointer;outline:none}
 .xente .dbx+small,.txe .dbx+small{margin-left:.15em;opacity:.8}.op.c2{grid-template-columns:1fr 1fr}
+.op.baix{gap:6px}.op.baix button{min-height:44px;padding:4px}

@@ -21,13 +21,15 @@ function visita(st,k,l,h){const c=h.cabeL(st);h.mix(l).forEach((x,i)=>{if(i>=c||
   else if(k==='pes')a.cs.push(h.come(st,x,h.pick([3,4]),a));
   else{const o=st.un&&Math.random()<.5?h.pick([0,7]):h.rnd(10);x.obx.push(o);a.o=o;a.cs.push({o})}});
   if(l.length&&st.lug[k]<1)st.esg.push({r:st.rolda,k})}
-function tolea(st,f){const us=new Set();for(const x of st.xog){if(x.morto||x.vid>1){x.tol=null;x.tdi=0;continue}if(f==='dia')x.tdi=(x.tdi||0)+1;if(x.tol!=null&&f!=='dia'){us.add(x.tol);continue}
-  const l=[...Array(16).keys()].filter(i=>!us.has(i)&&i!==x.tol&&!st.xog.some(y=>y!==x&&y.tol===i));x.tol=pick(l.length?l:[1]);us.add(x.tol);x.ops=mix([x.tol,...mix([...Array(16).keys()].filter(i=>i!==x.tol)).slice(0,3)]);x.ntol=(x.ntol||0)+1;const v=st.xog.filter(y=>!y.morto&&y!==x);x.tox=v.length?pick(v).id:null;
-  const c=st.cartas[f==='escuro'?st.rolda:st.rolda-1];x.tov=Math.random()<.5&&c!=null?c:rnd(17)}}
+function tolea(st,f){for(const x of st.xog){if(x.morto||x.vid>1){x.tol=x.tod=null;x.tdi=0;continue}if(f==='dia')x.tdi=(x.tdi||0)+1;
+  const c=st.cartas[f==='escuro'?st.rolda:st.rolda-1];if(f==='dia'||x.tol==null)x.tov=Math.random()<.5&&c!=null?c:rnd(17);if(x.tol!=null&&x.tod!=null)continue;
+  // tol: o que fai (16) · tod: o que o provoca (12), que é o que hai que adiviñar entre 6. Dura ata que cura, para poder ir descartando
+  const li=(n,k)=>{const l=[...Array(n).keys()].filter(i=>!st.xog.some(y=>y!==x&&y[k]===i));return pick(l.length?l:[0])};x.tol=li(16,'tol');x.tod=li(12,'tod');
+  x.ops=mix([x.tod,...mix([...Array(12).keys()].filter(i=>i!==x.tod)).slice(0,5)]);x.ntol=(x.ntol||0)+1;const v=st.xog.filter(y=>!y.morto&&y!==x);x.tox=v.length?pick(v).id:null}}
 // de noite: quen coida di que cre que lle pasa á outra persoa; se acerta, cúraa e dálle 1 vida. Quen coida non dorme
-function coida(st,d){d.cura=[];for(const x of st.xog){x.cur=null;const n=x.noi;if(x.morto||n?.q!=='coidar')continue;x.desc=false;const y=st.xog.find(z=>z.id===n.o);if(!y||y.morto||y.tol==null)continue;const ok=y.tol===n.m;x.cur={x:y.id,ok};
+function coida(st,d){d.cura=[];for(const x of st.xog){x.cur=null;const n=x.noi;if(x.morto||n?.q!=='coidar')continue;x.desc=false;const y=st.xog.find(z=>z.id===n.o);if(!y||y.morto||y.tol==null)continue;const ok=y.tod===n.m;x.cur={x:y.id,ok};
     if(ok){const c=d.cura.find(z=>z.x===y.id);c?c.de.push(x.id):d.cura.push({x:y.id,de:[x.id]})}}
-  for(const c of d.cura){const y=st.xog.find(z=>z.id===c.x);y.vid++;y.tol=null;y.tdi=0}}
+  for(const c of d.cura){const y=st.xog.find(z=>z.id===c.x);y.vid++;y.tol=y.tod=null;y.tdi=0}}
 function cad(st){for(const x of st.xog){const h=x.her;if(!h||h.vis)continue;h.vis=true;if(h.por)continue;let l=st.xog.filter(y=>!y.morto&&!st.xog.some(z=>z.her?.por===y.id));
   if(h.ex){h.solo=!st.xog.some(y=>y!==x&&y.que==='exp');l=l.filter(y=>y.que==='exp')}else{const g=l.filter(y=>y.noi?.q==='vixiar');if(g.length)l=g}
   if(!h.solo&&l.length&&(h.com||h.obx.length))h.por=pick(l).id}}
