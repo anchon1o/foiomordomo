@@ -169,8 +169,8 @@ const PASOS={
  sup:{f:['dia','achados','reparto','escuro'],d:['mapa','volta','pota','frio'],n:[['Día','Día'],['Volta','Vuelta'],['Reparto','Reparto'],['Noite','Noche']],t:[
   ['No mapa do móbil escolles: explorar (risco e premio), leña, comida ou descansar.','En el mapa del móvil eliges: explorar (riesgo y premio), leña, comida o descansar.'],
   ['A comida que traes é túa ata que a poñas na pota. Podes compartila ou calar.','La comida que traes es tuya hasta que la pones en la olla. Puedes compartirla o callarte.'],
-  ['Cada día unha persoa distinta decide quen come da pota. Quen non coma perde 1 vida.','Cada día una persona distinta decide quién come de la olla. Quien no come pierde 1 vida.'],
-  ['Sae unha carta: xeada, fera, febre… O lume pide leña; se non chega, pasades frío.','Sale una carta: helada, fiera, fiebre… El fuego pide leña; si no llega, pasáis frío.']],
+  ['Cada día unha persoa distinta decide quen come da pota e que se constrúe. Quen non coma perde 1 vida.','Cada día una persona distinta decide quién come de la olla y qué se construye. Quien no come pierde 1 vida.'],
+  ['Sae unha carta: un animal, unha treboada, unha inundación… O lume pide leña; se non chega, pasades frío.','Sale una carta: un animal, una tormenta, una inundación… El fuego pide leña; si no llega, pasáis frío.']],
   g:['O rescate chega nunha das tres últimas noites, e ninguén sabe en cal. Gañades todos xuntos se daquela seguen con vida polo menos 6 de cada 10. Cadaquén ten ademais un obxectivo secreto.','El rescate llega en una de las tres últimas noches, y nadie sabe en cuál. Ganáis todos juntos si entonces siguen con vida al menos 6 de cada 10. Cada cual tiene además un objetivo secreto.']},
  mor:{f:['busca','reunion','voto','teoria'],d:['buscar','falar','votar','conta'],n:[['Buscar','Buscar'],['Falar','Hablar'],['Votar','Votar'],['Resultado','Resultado']],t:[
   ['Vas a unha sala e recibes unha proba. Non di nomes: di trazos, coma «tacóns» ou «chan de madeira».','Vas a una sala y recibes una prueba. No dice nombres: dice rasgos, como «tacones» o «suelo de madera».'],

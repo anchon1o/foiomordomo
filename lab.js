@@ -28,6 +28,6 @@ Object.assign(A,{lab(){location.href=location.pathname+'?lab=1'},labfora(){locat
  // partida rápida: só fai falta saber cantos sodes; o resto vai co máis doado e a historia sae ao chou
  rapida(){const k=U.xg,n=U.cfg.xente||8;
   if(k==='mor'){Object.assign(U.cfg,{modo:'salon',inm:'carteis',nivel:'simple',quen:'infiltrado',delito:'calquera',ritmo:1,roldas:4,h:null});gardaCfg()}
-  else{const t=Object.keys(XG[k].temas);U.cx={xogo:k,tema:t[Math.floor(Math.random()*t.length)],roldas:k==='sup'?7:5,ritmo:1,baixas:false,bots:7}}
+  else{const t=Object.keys(XG[k].temas);U.cx={xogo:k,tema:t[Math.floor(Math.random()*t.length)],roldas:k==='sup'?8:5,ritmo:1,baixas:false,bots:7}}
   const a=k==='mor'?'fai':'xcrea',so=ARTEF||LAB;
   abre(`<h2>${T('Partida rápida','Partida rápida')}</h2><p><b>${LL(XG[k]?XG[k].n:FICHA[k][0])}</b> · ${n} ${T('persoas','personas')} · ${T('no salón, coa versión sinxela','en el salón, con la versión sencilla')}.</p><p class="sutil">${T('A historia sae ao chou. Explícase todo ao empezar.','La historia sale al azar. Se explica todo al empezar.')}</p>${so?'':`<label>${T('O teu nome','Tu nombre')}<input id="nome" maxlength="14" autocomplete="off" data-c="onome" value="${esc(gl('nome')||'')}"></label>`}<div class="fila">${so?'':`<button class="b" data-a="${a}">${T('Crear partida','Crear partida')}</button>`}<button class="b ${so?'':'g'}" data-a="${a}" data-p="1">${T('Probar a soas','Probar a solas')}</button></div>${pechaB()}`)}});

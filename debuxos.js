@@ -68,7 +68,6 @@ const DBX={
  ferida:'t:M5 18h38v12H5z|s:M17 18h14v12H17z|g:o21,22,1|g:o27,22,1|g:o21,26,1|g:o27,26,1',
  descanso:'t:o38,10,4|a:M3 41L24 11l21 30z|g:M24 22l-8 19h16z',
  obx:'t:M8 16l16-8 16 8v18l-16 8-16-8z|s:M24 24l16-8v18l-16 8z|a:M8 16l16 8 16-8-16-8z'};
-const CARTAD=['calma','xeada','treboada','fera','febre','choiva'];
 function dbx(k,tam){const d=DBX[k]||DBX.obx;return`<svg class="dbx" viewBox="0 0 48 48" width="${tam||40}" height="${tam||40}" aria-hidden="true">${d.split('|').map(z=>{const c=z[0],f=z.slice(2);if(f[0]==='o'){const[x,y,r]=f.slice(1).split(',');return`<circle class="d${c}" cx="${x}" cy="${y}" r="${r}"/>`}return`<path class="d${c}" d="${f}"/>`}).join('')}</svg>`}
 
 // Mobles e pasos dos planos de «Foi o mordomo». Cada moble vai nunha caixa 20×8 pousada no chan (m medio, a acento, t claro, g escuro, l liña).
