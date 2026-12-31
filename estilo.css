@@ -265,8 +265,14 @@ body::after{content:"";position:fixed;inset:0;z-index:49;pointer-events:none;bac
 .xo .tcorpo{font-size:clamp(15px,2.6vh,34px)}.xo .tcorpo h1{font-size:clamp(26px,5.4vh,76px)}.xo .tcorpo>div{gap:1.5vh}.xo .xest>span{display:flex;align-items:baseline;gap:.45em;padding:.35em .6em}.xo .tg.txe{gap:1vh 1.2vw;grid-template-columns:1fr}.xo .tg.txd{grid-template-columns:1fr 1fr}.xo .txe .med{width:5.4vh;height:5.4vh;flex:none}.xo .txe{line-height:1.15}.xo .txm{gap:.55vh 1vw;font-size:.9em}.xo .txm .med{width:4.4vh;height:4.4vh}
 .tcorpo.mapa{grid-template-columns:minmax(0,1.42fr) minmax(0,1fr)}.tcorpo.mapa>div:first-child{padding:0;gap:0;overflow:hidden;background:var(--g)}.tcorpo.mapa .psup{width:100%;height:auto;max-height:80%;flex:none}.bmap{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:1vh;padding:1vh 1.6vw}.bmap .xest>span{background:none}.xo .tcorpo.mapa{font-size:clamp(16px,2.8vh,36px)}.xo .tcorpo.mapa .txm{font-size:.82em}
 @media(orientation:portrait){.tcorpo.mapa{grid-template-columns:1fr}.tcorpo.mapa .psup{height:auto}}
-.pag>.psup{width:calc(100% + 32px);max-width:none;margin:0 -16px;max-height:52vh}
+.pag>.psup{width:calc(100% + 32px);max-width:none;margin:0 -16px;max-height:52vh;min-height:205px}
 .bmap .xest{font-size:1.15em}.pag .xest>span{white-space:nowrap;padding-left:7px;padding-right:4px;letter-spacing:-.015em}
 .xo .txe:not(.txm) .med{width:6.2vh;height:6.2vh}.xo .tcorpo:not(.mapa) .txe:not(.txm){font-size:1.12em;gap:1.5vh 1.2vw}.xo .banda svg{width:100%;height:100%;display:block}
 .fgr{display:grid;gap:8px}.xo .fgr{gap:.55vh .7vw;font-size:.92em;line-height:1.18}.xo .fgr .nova{padding:.36em .7em;min-width:0}.xo .fgr .nova .med{flex:none;width:4.6vh;height:4.6vh}.tcorpo.fins{grid-template-columns:.62fr 1fr}.xo .f2{grid-template-columns:1fr 1fr}.xo .f3{grid-template-columns:repeat(3,1fr);font-size:.78em}.xo .f3 .nova{gap:.5em!important}.xo .f3 .nova .med{width:3.8vh;height:3.8vh}.tcorpo.fins:has(.f3){grid-template-columns:.4fr 1fr}
 .lega:empty{display:none}.lega p{display:inline;margin-right:.9em}.fc3{grid-template-columns:repeat(3,1fr)}
+
+/* supervivencia: mapa tapado, cartas e quen perde a cabeza */
+.psup .nebo{fill:var(--g);opacity:.86}.psup .nebr{fill:var(--s);opacity:.16}.psup .nebt{fill:var(--s);font:400 46px Federo,serif}.psup .on .nebt{fill:var(--a)}
+.cars{display:grid;gap:7px;margin-top:6px}.car{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:center}.car>span{line-height:1.2}.car small{display:block;opacity:.85}.car.mal b{color:#ff8a7a}
+.tolb{line-height:1.25}.tolb small{display:block;margin-top:3px;opacity:.8}.xente .dbx,.txe .dbx{display:inline-block;vertical-align:-.25em;margin-left:.25em}.ncar button{text-align:center;min-height:46px;padding:5px}.ncar button:disabled{opacity:.35}
+.psup .mar{fill:var(--a);stroke:var(--g);stroke-width:2.5}.psup .lonx{fill:none;stroke:var(--t);stroke-width:2.2}.psup [data-a]{cursor:pointer;outline:none}

@@ -157,11 +157,12 @@ const mazo=r=>{const a=Math.round(r/3),q=[a,r-2*a,a],o={n:[],c:[]},ms=NIV.map(mi
 const COMES=[[0,1,2,0,1,2,3,7,7,7],[0,0,1,1,2,2,3,3,4,4,4,5,6,7,7],[0,1,2,3,3,4,4,5,5,6,6,7]],VAL=[1,1,1,2,2,3,1,0];
 // dureza segundo as noites e a xente (NS), sacada de simulacións: con 8 noites o grupo gaña dúas de cada tres veces, con 12 a metade, con 16 catro de cada dez
 const DZ={8:[1.09,1,0.85,0.74,0.58,0.67],12:[0.76,0.87,0.67,0.63,0.52,0.5],16:[0.82,0.87,0.69,0.6,0.5,0.5]};
-const DUR3=st=>{const n=st.xog.length,h=l=>{for(let i=1;i<6;i++)if(n<=NS[i])return l[i-1]+(l[i]-l[i-1])*(n-NS[i-1])/(NS[i]-NS[i-1]);return l[5]},r=lim(st.roldas,8,16),a=r<12?8:12;return(h(DZ[a])+(h(DZ[a+4])-h(DZ[a]))*(r-a)/4)*({selva:.75,planeta:1.35,balsa:1.12,apagon:.9}[st.tema]||1)};
+const DZE=[0,{8:[.4,.49,.57,.53,.54,.55],12:[.43,.51,.54,.55,.5,.53],16:[.5,.55,.58,.55,.49,.51]},{8:[.37,.47,.59,.51,.49,.57],12:[.38,.4,.42,.43,.38,.49],16:[.51,.44,.47,.45,.39,.47]}];
+const DUR3=st=>{const n=st.xog.length,h=l=>{for(let i=1;i<6;i++)if(n<=NS[i])return l[i-1]+(l[i]-l[i-1])*(n-NS[i-1])/(NS[i]-NS[i-1]);return l[5]},r=lim(st.roldas,8,16),a=r<12?8:12;const Z=st.est?DZE[st.est]:DZ;if(M.DUF!=null)return M.DUF;return(h(Z[a])+(h(Z[a+4])-h(Z[a]))*(r-a)/4)*({selva:1.32,deserto:.7,illa:1.03,inverno:.96,apagon:.9}[st.tema]||1)};
 const LUME=c=>c===4?3:c===6||c===14?2:1,CUSTO=[[3,3],[1,1],[2,2],[3,3]],feridos=st=>Math.max(1,Math.round(st.xog.filter(vivo).length*(st.un?.2+.15*st.rolda/st.roldas:1)*(st.un?1:Math.min(.45,.2+.25*st.du))));
 const topeC=(st,q)=>[Math.ceil(st.xog.length/6),st.k+1,st.k,1][q],podeC=(st,q)=>st.cons[q]<topeC(st,q)&&st.lena>=CUSTO[q][0]&&st.mat>=CUSTO[q][1];
 const constr=(st,q)=>{st.lena-=CUSTO[q][0];st.mat-=CUSTO[q][1];st.cons[q]++;(st.obras=st.obras||[]).push({r:st.rolda,q})};
-const metas=r=>({exp:Math.ceil(r*.4),dar:Math.ceil(r*.6),des:Math.ceil(r*.3)});
+const metas=(r,e)=>({exp:Math.ceil(r*(e===1?.7:e?.55:.4)),dar:Math.ceil(r*.6),des:Math.ceil(r*.3)});
 // comida que aguanta (x.dur, st.pdur, parte de x.com e st.pota); o demais é fresco e o que sobra tras cear estrágase
 const DURA={illa:[0,6],inverno:[1,2,6],riada:[1,5,6],deserto:[0,1],balsa:[0,6],selva:[2,6],planeta:[1,6],apagon:[0,1,3,6]};
 M.DURA=DURA;
@@ -169,6 +170,42 @@ const poC=(st,x,t,n)=>{x.com+=n;if(DURA[st.tema].includes(t))x.dur+=VAL[t]};
 const quitaC=(x,n)=>{const f=x.com-x.dur,k=Math.max(0,n-f);x.com-=n;x.dur-=k;return k}; // sae antes o fresco
 const quitaP=st=>{st.pota--;st.pdur=Math.min(st.pdur,st.pota)};
 const daP=(st,x,n)=>{st.pdur+=quitaC(x,n);st.pota+=n;x.dadas+=n;x.pon=(x.pon||0)+n};
+// Tres xeitos de explorar (st.est), segundo o lugar: 0 repartirse (sabedes onde está todo), 1 á sorte (un só mazo), 2 descubrir (o mazo e, ademais, sitios que van aparecendo e se esgotan)
+const MODO={illa:1,inverno:1,balsa:1,selva:2,deserto:2,planeta:2};M.MODO=MODO;
+const cabeL=st=>Math.max(1,Math.ceil(st.xog.length/5));
+// @servidor: vai ao ficheiro das táboas, para que caiba a subida
+// levanta n cartas do mazo: comida, leña, un obxecto, algo que fere, un sitio novo ou nada
+function levanta(st,x,n,nex,d,h){const l=[],A=st.comes?.[st.rolda-1]??1,viv=st.xog.filter(y=>!y.morto).length,u=st.du,a={cs:l,c:0},tem=o=>x.obx.includes(o);
+  let mal=.1+.09*u;if(st.tema==='selva')mal=nex>=Math.max(3,Math.ceil(viv/2))?0:nex===1?mal*1.5:mal;
+  for(let i=0;i<n&&!x.morto;i++){let q=Math.random();
+    if(q<mal){if(tem(12))l.push({n:1});else if(h.gasta(x,6))l.push({bo:1});else{const c={f:h.pick([10,10,12])};if(tem(13)){x.com+=2;a.c+=2;c.c=2}l.push(c);h.dano(st,x,1,'exp',d)}continue}
+    q=(q-mal)/(1-mal);const oc=st.est===2?['rui','len','pes'].filter(k=>!st.lug[k]):[],ps=oc.length?.13:0,po=st.un?.15:.09,pc=Math.max(.12,.56-.2*u),pl=.27-.03*u;
+    if(q<ps){const k=h.pick(oc);st.lug[k]=k==='rui'?Math.max(2,Math.round(st.xog.length*.35)):Math.max(3,Math.round(st.xog.length*.7));st.nov.push({r:st.rolda,k,x:x.id});l.push({p:k});continue}
+    q=(q-ps)/(1-ps);
+    if(q<po){const o=st.un&&Math.random()<.5?h.pick([0,7]):Math.random()<.18?h.propio(st):h.rnd(10);x.obx.push(o);a.o=o;l.push({o})}
+    else if(q<po+pc)l.push(h.come(st,x,h.pick(h.COMES[A]),a));
+    else if(q<po+pc+pl){const c={l:2+(tem(7)?1:0)+(tem(15)?1:0),m:1};st.lena+=c.l;st.mat++;l.push(c)}
+    else l.push({n:1})}
+  return a}
+// un sitio xa descuberto: seguro, pero caben poucas persoas e esgótase (e entón hai que volver atopalo)
+function visita(st,k,l,h){const c=h.cabeL(st);h.mix(l).forEach((x,i)=>{if(i>=c||st.lug[k]<1){x.achou={cs:[{t0:1}],c:0};return}
+  st.lug[k]--;const a=x.achou={cs:[],c:0};
+  if(k==='len'){const z={l:2+(x.obx.includes(7)?1:0),m:1};st.lena+=z.l;st.mat++;a.cs.push(z)}
+  else if(k==='pes')a.cs.push(h.come(st,x,h.pick([3,4]),a));
+  else{const o=st.un&&Math.random()<.5?h.pick([0,7]):h.rnd(10);x.obx.push(o);a.o=o;a.cs.push({o})}});
+  if(l.length&&st.lug[k]<1)st.esg.push({r:st.rolda,k})}
+// @fin
+const come=(st,x,t,a)=>{if(t===7&&x.seta)t=0;const n=VAL[t]+(t!==7&&x.obx.includes(4)?1:0)+(t!==7&&st.banco?1:0),c={t,c:n};
+  // o pequeno e fresco non dá para compartir: cómese no momento e dá vida
+  if(t<3&&!DURA[st.tema].includes(t)){x.vid=Math.min(7,x.vid+n);return{t,c:0,s:n}}
+  poC(st,x,t,n);a.c+=n;if(t===6&&x.vid<7){x.vid++;c.v=1}if(t===7)x.seta=true;return c};
+const axud=()=>({gasta,dano,pick,mix,rnd,COMES,come,cabeL,propio:st=>10+TEMAS.sup.indexOf(st.tema)});
+// con 1 vida, cada mañá tócache unha manía (só a ve quen a ten); con 2 ou máis, pasa. A 0 son voces: ás veces din a verdade
+// @servidor
+function tolea(st,f){const us=new Set();for(const x of st.xog){if(x.morto||x.vid>1){x.tol=null;continue}if(x.tol!=null&&f!=='dia'){us.add(x.tol);continue}
+  const l=[...Array(16).keys()].filter(i=>!us.has(i)&&i!==x.tol&&!st.xog.some(y=>y!==x&&y.tol===i));x.tol=pick(l.length?l:[1]);us.add(x.tol);x.ntol=(x.ntol||0)+1;const v=st.xog.filter(y=>!y.morto&&y!==x);x.tox=v.length?pick(v).id:null;
+  const c=st.cartas[f==='escuro'?st.rolda:st.rolda-1];x.tov=Math.random()<.5&&c!=null?c:rnd(17)}}
+// @fin
 const vivo=x=>!x.morto,gasta=(x,o)=>{const i=x.obx.indexOf(o);if(i<0)return false;x.obx.splice(i,1);return true};
 function dano(st,x,n,causa,d){if(x.morto)return;if(x.escudo&&n>0){n--;x.escudo=false;d.gardas.push(x.id)}if(n<=0)return;x.vid-=n;d.danos.push({x:x.id,n,c:causa});
   if(x.vid<=0){x.vid=0;x.morto=st.rolda;d.mortos.push(x.id);x.her={com:x.com,dur:x.dur,obx:x.obx,ex:causa==='exp'};x.com=x.dur=0;x.obx=[]}}
@@ -182,6 +219,8 @@ const legarT=st=>{for(const x of st.xog){const h=x.her,y=h?.por&&X(st,h.por);if(
     st.pota+=h.com;st.pdur+=h.dur;st.arc.push(...h.obx)}
   st.leg.push({r:st.rolda,f:st.fase,x:x.id,...(h.solo?{solo:1}:{com:h.com,obx:h.obx})})}};
 // SÓ PODE QUEDAR UN: cada amencer hai menos prazas e quen menos vidas ten queda atrás; na última noite só hai unha. Atácase ás mans (1) ou con arma (2), hai pactos de dous, e quen vai perdendo escolle como segue a historia (a noite e o xiro do día seguinte).
+// @servidor
+function soUn(h){const{X,vivo,dano,pick,mix,remata}=h;
 const ARMAS=[0,7,15],armado=x=>x.obx.some(o=>ARMAS.includes(o)),socio=(st,x)=>{const y=x.pac&&X(st,x.pac);return y&&vivo(y)&&y.pac===x.id?y:null};
 // xiros: 1 abundancia, 2 escaseza, 3 tregua, 4 sen lúa (vixiar non serve), 5 cartas á vista, 6 unha arma no arcón, 7 a pota sortéase, 8 festín
 const maioria=l=>{const c={};for(const i of l)c[i]=(c[i]||0)+1;const m=Math.max(...Object.values(c));return l.length?+pick(Object.keys(c).filter(k=>c[k]===m)):null};
@@ -197,16 +236,20 @@ function ataques(st,d){const l=mix(st.xog.filter(x=>vivo(x)&&x.noi?.q==='atacar'
     if(s)x.pac=y.pac=null;x.at={x:y.id,n};d.atk.push({x:y.id,n});
     const ve=st.giro===4?[]:gar.filter(g=>g!==y&&Math.random()<.7);if(vivo(y)&&n&&Math.random()<.35)ve.push(y);for(const g of new Set(ve))g.viu.push({x:x.id,atk:y.id});
     if(n){dano(st,y,n,'atk',d);if(y.morto&&(y.her.com||y.her.obx.length)&&!st.xog.some(q=>q.her?.por===x.id))y.her.por=x.id}}}
+return{ARMAS,armado,socio,maioria,prazas,atras,acabaU,ataques}}
+// @fin
+const{ARMAS,armado,socio,maioria,prazas,atras,acabaU,ataques}=soUn({X,vivo,dano,pick,mix,remata});
 G.sup={
-  inicia(st){const n=st.xog.length;const nf=3; // 2 vidas fixas e 3 fichas ao aire: cada cara, unha vida máis. Vese na pantalla de todos.
+  inicia(st){const n=st.xog.length;st.est=MODO[st.tema]||0;st.lug=st.est===2?{rui:0,len:0,pes:0}:null;st.nov=[];st.esg=[];const nf=3; // 2 vidas fixas e 3 fichas ao aire: cada cara, unha vida máis. Vese na pantalla de todos.
     st.xog.forEach(x=>{x.fl=Array.from({length:nf},()=>rnd(2));x.vid=2+x.fl.reduce((a,b)=>a+b,0);
-      x.v0=x.vid;x.com=x.dur=0;x.obx=[];x.nrou=0;x.viu=[];x.her=null;x.nexp=0;x.ndes=0;x.dadas=0});
+      x.v0=x.vid;x.com=x.dur=0;x.obx=[];x.nrou=0;x.viu=[];x.her=null;x.nexp=0;x.ndes=0;x.dadas=0;x.tol=null;x.ntol=0});
     const ms=mix([0,1,2,3,4,5,6,7,8,0,1,2,3,4,5,7,8,1,2,4]);st.xog.forEach((x,i)=>{x.mis=ms[i];if(x.mis===1)x.prot=pick(st.xog.filter(y=>y!==x)).id;if(st.un)x.mis=x.prot=null;x.apo=x.pac=x.at=x.xi=null});st.giro=st.xg=0;st.gob=null;st.opN=st.opG=[];
     st.pota=Math.max(1,azar(n*(.8+(FP[st.tema]||0))));st.pdur=st.pota;st.arc=[];st.arl=[];st.leg=[];st.du=st.un?.7:DUR3(st);st.mat=0;st.cons=[0,0,0,0];st.obras=[];st.axuda=null;st.banco=false;st.lena=st.k=Math.max(1,Math.round(n/(n>9?3.5:4)));{const z=mazo(st.roldas);st.cartas=z.n;st.outra=z.n.map((c,i)=>n>7&&i&&Math.random()<(n>13?.65:n>8?.45:.35)?pick([10,12,13].filter(q=>q!==c)):null);st.comes=z.c;st.rescate=st.un?st.roldas:st.roldas-rnd(3)}if(st.un)st.outra=st.cartas.map((c,i)=>i&&Math.random()<.15+.4*i/st.roldas?pick([8,9,10,12,13].filter(q=>q!==c)):null);st.xefe=rnd(n);st.diario=[];st.rac=null},
   entra(st,f){
     if(f==='achados'||f==='escuro')cad(st);
+    if(f!=='dia'&&f!=='papeis')tolea(st,f);
     if(st.un&&f==='escuro'){const m=st.xog.filter(x=>!vivo(x)),v=mix(st.xog.filter(vivo)).sort((a,b)=>a.vid-b.vid);st.gob=(m.length?m:v.slice(0,1)).map(x=>x.id);st.opG=mix([1,2,3,4,5,6,7,8].filter(g=>g!==st.giro)).slice(0,3);for(const x of st.xog)x.xi=null}
-    if(f==='dia'){st.rolda++;st.banco=st.tema==='balsa'&&Math.random()<(st.xog.length>7?.16:.3);if(ten(st,16))st.lena++;st.aug=false;st.rac=null;for(const x of st.xog){x.que=null;x.gar=null;x.achou=null;x.pub=null;x.seta=false;x.noi=null;x.di=null;x.pon=0;x.viu=[];x.roubo=null;x.pod=0;x.esc=x.at=null}
+    if(f==='dia'){st.rolda++;st.banco=st.tema==='balsa'&&Math.random()<(st.xog.length>7?.16:.3);if(ten(st,16))st.lena++;st.aug=false;st.rac=null;for(const x of st.xog){x.que=null;x.gar=null;x.achou=null;x.pub=null;x.seta=false;x.noi=null;x.di=null;x.pon=0;x.viu=[];x.roubo=null;x.pod=0;x.esc=x.at=null;x.nc=0}tolea(st,f);
       if(st.un){st.giro=st.xg||0;st.xg=0;const g=st.giro,n=st.xog.filter(vivo).length;if(g===1)st.comes[st.rolda-1]=2;if(g===2)st.comes[st.rolda-1]=0;if(g===6)st.arc.push(pick([0,7]));if(g===8)st.pota+=Math.ceil(n*.6);st.opN=NIV.map(pick)}
       // se cae moita xente e non hai que comer, unha vez por partida aparece comida
       {const v=st.xog.filter(vivo).length;if(!st.un&&!st.axuda&&st.rolda>=3&&v<st.xog.length*.8&&st.pota<v*.6){const c=Math.ceil(v*.6);st.pota+=c;st.axuda={r:st.rolda,n:c}}}
@@ -214,7 +257,7 @@ G.sup={
   toca:(st,x)=>st.fase==='dia'?true:st.fase==='reparto'?vivo(x):true,
   acc(st,x,a,d){
     if(a==='facer'&&st.fase==='dia'){
-      if(vivo(x)){if(!['exp','len','pes','des'].includes(d.que))return'non';x.que=d.que}
+      if(vivo(x)){if(st.est){if(d.que==='exp')x.nc=lim(d.n||1,1,Math.min(3,x.vid));else if(d.que!=='des'&&!(st.lug&&st.lug[d.que]>0))return'non'}else if(!['exp','len','pes','des'].includes(d.que))return'non';x.que=d.que}
       else if(st.un){const c=+d.x;if(!st.opN.includes(c))return'non';x.que='esc';x.esc=c}
       else if(d.que==='aug')x.que='aug';else{const y=X(st,d.x);if(!y||!vivo(y))return'non';x.que='gar';x.gar=y.id}
       x.feito=true;return null}
@@ -244,12 +287,14 @@ G.sup={
       if(st.un){for(const x of st.xog)x.vn=x.vid;const c=maioria(st.xog.filter(x=>x.que==='esc').map(x=>x.esc));if(c!=null){st.cartas[st.rolda-1]=c;st.elix=st.rolda}}
       for(const x of st.xog){if(!vivo(x)){if(x.que==='aug')st.aug=true;if(x.que==='gar'&&X(st,x.gar))X(st,x.gar).escudo=true;continue}
         x.pub=x.que;const r=Math.random();
+        if(st.est&&x.que&&x.que!=='des'){if(x.que==='exp'){x.nexp++;x.vid-=Math.max(0,x.nc-1);x.achou=levanta(st,x,x.nc,nex,d,axud())}continue}
         if(x.que==='exp'){x.nexp++;if(x.obx.includes(15))st.lena++;if(r>=mal&&!x.obx.includes(12)){if(x.obx.includes(13))x.com+=2;if(gasta(x,6))x.achou={bo:1};else{x.achou={f:1,c:x.obx.includes(13)?2:0};dano(st,x,1,'exp',d)}}
           else if(r<.36){const t=r<.13?5:3+rnd(2);poC(st,x,t,VAL[t]);x.achou={c:VAL[t],t}}else if(r<(st.un?.6:.52)){const o=st.un&&Math.random()<.5?pick([0,7]):Math.random()<.18?10+TEMAS.sup.indexOf(st.tema):rnd(N_OBX);x.obx.push(o);x.achou={o}}else{x.com++;st.lena++;st.mat+=2;x.achou={c:1,l:1,m:2}}}
         else if(x.que==='len'){const n=x.obx.includes(7)?3:2;st.lena+=n;st.mat++;x.achou={l:n,m:1}}
         else if(x.que==='pes'){const t=Math.random()<.8*st.du+(st.un?.35*st.rolda/st.roldas:0)?pick([0,1,2,7]):pick(COMES[st.comes?.[st.rolda-1]??1]),n=VAL[t]+(x.obx.includes(4)?1:0)+(st.banco?1:0);poC(st,x,t,n);x.achou={c:n,t};
           if(t===6&&x.vid<7){x.vid++;x.achou.v=1}if(t===7)x.seta=true}
         else if(x.que==='des'){x.ndes++;x.desc=true;x.achou={d:1}}else x.achou={}}
+      if(st.est===2)for(const k of['rui','len','pes'])visita(st,k,st.xog.filter(x=>vivo(x)&&x.que===k),axud());
       st.log.push({r:st.rolda,k:'d',l:st.xog.filter(x=>x.que).map(x=>[x.id,x.que])});for(const x of st.xog)if(x.achou)x.log.push({r:st.rolda,k:'d',que:x.que,a:x.achou});
       st.dia=d;if(ten(st,17))st.aug=true;if(st.un&&st.xog.filter(vivo).length<2)return acabaU(st,now);return st.xog.some(vivo)?fase(st,'achados',now):remata(st,false,now)}
     case'achados':legarT(st);if(st.un&&st.xog.filter(vivo).length<2)return acabaU(st,now);return fase(st,'reparto',now);
@@ -263,7 +308,7 @@ G.sup={
       if(!st.rac)st.rac=[...v].sort((a,b)=>(a.com>0)-(b.com>0)||a.vid-b.vid).slice(0,st.pota).map(x=>x.id);
       d.rac=[];
       for(const x of v){let comeu=false;if(st.rac.includes(x.id)&&st.pota>0){quitaP(st);d.rac.push(x.id);comeu=true}else if(x.com>0){quitaC(x,1);comeu=true}
-        if(comeu){if(x.desc)x.vid=Math.min(7,x.vid+1)}else if(gasta(x,5))d.auga=(d.auga||[]).concat(x.id);else dano(st,x,1,'fame',d);x.desc=false}
+        if(comeu){if(x.desc||(st.est&&x.nc>1))x.vid=Math.min(7,x.vid+1)}else if(gasta(x,5))d.auga=(d.auga||[]).concat(x.id);else dano(st,x,1,'fame',d);x.desc=false}
       if(!st.cons[3]){d.pod=st.pota-st.pdur;st.pota=st.pdur}
       for(const x of st.xog){x.pod=x.com-x.dur;x.com=x.dur}
       if(st.un)ataques(st,d);
@@ -295,7 +340,7 @@ G.sup={
       for(const x of st.xog)x.escudo=false;if(st.un)atras(st,d);st.diario.push(d);st.log.push({r:st.rolda,k:'e',c,x:st.xog[st.xefe].id,rac:d.rac,lume:d.lume,mortos:d.mortos});return fase(st,'escuro',now)}
     case'escuro':{legarT(st);const v=st.xog.filter(vivo).length;if(st.un){if(v<2||st.rolda>=st.rescate)return acabaU(st,now);st.xg=maioria(st.xog.filter(x=>x.xi).map(x=>x.xi))||0;return fase(st,'dia',now)}return!v?remata(st,false,now):st.rolda>=(st.rescate||st.roldas)?remata(st,v>=precisas(st),now):fase(st,'dia',now)}}},
   peche(st){if(st.un){for(const x of st.xog){x.acerta=!!x.apo&&x.apo===st.gana;x.gana=x.id===st.gana}return}for(const x of st.xog){const v=vivo(x);
-    x.cumpre=[x.com>=2,X(st,x.prot)&&vivo(X(st,x.prot)),v&&x.nexp>=metas(st.roldas).exp,x.vid>=5,x.obx.length>=2,x.dadas>=metas(st.roldas).dar,!v&&x.morto<st.rolda&&!!st.gana,v&&x.ndes>=metas(st.roldas).des,x.nrou>=2][x.mis]?1:0;x.gana=!!st.gana}},
+    x.cumpre=[x.com>=2,X(st,x.prot)&&vivo(X(st,x.prot)),v&&x.nexp>=metas(st.roldas,st.est).exp,x.vid>=5,x.obx.length>=2,x.dadas>=metas(st.roldas,st.est).dar,!v&&x.morto<st.rolda&&!!st.gana,v&&x.ndes>=metas(st.roldas,st.est).des,x.nrou>=2][x.mis]?1:0;x.gana=!!st.gana}},
   bot(st,x){
     if(st.un){const v=st.xog.filter(y=>vivo(y)&&y!==x),fz=y=>y.vid+Math.random()*2;
       if(!vivo(x)&&!x.apo&&v.length)x.apo=[...v].sort((a,b)=>fz(b)-fz(a))[0].id;
@@ -306,19 +351,23 @@ G.sup={
     {const h=vivo(x)&&st.xog.find(y=>y.her?.por===x.id)?.her;if(h&&Math.random()<([4,8].includes(x.mis)?.6:.12))h.col=h.obx.length?pick(h.obx):'com'}
     if(st.fase==='dia'){if(!vivo(x)){const v=st.xog.filter(vivo);if(Math.random()<.4||!v.length)x.que='aug';else{x.que='gar';x.gar=[...v].sort((a,b)=>a.vid-b.vid)[0].id}return}
       const v=st.xog.filter(vivo),m=v.length,com=v.reduce((a,y)=>a+y.com,st.pota),A=st.comes?.[st.rolda-1],w=[['exp',1.1],['pes',com<m?2.2+(A===2?1:A===0?-.8:0):.7],['len',st.lena<3*st.k?1.6:st.mat<3?.8:.25],['des',x.vid<=2?1.8:x.vid<=3?.5:.05]];
+      if(st.est){const a=com>=m&&st.lena>=2*st.k,L=st.lug?Object.keys(st.lug).filter(k=>st.lug[k]>0):[];
+        if(Math.random()<(x.vid<=1?.75:x.vid===2?.4:x.vid===3?.12:.03)){x.que='des';return}
+        if(L.length&&Math.random()<cabeL(st)*L.length/m*1.1){const f=L.filter(k=>k==='pes'?com<m*1.3:k==='len'?st.lena<3*st.k:true);if(f.length){x.que=pick(f);return}}
+        x.que='exp';x.nc=x.vid>=4&&!a?(Math.random()<.3?3:2):x.vid>=3?(Math.random()<.75?2:1):x.vid===2&&Math.random()<.35?2:1;return}
       if(x.vid<=2)w[0][1]=.1;let r=Math.random()*w.reduce((a,z)=>a+z[1],0);x.que=w.find(z=>(r-=z[1])<=0)?.[0]||'pes'}
     if(st.fase==='achados'&&vivo(x)){if(x.seta){x.seta=false;if(x.vid>=3||(x.vid===1&&x.com+st.pota<1)){if(Math.random()<.5){x.vid=Math.min(7,x.vid+1);x.com+=2;x.achou.sr=1}else{x.achou.sr=2;dano(st,x,1,'seta',st.dia),cad(st)}st.setas=(st.setas||[]).concat({r:st.rolda,x:x.id,b:x.achou.sr===1})}else x.achou.sr=0}if(!vivo(x))return;const g=x.mis===0?x.com-Math.min(2,x.dur):Math.random()<(st.un?.6:.12)?Math.max(0,x.com-1):x.com;if(g>0)daP(st,x,g);const ga=x.com>0;if(x.mis!==4)for(const o of[...x.obx])if(!(st.un&&(ARMAS.includes(o)||Math.random()<.5))&&[0,2,3,8,9,10,11,14,16,17].includes(o)&&Math.random()<.5){x.obx.splice(x.obx.indexOf(o),1);st.arc.push(o);st.arl.push({r:st.rolda,x:x.id,o,k:'p'})}
-      if(['exp','pes'].includes(x.pub))x.di=x.pon?1:ga?(Math.random()<.6?0:1):x.achou?.o!=null&&x.obx.includes(x.achou.o)?(Math.random()<.5?0:2):x.achou?.c?1:0;
+      if(['exp','pes','rui'].includes(x.pub))x.di=x.pon?1:ga?(Math.random()<.6?0:1):x.achou?.o!=null&&x.obx.includes(x.achou.o)?(Math.random()<.5?0:2):x.achou?.c?1:0;
       if(ten(st,2)&&(x.obx.includes(2)||st.arc.includes(2))){const m=[...st.xog.filter(vivo)].sort((a,b)=>a.vid-b.vid)[0];if(m.vid<=2){const l=x.obx.includes(2)?x.obx:st.arc;l.splice(l.indexOf(2),1);m.vid+=2;st.curas=(st.curas||[]).concat({r:st.rolda,de:x.id,a:m.id})}}
       if(st.tema==='apagon'&&st.pota<st.xog.filter(vivo).length){const i=x.obx.findIndex(o=>[0,4,5,7,9,17].includes(o));if(i>=0&&Math.random()<.6){x.obx.splice(i,1);st.pota+=2}}}
     if(st.fase==='reparto'&&st.xog[st.xefe]!==x){const q=Math.random(),pr=x.mis===8&&x.nrou<2?.3:x.mis===4&&st.arc.length&&x.obx.length<2?.2:x.vid<=2&&x.com<1?.12:.03;
       x.noi=q<pr?{q:'roubar',o:st.arc.length&&(x.mis===4||x.mis===8&&Math.random()<.5)?pick(st.arc):'com'}:{q:q>.82&&!x.desc?'vixiar':'durmir',o:null}}
     if(st.fase==='reparto'&&st.xog[st.xefe]===x){const m=st.xog.filter(vivo).length;for(const q of[3,0,1,2,0,1])if(podeC(st,q)&&st.lena-CUSTO[q][0]>=st.k*(q===0?1:2)&&!(q===0&&st.cons[0]*3>=m))constr(st,q);st.rac=st.xog.filter(vivo).sort((a,b)=>(a.com>0)-(b.com>0)||a.vid-b.vid).slice(0,st.pota).map(y=>y.id)}},
   vista(st,x,o,fin){const sol=['achados','reparto','escuro'].includes(st.fase)||fin;
-    Object.assign(o,{un:!!st.un,praz:st.un?prazas(st,Math.max(1,st.rolda)):0,giro:st.giro||0,gob:st.un&&st.fase==='escuro'?st.gob:null,elix:st.elix===st.rolda,...(fin&&st.un?{sorte:!!st.sorte,quedan:st.quedan}:{}),come:st.comes?.[st.rolda-1]??1,chega:(st.fase==='escuro'||fin)&&st.rolda>=(st.rescate||st.roldas),banco:!!st.banco,pota:st.pota,lena:st.lena,k:st.k,xefe:st.xog[st.xefe]?.id,aug:st.aug&&st.fase!=='dia'&&st.fase!=='papeis'?st.cartas[st.rolda-1]:null,aug2:st.aug&&st.fase!=='dia'&&st.fase!=='papeis'?st.outra[st.rolda-1]:null,frio:3*st.k,arc:st.arc,leg:st.leg.filter(z=>st.fase==='reparto'?z.f==='achados'&&z.r===st.rolda:st.fase==='dia'&&z.f==='escuro'&&z.r===st.rolda-1),arl:st.arl.filter(z=>z.r===st.rolda),pfres:st.pota-st.pdur,mat:st.mat,cons:st.cons,custo:CUSTO,pode:[0,1,2,3].map(q=>podeC(st,q)),tope:[0,1,2,3].map(q=>st.cons[q]>=topeC(st,q)),nv:feridos(st),obras:(st.obras||[]).filter(z=>z.r===st.rolda).map(z=>z.q),metas:metas(st.roldas),
+    Object.assign(o,{est:st.est||0,lug:st.lug,cabe:cabeL(st),nov:(st.nov||[]).filter(z=>z.r===st.rolda),esg:(st.esg||[]).filter(z=>z.r===st.rolda),un:!!st.un,praz:st.un?prazas(st,Math.max(1,st.rolda)):0,giro:st.giro||0,gob:st.un&&st.fase==='escuro'?st.gob:null,elix:st.elix===st.rolda,...(fin&&st.un?{sorte:!!st.sorte,quedan:st.quedan}:{}),come:st.comes?.[st.rolda-1]??1,chega:(st.fase==='escuro'||fin)&&st.rolda>=(st.rescate||st.roldas),banco:!!st.banco,pota:st.pota,lena:st.lena,k:st.k,xefe:st.xog[st.xefe]?.id,aug:st.aug&&st.fase!=='dia'&&st.fase!=='papeis'?st.cartas[st.rolda-1]:null,aug2:st.aug&&st.fase!=='dia'&&st.fase!=='papeis'?st.outra[st.rolda-1]:null,frio:3*st.k,arc:st.arc,leg:st.leg.filter(z=>st.fase==='reparto'?z.f==='achados'&&z.r===st.rolda:st.fase==='dia'&&z.f==='escuro'&&z.r===st.rolda-1),arl:st.arl.filter(z=>z.r===st.rolda),pfres:st.pota-st.pdur,mat:st.mat,cons:st.cons,custo:CUSTO,pode:[0,1,2,3].map(q=>podeC(st,q)),tope:[0,1,2,3].map(q=>st.cons[q]>=topeC(st,q)),nv:feridos(st),obras:(st.obras||[]).filter(z=>z.r===st.rolda).map(z=>z.q),metas:metas(st.roldas,st.est),
       diario:st.fase==='escuro'||fin?st.diario[st.diario.length-1]||null:null,dia:sol?st.dia:null,rac:st.rac,curas:(st.curas||[]).filter(c=>c.r===st.rolda),setas:(st.setas||[]).filter(c=>c.r===st.rolda),nf:st.xog[0]?.fl?.length||0});
-    o.xog.forEach((p,i)=>{const y=st.xog[i];p.vid=y.vid;p.morto=y.morto||0;p.fl=y.fl;p.v0=y.v0;if(sol&&vivo(y)){p.di=y.di;p.pon=y.pon||0}p.que=sol&&vivo(y)?y.pub:null;if(sol&&st.giro===5&&vivo(y)&&y.achou){const h=y.achou;p.ach={t:h.t,o:h.o,c:h.c,l:h.l,f:h.f}}if(fin){p.mis=y.mis;p.prot=y.prot;p.cumpre=y.cumpre;p.com=y.com;p.obx=y.obx;p.nrou=y.nrou;p.apo=y.apo;p.acerta=y.acerta;p.gana=y.gana}});
-    if(x)Object.assign(o.eu,{vid:x.vid,v0:x.v0,com:x.com,dur:x.dur,corpo:(z=>z&&{x:z.id,com:z.her.com,obx:z.her.obx,col:z.her.col??null})(vivo(x)&&st.xog.find(y=>y.her?.por===x.id)),noi:x.noi,di:x.di,pod:x.pod,...(st.fase==='escuro'?{viu:x.viu,roubo:x.roubo,at:x.at}:{}),...(st.un?{apo:x.apo,pac:x.pac,soc:socio(st,x)?.id||null,pro:vivo(x)?st.xog.filter(y=>vivo(y)&&y.pac===x.id&&x.pac!==y.id).map(y=>y.id):[],arma:armado(x),opN:vivo(x)?[]:st.opN,esc:x.esc,opG:st.fase==='escuro'&&st.gob?.includes(x.id)?st.opG:[],xi:x.xi}:{}),obx:x.obx,mis:x.mis,prot:x.prot,que:x.que,gar:x.gar,achou:sol?x.achou:null,seta:!!x.seta,fl:x.fl,morto:x.morto||0})}};
+    o.xog.forEach((p,i)=>{const y=st.xog[i];p.vid=y.vid;p.morto=y.morto||0;p.fl=y.fl;p.v0=y.v0;if(sol&&vivo(y)){p.di=y.di;p.pon=y.pon||0}p.que=sol&&vivo(y)?y.pub:null;p.nc=p.que==='exp'?y.nc:0;p.tolo=vivo(y)&&y.tol!=null?1:0;if(fin)p.ntol=y.ntol||0;if(sol&&st.giro===5&&vivo(y)&&y.achou){const h=y.achou;p.ach=h.cs?{cs:h.cs}:{t:h.t,o:h.o,c:h.c,l:h.l,f:h.f}}if(fin){p.mis=y.mis;p.prot=y.prot;p.cumpre=y.cumpre;p.com=y.com;p.obx=y.obx;p.nrou=y.nrou;p.apo=y.apo;p.acerta=y.acerta;p.gana=y.gana}});
+    if(x)Object.assign(o.eu,{tol:vivo(x)?x.tol:null,tox:x.tox,tov:x.tol===0?x.tov:null,nc:x.nc,vid:x.vid,v0:x.v0,com:x.com,dur:x.dur,corpo:(z=>z&&{x:z.id,com:z.her.com,obx:z.her.obx,col:z.her.col??null})(vivo(x)&&st.xog.find(y=>y.her?.por===x.id)),noi:x.noi,di:x.di,pod:x.pod,...(st.fase==='escuro'?{viu:x.viu,roubo:x.roubo,at:x.at}:{}),...(st.un?{apo:x.apo,pac:x.pac,soc:socio(st,x)?.id||null,pro:vivo(x)?st.xog.filter(y=>vivo(y)&&y.pac===x.id&&x.pac!==y.id).map(y=>y.id):[],arma:armado(x),opN:vivo(x)?[]:st.opN,esc:x.esc,opG:st.fase==='escuro'&&st.gob?.includes(x.id)?st.opG:[],xi:x.xi}:{}),obx:x.obx,mis:x.mis,prot:x.prot,que:x.que,gar:x.gar,achou:sol?x.achou:null,seta:!!x.seta,fl:x.fl,morto:x.morto||0})}};
 
 // ---------- o común: sala de espera, reloxo, xente simulada e vista
 function accion(st,t,a,d,now){const x=eu(st,t);if(!x)return'quen';const host=st.xog[0]===x,g=G[st.xogo];d=d||{};

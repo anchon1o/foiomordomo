@@ -43,6 +43,9 @@ function planoSab(v,t,sel,p){const P=PLSAB[v.tema]||PLSAB.nave;
 
 // Obxectos debuxados (48×48). Cada trazo: clase:forma. a acento, t claro, s medio, g escuro, l liña fina, L liña grosa. «o x,y,r» é un círculo.
 const DBX={
+ espiral:'L:M24 25q-1-5 4-5t8 8-10 11-14-12T25 10t17 17-15 18',
+ sitio:'s:M24 46L10 26Q6 6 24 4z|t:M24 46L38 26Q42 6 24 4z|g:o24,19,8|a:o24,19,4.5',
+ nada:'s:o24,24,15|g:o24,24,10|L:M12 36L36 12',
  calma:'a:M28 4a20 20 0 1 0 16 28A17 17 0 0 1 28 4z|t:o38,10,1.500|t:o42,20,1.500|t:o34,18,1',
  xeada:'L:M24 4v40M6.700 14l34.600 20M6.700 34l34.600-20|l:M24 4l-5 5M24 4l5 5M24 44l-5-5M24 44l5-5M6.700 14l7 1M6.700 14l2 7M41.300 34l-7-1M41.300 34l-2-7M6.700 34l2-7M6.700 34l7-1M41.300 14l-7 1M41.300 14l-2 7',
  treboada:'s:M12 26a8 8 0 0 1 2-16 11 11 0 0 1 21 2 7 7 0 0 1 1 14z|a:M24 20l-8 13h7l-3 13 12-17h-7l4-9z',
