@@ -324,7 +324,7 @@ G.sup={
 function accion(st,t,a,d,now){const x=eu(st,t);if(!x)return'quen';const host=st.xog[0]===x,g=G[st.xogo];d=d||{};
   if(st.pausa&&a!=='pausa')return'pausa';
   switch(a){
-  case'iniciar':{if(!host||st.fase!=='lobby')return'non';if(st.xog.length<4)return'poucos';const ps=mix([...Array(20).keys()]);st.xog.forEach((y,i)=>y.p=ps[i]);st.rolda=0;st.med=0;st.chat=[];st.log=[];st.np=(st.np||0)+1;for(const y of st.xog)y.log=[];g.inicia(st,now);
+  case'iniciar':{if(!host||st.fase!=='lobby')return'non';if(st.xog.length<4)return'poucos';const ps=M.repXente();st.xog.forEach((y,i)=>y.p=ps[i]);st.rolda=0;st.med=0;st.chat=[];st.log=[];st.np=(st.np||0)+1;for(const y of st.xog)y.log=[];g.inicia(st,now);
     if(d.intro){st.fase='intro';st.t0=now;st.fin=now+lim(d.intro,8,150)*S;for(const y of st.xog)y.feito=!!y.bot}else fase(st,'papeis',now);return null}
   case'bots':{if(!host||st.fase!=='lobby')return'non';let n=lim(d.n,0,19);while(n-->0&&st.xog.length<20){const nm=NOMES.find(m=>!st.xog.some(z=>z.nome===m));if(!nm)break;unir(st,nm,true)}return null}
   case'botar':if(!host||st.fase!=='lobby'||d.x===x.id)return'non';st.xog=st.xog.filter(y=>y.id!==d.x);return null;

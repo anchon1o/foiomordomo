@@ -61,7 +61,10 @@ function cores(){if(coresX())return;const h=U.pax==='xogo'&&V()?H():HISTORIAS[U.
 let ultimo='';
 function pinta(forza){cores();const h=dous(U.pax==='ini'?pIni():U.pax==='crear'?pCrear():U.pax==='crearx'?pCrearX():U.pax==='elixe'?pElixe():U.pax==='modo'?pModo():U.pax==='unir'?pUnir():U.pax==='mesa'?pMesa():U.tele?tele():pXogo());if(h===ultimo&&!forza)return;ultimo=h;epilogoSe();
   const pg=$('.pag'),y=pg?.scrollTop||0,cx=$('.carr')?.scrollLeft,clave=U.pax+U.tab+(V()?.fase||'')+(V()?.rolda||'');const mesma=pinta.c===clave;pinta.c=clave;
-  const f=document.activeElement?.id;app.innerHTML=h;const p2=$('.pag');if(p2&&mesma)p2.scrollTop=y;if(cx&&$('.carr'))$('.carr').scrollLeft=cx;if(f)document.getElementById(f)?.focus()}
+  const f=document.activeElement?.id;app.innerHTML=h;const p2=$('.pag');if(p2&&mesma)p2.scrollTop=y;if(cx&&$('.carr'))$('.carr').scrollLeft=cx;if(f)document.getElementById(f)?.focus();cabeTele()}
+// na tele ten que verse todo sen mover nada: se unha columna non cabe, encolle ata que caiba
+function cabeTele(){if(!U.tele||innerWidth<innerHeight)return;for(const d of document.querySelectorAll('.tcorpo>div')){d.style.zoom='';for(let z=.95;z>.59&&d.scrollHeight>d.clientHeight+2;z-=.05)d.style.zoom=z.toFixed(2)}}
+document.fonts?.ready.then(cabeTele);
 const idioma=()=>`<div class="idioma"><button data-a="linguas" aria-label="${T('Cambiar idioma','Cambiar idioma')}">${BAND[U.lang]}</button>${U.abre?BAND.map((b,i)=>i===U.lang?'':`<button type="button" data-a="lingua" data-v="${i}" aria-label="${NL[i]}">${b}</button>`).join(''):''}</div>`;
 
 // ---- inicio
@@ -348,7 +351,7 @@ document.addEventListener('input',e=>{const d=e.target.dataset;if(d.c==='nome'){
 document.addEventListener('change',e=>{const d=e.target.dataset;if(d.c==='cid'){U.cid=+e.target.value;carteis()}if(d.c==='vant')F('vantaxe',{s:e.target.value,e:V().eu.vant?.e});if(d.c==='voto'){U.voto[d.k]=e.target.value;pinta()}});
 document.addEventListener('submit',async e=>{e.preventDefault();if(e.target.dataset.f==='libn')return;if(e.target.dataset.f==='obx'){const n=$('#onm').value.trim(),t=[...'dmrp'].map(k=>$('#o'+k).value).join('');if(!n)return erro('nome');if(U.cfg.obx.some(o=>o.t===t))return aviso(T('Xa hai outro obxecto igual en todo. Cambia algún trazo.','Ya hay otro objeto igual en todo. Cambia algún rasgo.'));U.cfg.obx.push({n,t});gardaCfg();pecha();return pinta()}if(e.target.dataset.f==='codigo'){const c=$('#scod').value;pecha();return entra(c)}
   const c=$('#ucod').value.trim().toUpperCase(),n=$('#unome').value.trim();if(!n)return erro('nome');U.ucod=c;ps('nome',n);const r=await insiste({a:'unir',cod:c,nome:n});r.erro?erro(r.erro):conecta(c,r.tok)});
-let anchoAnt=innerWidth;addEventListener('resize',()=>{if((anchoAnt<760)!==(innerWidth<760))pinta(1);anchoAnt=innerWidth});
+let anchoAnt=innerWidth;addEventListener('resize',()=>{if((anchoAnt<760)!==(innerWidth<760))pinta(1);else cabeTele();anchoAnt=innerWidth});
 // se a páxina se actualiza, a partida de proba segue onde estaba
 window.claude?.hot?.snapshot?.(()=>U.S?.proba?{st:U.S.st,pax:U.pax}:{});
 function arrancar(){const h=window.claude?.hot;if(h?.ready)h.ready(d=>{if(d?.st?.ver===4&&d.st.xog.length){U.pax='xogo';U.virado=d.st.fase!=='papeis';U.S=salaProba(null,'',0,recibe,d.st);pinta()}else arranca()});else arranca()}

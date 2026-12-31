@@ -57,6 +57,9 @@ const EQ={
  sab:{nave:[0.86,0.81,0.71,0.74,0.71,0.72],galeon:[0.85,0.81,0.71,0.75,0.71,0.72],caldeiras:[0.85,0.82,0.71,0.74,0.71,0.72],xerador:[0.86,0.81,0.71,0.74,0.71,0.72],dirixible:[0.99,0.93,0.84,0.87,0.85,0.85],presa:[0.69,0.67,0.6,0.65,0.64,0.67],circo:[0.86,0.82,0.71,0.74,0.71,0.72],asedio:[0.9,0.84,0.76,0.78,0.75,0.75]},
  sup:{illa:[0.64,0.58,0.21,0.35,0.28,0.08],inverno:[0.73,0.7,0.32,0.42,0.34,0.21],riada:[0.85,0.71,0.32,0.4,0.27,0.18],deserto:[0.76,0.66,0.32,0.35,0.35,0.16],balsa:[0.35,0.37,0.03,0.15,0.11,0.01],selva:[0.73,0.39,0.18,0.2,0.16,0.15],planeta:[0.7,0.58,0.28,0.34,0.32,0.21],apagon:[0.54,0.49,0.15,0.15,0.09,0.01]}},NQ=[4,6,8,10,14,20];
 const eqm=(st)=>{const l=EQ.mor?.[(st.delito==='roubo'?'r':'c')+(st.modo==='salon'?'s':'c')],n=st.xog.length;if(!l||st.tipo!=='inf')return 1;for(let i=1;i<6;i++)if(n<=NQ[i]){const a=NQ[i-1],b=NQ[i];return l[i-1]+(l[i]-l[i-1])*Math.max(0,n-a)/(b-a)}return l[5]};
+// cada personaxe ten a súa cor. Repártense por familias de cor: ata 10 persoas, ningunha parecida a outra
+const CORF=[[0,10],[1,8,11],[2,19],[3,13],[6,18],[4,17],[5,14],[7,12],[9],[15,16]];
+const repXente=()=>{const f=mix(CORF.map(l=>mix(l))),r=[];for(let i=0;i<3;i++)for(const l of f)if(l[i]!=null)r.push(l[i]);return r};
 function iniciar(st,now,intro){
   const n=st.xog.length,simple=st.nivel==='simple';if(n<4)return'poucos';
   if(st.modo==='salon'||st.salas.length<5)delete st.tarx;
@@ -68,7 +71,7 @@ function iniciar(st,now,intro){
   const rou=st.delito==='roubo',ca=rou?'b':'a',vis=new Set(),deCasa=t=>rou?`${t[3]==='1'?2:1}${[0,3,2,4,3][+t[1]]}0${t[1]==='1'?1:0}`:t;
   const agoch=i=>+!!st.tarx?.some(z=>z.n<28&&z.n%N_CART===i); // o que está agochado pola casa entra sempre na lista
   st.armas=[...st.obx.map(o=>({o:o.n,k:deCasa(o.t)})),...mix([...COD[ca][st.h].keys()]).sort((a,b)=>agoch(b)-agoch(a)).map(i=>({i,k:COD[ca][st.h][i]}))].filter(a=>!vis.has(a.k)&&vis.add(a.k)).slice(0,8).map(({k,...a})=>({...a,t:le(ca,k)}));
-  const xente=mix([...Array(N_XENTE).keys()]),rb=st.delito==='roubo',segr=mix([...Array(N_SEGR).keys()].filter(i=>!rb||!SEGR_CRIME.includes(i)));
+  const xente=repXente(),rb=st.delito==='roubo',segr=mix([...Array(N_SEGR).keys()].filter(i=>!rb||!SEGR_CRIME.includes(i)));
   if(rb&&st.quen==='sorpresa')st.quen='infiltrado'; // nos roubos vense os equipos: non se pode agochar
   st.tipo=st.quen==='sorpresa'?(Math.random()<.6?'inf':'cla'):st.quen==='clasico'?'cla':'inf';
   const ords=mix(st.xog.map(x=>x.id)),q=ords[0],nc=st.tipo==='inf'?(rb?(n>=17?3:n>=12?2:n>=6?1:0):(n>=18?3:n>=13?2:n>=9?1:0)):0;
@@ -364,6 +367,6 @@ function vista(st,t,now){
       agora:v?{...(st.tarx?{ag:st.tarx.filter(z=>z.s===v.s&&!z.lev&&!x.lidas.includes(z.n)).map(z=>({sob:z.n>=28,...(z.n>=28?{}:{l:z.l})}))}:{}),s:v.s,t0:v.t0,t1:v.t1,con:[...new Set(st.visitas.filter(w=>w!==v&&w.r===v.r&&w.s===v.s&&w.t1>v.t0).map(w=>w.x))]}:null};
     if(mal(x)){o.eu.sol=st.sol;o.eu.equipo=st.xog.filter(y=>mal(y)&&y!==x).map(y=>({id:y.id,rol:y.rol}));o.eu.postas=st.trampas.filter(z=>X(st,z.por)&&mal(X(st,z.por))).map(z=>z.s)}
   }return o}
-return{agocha,ob,EQ,KIT,SALAK,CLAVE,NV,encaixa,novo,unir,iniciar,accion,tick,vista,cod,REGRA,mal};
+return{agocha,ob,EQ,KIT,SALAK,CLAVE,NV,encaixa,novo,unir,iniciar,accion,tick,vista,cod,REGRA,mal,repXente};
 })();
 if(typeof module!=='undefined')module.exports=MOTOR;
