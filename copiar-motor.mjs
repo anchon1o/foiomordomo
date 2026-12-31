@@ -9,7 +9,7 @@ for(const[n,e]of[['TEMAS','TEMAS'],['NOMES','NOMES'],['DUR','DURO'],['DURA','DUR
 // as funcións pequenas de outros.js tamén van na táboa
 const lin=o.split('\n'),k=lin.findIndex(l=>l.startsWith('const S=1000,rnd=')),axu=lin.splice(k,3,'const{S,rnd,pick,mix,lim,txt,tok}=TB;').map(l=>l.replace(/;(\s*\/\/.*)?$/,';'));o=lin.join('\n');
 // e o bloque marcado @servidor (explorar), que só depende do que se lle pasa
-const bl=[];o=o.replace(/\/\/ @servidor[^\n]*\n([\s\S]*?)\/\/ @fin\n/g,(m,c)=>{bl.push(c.trim());return'const{'+[...c.matchAll(/^function (\w+)/gm)].map(z=>z[1]).filter(n=>['levanta','visita','soUn','tolea','coida','cad','legarT'].includes(n)).join()+'}=TB;\n'});
+const bl=[];o=o.replace(/\/\/ @servidor[^\n]*\n([\s\S]*?)\/\/ @fin\n/g,(m,c)=>{bl.push(c.trim());return'const{'+[...c.matchAll(/^function (\w+)/gm)].map(z=>z[1]).filter(n=>['levanta','visita','soUn','tolea','coida','manA','manB','manV','cad','legarT'].includes(n)).join()+'}=TB;\n'});
 pon(D+'motor.js',"import { TB } from './taboas.js';\n"+m+'\nexport { MOTOR };');pon(D+'outros.js',"import { MOTOR } from './motor.js';\nimport { TB } from './taboas.js';\n"+o);
-pon(D+'taboas.js',axu.join('\n')+'\n'+bl.join('\n')+'\nexport const TB={levanta,visita,soUn,tolea,coida,cad,legarT,S,rnd,pick,mix,lim,txt,tok,\n'+tab.map(([n,t])=>n+':'+t).join(',\n')+'\n};\n');
+pon(D+'taboas.js',axu.join('\n')+'\n'+bl.join('\n')+'\nexport const TB={levanta,visita,soUn,tolea,coida,manA,manB,manV,cad,legarT,S,rnd,pick,mix,lim,txt,tok,\n'+tab.map(([n,t])=>n+':'+t).join(',\n')+'\n};\n');
 const T=process.env.TERSER||'/tmp/w/node_modules/.bin/terser';if(existsSync(T))for(const f of['motor.js','outros.js'])execFileSync(T,[D+f,'--module','-c','passes=3,ecma=2020,pure_getters,unsafe_arrows','-m','--ecma','2020','-o',D+f]);

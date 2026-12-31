@@ -303,7 +303,7 @@ function recibe(v,e,desf){if(e==='volveu'){U.mala=null;return pinta()}if(e){if(e
   if(v.xogo)return recibeX(v,desf);
   U.mala=null;U.desf=desf||0;const a=V();U.V=v;
   if(U.chatOn&&a&&a.fase===v.fase&&chatMarca(a)!==chatMarca(v)){pinta();return chatFolla()}
-  if(a&&a.fase!==v.fase){U.chatOn=false;pecha();U.ollo=false;if(v.fase!=='lobby')U.tab='agora';if(v.fase==='intro'){U.virado=false;U.vistas=0;ps(kCad(),null)}if(['reunion','fin'].includes(v.fase))campa();else if(['busca','voto','final'].includes(v.fase))campa(1);
+  if(a&&a.fase!==v.fase){if(v.fase==='fin'&&v.gas)ps('gasx',v.gas);U.chatOn=false;pecha();U.ollo=false;if(v.fase!=='lobby')U.tab='agora';if(v.fase==='intro'){U.virado=false;U.vistas=0;ps(kCad(),null)}if(['reunion','fin'].includes(v.fase))campa();else if(['busca','voto','final'].includes(v.fase))campa(1);
     if(v.fase==='fin'){const x=gl('xogadas')||{},h=H().id+(RB()?'_r':'');x[h]=[...new Set([...(x[h]||[]),v.caso])];ps('xogadas',x)}}
   if(a&&v.eu&&a.eu&&v.eu.pistas.length>a.eu.pistas.length&&v.fase==='busca'){navigator.vibrate?.(120);if(v.modo==='casa'&&!v.eu.agora&&['busca','tarxeta','levada'].includes(v.eu.pistas.at(-1).via))U.vistas=v.eu.pistas.length}
   pinta();if(a&&a.fase!==v.fase)autoGuia(v)}
